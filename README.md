@@ -8,6 +8,10 @@ A 12-week skincare planner. Tick off your morning and evening steps and a painte
 
 The page saves progress in the browser (localStorage). Inside Claude artifacts it also syncs to the viewer's account through the `db` and `user` capabilities. Outside Claude those capabilities are absent, so progress stays on that one device.
 
+## Install on a phone or tablet
+
+Once hosted on GitHub Pages (Settings > Pages > `main` branch), open the site link on the device. On iPhone or iPad use Share > Add to Home Screen. On Android use the browser menu > Install app. The app files (`manifest.webmanifest`, `sw.js`, icons) are already included, and the app opens offline after the first visit.
+
 ## Getting it onto phones and tablets
 
 1. Host the folder on any static host (GitHub Pages, Netlify, Cloudflare Pages).
