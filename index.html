@@ -267,6 +267,7 @@ button, input { font-family: inherit; }
   <p id="saveNote" class="foot"></p>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (function () {
   'use strict';
@@ -373,34 +374,118 @@ button, input { font-family: inherit; }
   }
   function updateNote() {
     var t;
-    if (storageOK) t = cloud === 'ok' ? 'Saved on this device and synced to your account.' : cloud === 'error' ? 'Saved on this device. Syncing is not working right now.' : 'Saved on this device.';
+    if (storageOK) t = cloud === 'ok' ? 'Saved on this device and in your account.' : cloud === 'error' ? 'Saved on this device. Syncing is not working right now.' : 'Saved on this device.';
     else t = cloud === 'ok' ? 'Saved to your account.' : 'Progress cannot be saved in this view.';
+    if (!acct.user && !acct.unavailable && storageOK) t += ' Sign in under My Routine to keep it across devices.';
     $('#saveNote').textContent = t;
   }
-  function initCloud() {
-    try {
-      if (!window.claude || typeof window.claude.use !== 'function') return;
-      Promise.all([window.claude.use('db'), window.claude.use('user')]).then(function (r) {
-        var db = r[0], user = r[1];
-        if (!db || !user) return null;
-        return user.id().then(function (uid) {
-          if (!uid) return null;
-          var ref = db.doc('data/users/' + uid + '/planner');
-          return ref.get().then(function (snap) {
-            dbRef = ref; cloud = 'ok';
-            var remote = snap.exists ? sane((snap.data() || {}).state) : null;
-            if (remote && remote.t > S.t) {
-              S = remote;
-              try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOK = false; }
-              selToToday(); route(true);
-            } else if (S.t > (remote ? remote.t : 0)) {
-              cloudDirty = true; flushCloud();
-            }
-            updateNote();
+  /* ---------- sign-in and sync (Supabase) ---------- */
+  var SB_URL = 'https://nkgfgdcgufevkdgzbfvl.supabase.co';
+  var SB_KEY = 'sb_publishable_hA8Q_V3NAlKvnOwMv2U6LA_vDuGK1Qj';
+  var UID_KEY = 'bloom-planner-uid';
+  var acct = { sb: null, user: null, step: 'email', email: '', busy: false, msg: '', confirmDel: false, unavailable: false, focus: '' };
+  function refreshRoutine() { if (!$('#v-routine').hidden) renderRoutine(); }
+  function friendly(err) {
+    var m = String((err && err.message) || '').toLowerCase();
+    if (m.indexOf('rate') > -1 || m.indexOf('seconds') > -1 || (err && err.status === 429)) return 'Too many tries. Wait a minute, then try again.';
+    if (m.indexOf('expired') > -1 || m.indexOf('invalid') > -1) return 'That code did not work. Check it and try again, or ask for a new one.';
+    if (m.indexOf('fetch') > -1 || m.indexOf('network') > -1) return 'Could not reach the sign-in service. Check your internet connection.';
+    return 'Something went wrong. Please try again.';
+  }
+  function onSignedIn(user) {
+    acct.user = user; acct.step = 'email'; acct.msg = '';
+    acct.sb.from('planners').select('state').eq('user_id', user.id).maybeSingle().then(function (r) {
+      if (r.error) { cloud = 'error'; updateNote(); refreshRoutine(); return; }
+      var remote = r.data ? sane(r.data.state) : null, last = null, replaced = false;
+      try { last = localStorage.getItem(UID_KEY); } catch (e) {}
+      if (last && last !== user.id) { S = remote || fresh(); replaced = true; }
+      else if (remote && remote.t > S.t) { S = remote; replaced = true; }
+      dbRef = {
+        set: function (body) {
+          return acct.sb.from('planners').upsert({ user_id: user.id, state: body.state, updated_at: new Date().toISOString() }).then(function (x) {
+            if (x.error) throw x.error;
           });
-        });
-      }).catch(function () {});
-    } catch (e) {}
+        }
+      };
+      cloud = 'ok';
+      try { localStorage.setItem(UID_KEY, user.id); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOK = false; }
+      if (!replaced && S.t > (remote ? remote.t : 0)) { cloudDirty = true; flushCloud(); }
+      selToToday(); updateNote();
+      if (replaced) route(true); else refreshRoutine();
+    });
+  }
+  function initCloud() {
+    if (!window.supabase || !window.supabase.createClient) { acct.unavailable = true; return; }
+    try {
+      acct.sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+      acct.sb.auth.getSession().then(function (r) {
+        if (r.data && r.data.session) onSignedIn(r.data.session.user);
+      });
+      acct.sb.auth.onAuthStateChange(function (ev) {
+        if (ev === 'SIGNED_OUT') { dbRef = null; cloud = 'off'; acct.user = null; updateNote(); }
+      });
+    } catch (e) { acct.unavailable = true; }
+  }
+  function sendCode() {
+    var email = acct.email.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { acct.msg = 'Enter a valid email address.'; acct.focus = 'em'; renderRoutine(); return; }
+    acct.email = email; acct.busy = true; acct.msg = ''; renderRoutine();
+    acct.sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } }).then(function (r) {
+      acct.busy = false;
+      if (r.error) { acct.msg = friendly(r.error); acct.focus = 'em'; }
+      else { acct.step = 'code'; acct.msg = 'We sent a code to ' + email + '. It can take a minute to arrive. Check your spam folder too.'; acct.focus = 'cd'; }
+      refreshRoutine();
+    });
+  }
+  function verifyCode(code) {
+    if (!/^\d{6,10}$/.test(code)) { acct.msg = 'Enter the code from the email. It is made of numbers.'; acct.focus = 'cd'; renderRoutine(); return; }
+    acct.busy = true; acct.msg = ''; renderRoutine();
+    acct.sb.auth.verifyOtp({ email: acct.email, token: code, type: 'email' }).then(function (r) {
+      acct.busy = false;
+      if (r.error || !r.data || !r.data.session) { acct.msg = friendly(r.error); acct.focus = 'cd'; refreshRoutine(); return; }
+      onSignedIn(r.data.session.user);
+    });
+  }
+  function signOut(wipe) {
+    var done = function () {
+      return acct.sb.auth.signOut().then(function () {
+        S = fresh(); sel = 0; dbRef = null; cloud = 'off'; acct.user = null; acct.step = 'email'; acct.email = ''; acct.confirmDel = false;
+        try { localStorage.removeItem(KEY); localStorage.removeItem(UID_KEY); } catch (e) {}
+        acct.msg = wipe ? 'Your saved progress was deleted and you are signed out.' : 'You are signed out. Your progress is safe in your account.';
+        updateNote(); renderRoutine();
+      });
+    };
+    if (wipe) {
+      var uid = acct.user.id;
+      acct.sb.from('planners').delete().eq('user_id', uid).then(function (r) {
+        if (r.error) { acct.msg = 'Could not delete your data. Try again.'; acct.confirmDel = false; renderRoutine(); return; }
+        done();
+      });
+    } else {
+      clearTimeout(cloudTimer); cloudDirty = true;
+      var go = function () { if (cloud !== 'ok') { acct.msg = 'Your latest progress could not be saved yet, so you are still signed in. Check your connection and try again.'; renderRoutine(); return; } done(); };
+      if (dbRef && !cloudBusy) { cloudBusy = true; cloudDirty = false; dbRef.set({ state: JSON.parse(JSON.stringify(S)) }).then(function () { cloud = 'ok'; }, function () { cloud = 'error'; }).then(function () { cloudBusy = false; go(); }); }
+      else go();
+    }
+  }
+  function accountHtml() {
+    var h = '<section class="card" id="acct"><h2>Account</h2>';
+    if (acct.unavailable) {
+      h += '<p class="lead">Sign-in needs an internet connection. Your progress is still saved on this device.</p>';
+    } else if (acct.user) {
+      h += '<p class="lead">Signed in as <b>' + esc(acct.user.email || 'your account') + '</b>. Your progress is saved to your account and follows you to any device.</p>';
+      h += '<div class="row"><button class="btn ghost" type="button" id="signOut">Sign out</button></div>';
+      if (acct.confirmDel) h += '<p class="msg">Delete all your saved progress?</p><div class="row"><button class="btn warn" type="button" id="doDel">Yes, delete it</button><button class="btn ghost" type="button" id="noDel">Keep it</button></div>';
+      else h += '<div class="row"><button class="btn ghost" type="button" id="askDel">Delete my saved data</button></div>';
+    } else if (acct.step === 'code') {
+      h += '<form id="codeForm" class="view" style="gap:.75rem"><label class="lead" for="codeIn">Enter the code from your email</label><input class="field" id="codeIn" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code"' + (acct.busy ? ' disabled' : '') + '><div class="row"><button class="btn" type="submit"' + (acct.busy ? ' disabled' : '') + '>' + (acct.busy ? 'Checking' : 'Sign in') + '</button><button class="btn ghost" type="button" id="changeEmail">Use a different email</button></div></form>';
+    } else {
+      h += '<p class="lead">Sign in to keep your flower safe and use Bloom on any phone or tablet. You do not need a password. We email you a code.</p>';
+      h += '<form id="emailForm" class="view" style="gap:.75rem"><label class="sub" for="emailIn">Email address</label><input class="field" id="emailIn" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="' + esc(acct.email) + '"' + (acct.busy ? ' disabled' : '') + '><div class="row"><button class="btn" type="submit"' + (acct.busy ? ' disabled' : '') + '>' + (acct.busy ? 'Sending' : 'Email me a code') + '</button></div></form>';
+    }
+    h += '<p class="msg" aria-live="polite">' + esc(acct.msg) + '</p>';
+    h += '<p class="foot">We keep only your email address and your progress. We do not sell or share them. You can delete your saved progress here at any time. Signing in is optional.</p></section>';
+    return h;
   }
 
   /* ---------- dates and progress ---------- */
@@ -803,6 +888,7 @@ button, input { font-family: inherit; }
   }
   function renderRoutine() {
     var h = '<div><h2 class="stage-name">Your steps</h2><p class="lead">Keep it short. Three steps in the morning and two at night is plenty. Changes apply from now on, and days you already ticked stay as they are.</p></div>';
+    h = accountHtml() + h;
     h += editCard('a', 'Morning', S.am) + editCard('p', 'Evening', S.pm);
     h += '<section class="card"><h2>Start date</h2><p class="lead">Week 1 begins on this day.</p><div class="row"><input class="field" style="max-width:14rem" type="date" id="startDate" value="' + (S.start || '') + '" max="' + isoOfNum(todayNum()) + '" aria-label="Start date"></div></section>';
     h += '<section class="card"><h2>Start over</h2><p class="lead">This clears your ticks and plants a new seed today.</p>';
@@ -810,6 +896,11 @@ button, input { font-family: inherit; }
     else h += '<div class="row"><button id="askReset" class="btn ghost" type="button">Start over</button></div>';
     h += '</section><p class="foot">Strong ingredients such as retinol are best used on a doctor’s advice if you are under 18. If you are unsure about a product, ask a parent, pharmacist or doctor.</p>';
     $('#v-routine').innerHTML = h;
+    if (acct.focus) {
+      var f = $(acct.focus === 'cd' ? '#codeIn' : '#emailIn');
+      acct.focus = '';
+      if (f && !f.disabled) f.focus();
+    }
   }
   var rv = $('#v-routine');
   rv.addEventListener('change', function (ev) {
@@ -840,6 +931,11 @@ button, input { font-family: inherit; }
   rv.addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('button') : null;
     if (!b) return;
+    if (b.id === 'signOut') { signOut(false); return; }
+    if (b.id === 'askDel') { acct.confirmDel = true; renderRoutine(); return; }
+    if (b.id === 'noDel') { acct.confirmDel = false; renderRoutine(); return; }
+    if (b.id === 'doDel') { signOut(true); return; }
+    if (b.id === 'changeEmail') { acct.step = 'email'; acct.msg = ''; acct.focus = 'em'; renderRoutine(); return; }
     if (b.hasAttribute('data-rm')) {
       var which = b.getAttribute('data-rm'), id = b.getAttribute('data-id'), f = function (s) { return s.id !== id; };
       if (which === 'a') S.am = S.am.filter(f); else S.pm = S.pm.filter(f);
@@ -853,7 +949,10 @@ button, input { font-family: inherit; }
   });
   rv.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var form = ev.target, which = form.getAttribute('data-r'), inp = form.querySelector('input');
+    var form = ev.target;
+    if (form.id === 'emailForm') { acct.email = $('#emailIn').value; sendCode(); return; }
+    if (form.id === 'codeForm') { verifyCode($('#codeIn').value.trim()); return; }
+    var which = form.getAttribute('data-r'), inp = form.querySelector('input');
     var name = inp.value.trim().slice(0, 30);
     if (!name) { inp.focus(); return; }
     var list = which === 'a' ? S.am : S.pm;

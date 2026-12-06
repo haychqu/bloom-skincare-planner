@@ -1,6 +1,8 @@
 // Caches the app shell so Bloom opens offline. Bump CACHE when files change.
-var CACHE = 'bloom-v1';
+// Requests to the sign-in service (supabase.co) are never touched here.
+var CACHE = 'bloom-v2';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+var STATIC_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });
@@ -10,12 +12,17 @@ self.addEventListener('activate', function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (e) {
-  if (e.request.method !== 'GET') return;
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  var ours = url.origin === location.origin;
+  if (!ours && STATIC_HOSTS.indexOf(url.hostname) < 0) return;
   e.respondWith(
-    fetch(e.request).then(function (r) {
-      var copy = r.clone();
-      if (r.ok && new URL(e.request.url).origin === location.origin) caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+    fetch(req).then(function (r) {
+      if (r.ok || r.type === 'opaque') { var copy = r.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
       return r;
-    }).catch(function () { return caches.match(e.request).then(function (m) { return m || caches.match('index.html'); }); })
+    }).catch(function () {
+      return caches.match(req).then(function (m) { return m || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()); });
+    })
   );
 });
