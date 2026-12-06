@@ -1,0 +1,878 @@
+<title>Bloom Skincare Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: one calm column. A header with three tabs (Today, 12 Weeks, My Routine).
+   Today leads with the painted flower, then the morning and evening checklists.
+   Light theme is Monet's morning pond; dark theme is Van Gogh's night sky. */
+:root {
+  --bg: #f2f1f8;
+  --surface: #fbfaff;
+  --surface-2: #f3f2fa;
+  --tint: #e6e9f6;
+  --fg: #26304f;
+  --muted: #5a6685;
+  --line: #d8dbea;
+  --line-strong: #7f8bb0;
+  --accent: #e9b52e;
+  --accent-ink: #2b2308;
+  --blue: #3f5fb0;
+  --font-display: 'Gilda Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1431;
+    --surface: #172046;
+    --surface-2: #1d2858;
+    --tint: #222f66;
+    --fg: #eef0fb;
+    --muted: #a6afd3;
+    --line: #2b3768;
+    --line-strong: #6f80c0;
+    --accent: #f2c63d;
+    --accent-ink: #1b1604;
+    --blue: #9bb8ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1431;
+  --surface: #172046;
+  --surface-2: #1d2858;
+  --tint: #222f66;
+  --fg: #eef0fb;
+  --muted: #a6afd3;
+  --line: #2b3768;
+  --line-strong: #6f80c0;
+  --accent: #f2c63d;
+  --accent-ink: #1b1604;
+  --blue: #9bb8ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  padding-block: 1.25rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.app { max-width: 34rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
+.app > * { min-width: 0; }
+h1, h2, p { margin: 0; }
+a { color: var(--blue); }
+button, input { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* header + tabs */
+.top { display: flex; flex-direction: column; gap: 1rem; }
+.brand { font-family: var(--font-display); font-weight: 400; font-size: 1.9rem; line-height: 1.1; letter-spacing: 0.01em; }
+.brand-sub { color: var(--muted); font-size: 0.9rem; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--tint); border-radius: 999px; }
+.tabs a {
+  display: grid; place-items: center; min-height: 44px; border-radius: 999px;
+  color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; text-align: center;
+}
+.tabs a[aria-current="page"] { background: var(--surface); color: var(--fg); font-weight: 700; box-shadow: 0 0 0 1px var(--line); }
+
+/* today */
+.view { display: flex; flex-direction: column; gap: 1.25rem; }
+.view > * { min-width: 0; }
+.daybar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 0.5rem; }
+.daybar button {
+  width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line-strong);
+  background: var(--surface); color: var(--fg); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 0;
+}
+.daybar button:disabled { opacity: 0.35; cursor: default; }
+.daylabel { text-align: center; display: flex; flex-direction: column; }
+.eyebrow { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.dayname { font-family: var(--font-display); font-size: 1.25rem; }
+
+.stage { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.stage canvas { display: block; width: 100%; aspect-ratio: 400 / 440; }
+.statusrow { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.stage-name { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; }
+.sub { color: var(--muted); font-size: 0.9rem; }
+.streak { text-align: right; color: var(--muted); font-size: 0.9rem; }
+.streak b { color: var(--fg); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.msg { color: var(--fg); font-weight: 600; min-height: 1.5em; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.card h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; }
+.count { color: var(--muted); font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.card.done .count { color: var(--fg); }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.step {
+  position: relative; display: flex; align-items: center; gap: 0.9rem; min-height: 56px;
+  padding: 0.7rem 0.9rem; border-radius: 14px; background: var(--surface-2); cursor: pointer;
+}
+.step input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.box {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line-strong);
+  display: grid; place-items: center; transition: background 0.2s, border-color 0.2s;
+}
+.box::after {
+  content: ""; width: 6px; height: 11px; border: solid var(--accent-ink); border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) translate(-1px, -1px); opacity: 0; transition: opacity 0.15s;
+}
+.step input:checked + .box { background: var(--accent); border-color: var(--accent); }
+.step input:checked + .box::after { opacity: 1; }
+.step input:focus-visible + .box { outline: 3px solid var(--blue); outline-offset: 2px; }
+.txt { display: flex; flex-direction: column; min-width: 0; }
+.txt b { font-weight: 700; overflow-wrap: anywhere; }
+.txt small { color: var(--muted); font-size: 0.85rem; }
+.step input:checked ~ .txt b { color: var(--muted); }
+.empty { color: var(--muted); }
+.tip { color: var(--muted); max-width: 65ch; }
+.tip b { color: var(--fg); }
+
+.btn {
+  min-height: 44px; padding: 0 1.25rem; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 1rem;
+}
+.btn.ghost { background: transparent; color: var(--fg); border: 1.5px solid var(--line-strong); }
+.btn.warn { background: var(--fg); color: var(--bg); }
+.lead { color: var(--muted); max-width: 65ch; }
+
+/* 12 weeks */
+.summary { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; color: var(--muted); font-size: 0.9rem; }
+.summary b { color: var(--fg); font-variant-numeric: tabular-nums; }
+.phase { display: flex; flex-direction: column; gap: 0.6rem; }
+.phase h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; }
+.phase h2 span { font-family: var(--font-body); color: var(--muted); font-size: 0.85rem; margin-left: 0.5rem; }
+.wk { display: grid; grid-template-columns: 2.6rem repeat(7, minmax(0, 1fr)) 2.2rem; gap: 5px; align-items: center; }
+.wk-l { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.wk.cur .wk-l { color: var(--fg); }
+.wk-n { font-size: 0.8rem; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.day {
+  width: 100%; max-width: 38px; aspect-ratio: 1; justify-self: center; padding: 0; border-radius: 50%;
+  border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg);
+  font-size: 0.78rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.day.some { border: 2px solid var(--accent); background: var(--tint); }
+.day.full { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.day.future { opacity: 0.4; border-style: dashed; cursor: default; }
+.day.today { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--blue); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; color: var(--muted); font-size: 0.85rem; }
+.legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: inline-block; }
+.dot.some { border: 2px solid var(--accent); background: var(--tint); }
+.dot.full { border-color: var(--accent); background: var(--accent); }
+
+/* routine */
+.edit-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.edit-list li, .add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+.field {
+  min-height: 44px; padding: 0 0.9rem; border-radius: 12px; border: 1.5px solid var(--line-strong);
+  background: var(--surface); color: var(--fg); font-size: 1rem; min-width: 0; width: 100%;
+}
+.x {
+  width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line-strong);
+  background: transparent; color: var(--fg); font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 0;
+}
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.foot { color: var(--muted); font-size: 0.85rem; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<main class="app">
+  <header class="top">
+    <div>
+      <h1 class="brand">Bloom</h1>
+      <p class="brand-sub">A 12-week skincare planner. Your flower grows as you show up.</p>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a id="tab-today" href="#today">Today</a>
+      <a id="tab-weeks" href="#weeks">12 Weeks</a>
+      <a id="tab-routine" href="#routine">My Routine</a>
+    </nav>
+  </header>
+
+  <section id="v-today" class="view" aria-label="Today">
+    <div id="daybar" class="daybar" hidden>
+      <button id="prevDay" type="button" aria-label="Previous day">&#8249;</button>
+      <div class="daylabel">
+        <span id="dayWeek" class="eyebrow"></span>
+        <span id="dayDate" class="dayname"></span>
+      </div>
+      <button id="nextDay" type="button" aria-label="Next day">&#8250;</button>
+    </div>
+
+    <div class="stage"><canvas id="flower" role="img" aria-label="Your flower"></canvas></div>
+
+    <div class="statusrow">
+      <div>
+        <p id="stageName" class="stage-name">Seed</p>
+        <p id="stagePct" class="sub">0% grown</p>
+      </div>
+      <p class="streak"><b id="streakN">0</b> <span id="streakT">day streak</span></p>
+    </div>
+    <p id="msg" class="msg" aria-live="polite"></p>
+
+    <section id="onboard" class="card" hidden>
+      <h2>Grow a flower in 12 weeks</h2>
+      <p class="lead">Tick off your morning and evening skincare steps. Every step you finish helps your flower grow. If you miss a day, your flower keeps what it has grown.</p>
+      <div class="row"><button id="beginBtn" class="btn" type="button">Plant my seed</button></div>
+      <p class="sub">You can change your steps any time in My Routine.</p>
+    </section>
+
+    <section id="finish" class="card" hidden>
+      <h2>You finished all 12 weeks</h2>
+      <p class="lead" id="finishText"></p>
+      <div class="row"><a class="btn ghost" style="display:inline-grid;place-items:center;text-decoration:none" href="#routine">Start a new 12 weeks</a></div>
+    </section>
+
+    <div id="routines" class="view" hidden></div>
+    <p id="tip" class="tip" hidden></p>
+  </section>
+
+  <section id="v-weeks" class="view" aria-label="12 Weeks" hidden>
+    <p class="summary" id="sumLine"></p>
+    <div id="weeksList" class="view"></div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="dot"></i>Nothing yet</span>
+      <span><i class="dot some"></i>Some steps</span>
+      <span><i class="dot full"></i>All steps</span>
+    </div>
+    <p class="sub">Tap a day to open it and tick steps.</p>
+  </section>
+
+  <section id="v-routine" class="view" aria-label="My Routine" hidden></section>
+
+  <p id="saveNote" class="foot"></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+
+  /* ---------- content ---------- */
+  var DAYS = 84, MS = 864e5, KEY = 'bloom-planner-v1';
+  var DEF_AM = [
+    { id: 'a1', name: 'Cleanse', hint: 'Gentle face wash, lukewarm water' },
+    { id: 'a2', name: 'Moisturise', hint: 'A light layer on face and neck' },
+    { id: 'a3', name: 'Sunscreen', hint: 'SPF 30 or higher, every morning' }
+  ];
+  var DEF_PM = [
+    { id: 'p1', name: 'Cleanse', hint: 'Wash off the day, then pat dry' },
+    { id: 'p2', name: 'Moisturise', hint: 'Your skin repairs itself overnight' }
+  ];
+  var PHASES = [
+    { name: 'Foundation', weeks: 'Weeks 1–4', line: 'Build the habit.' },
+    { name: 'Build', weeks: 'Weeks 5–8', line: 'Notice what works for you.' },
+    { name: 'Glow', weeks: 'Weeks 9–12', line: 'Make the routine your own.' }
+  ];
+  var TIPS = [
+    'Keep it simple. Cleanse, moisturise and sunscreen are all you need.',
+    'Be gentle. Use lukewarm water and pat your face dry.',
+    'Drink water and get your sleep. Your skin likes both.',
+    'One month in. How does your skin feel compared with week 1?',
+    'Adding something new? Try one product at a time and patch test it first.',
+    'Do not pick or pop spots. It can leave marks that last longer than the spot.',
+    'Change your pillowcase each week and wipe your phone screen.',
+    'Halfway there. Notice what feels good and keep it.',
+    'Wear sunscreen even on cloudy days. UV still gets through.',
+    'Wash your hands before you touch your face.',
+    'Spots that are painful or will not clear? A pharmacist or doctor can help.',
+    'Look back at week 1. Keep your routine going after today.'
+  ];
+
+  /* ---------- state ---------- */
+  var storageOK = true, cloud = 'off';
+  function fresh() {
+    return {
+      v: 1, start: null,
+      am: DEF_AM.map(function (x) { return { id: x.id, name: x.name, hint: x.hint }; }),
+      pm: DEF_PM.map(function (x) { return { id: x.id, name: x.name, hint: x.hint }; }),
+      log: {}, t: 0
+    };
+  }
+  var ISO = /^\d{4}-\d{2}-\d{2}$/;
+  function sane(o) {
+    if (!o || o.v !== 1) return null;
+    var steps = function (a) {
+      return Array.isArray(a) ? a.slice(0, 8).filter(function (x) {
+        return x && typeof x.id === 'string' && typeof x.name === 'string';
+      }).map(function (x) {
+        return { id: x.id.slice(0, 12), name: x.name.slice(0, 30), hint: typeof x.hint === 'string' ? x.hint.slice(0, 60) : '' };
+      }) : [];
+    };
+    var ids = function (v) { return Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string'; }).slice(0, 8) : []; };
+    var log = {};
+    if (o.log && typeof o.log === 'object') {
+      Object.keys(o.log).forEach(function (k) {
+        var e = o.log[k];
+        if (!ISO.test(k) || !e || typeof e !== 'object') return;
+        log[k] = { a: ids(e.a), p: ids(e.p), an: Math.min(8, +e.an || 0), pn: Math.min(8, +e.pn || 0) };
+      });
+    }
+    return { v: 1, start: ISO.test(o.start || '') ? o.start : null, am: steps(o.am), pm: steps(o.pm), log: log, t: +o.t || 0 };
+  }
+  function loadLocal() {
+    try {
+      var r = localStorage.getItem(KEY);
+      if (r) return sane(JSON.parse(r));
+    } catch (e) { storageOK = false; }
+    return null;
+  }
+  var S = loadLocal() || fresh();
+
+  var dbRef = null, cloudTimer = 0, cloudBusy = false, cloudDirty = false;
+  function queueCloud() {
+    if (!dbRef) return;
+    cloudDirty = true;
+    clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(flushCloud, 900);
+  }
+  function flushCloud() {
+    if (!dbRef || cloudBusy || !cloudDirty) return;
+    cloudBusy = true; cloudDirty = false;
+    var body;
+    try { body = { state: JSON.parse(JSON.stringify(S)) }; } catch (e) { cloudBusy = false; return; }
+    dbRef.set(body).then(function () { cloud = 'ok'; }, function () { cloud = 'error'; }).then(function () {
+      cloudBusy = false; updateNote();
+      if (cloudDirty) queueCloud();
+    });
+  }
+  function save() {
+    S.t = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOK = false; }
+    queueCloud();
+    updateNote();
+  }
+  function updateNote() {
+    var t;
+    if (storageOK) t = cloud === 'ok' ? 'Saved on this device and synced to your account.' : cloud === 'error' ? 'Saved on this device. Syncing is not working right now.' : 'Saved on this device.';
+    else t = cloud === 'ok' ? 'Saved to your account.' : 'Progress cannot be saved in this view.';
+    $('#saveNote').textContent = t;
+  }
+  function initCloud() {
+    try {
+      if (!window.claude || typeof window.claude.use !== 'function') return;
+      Promise.all([window.claude.use('db'), window.claude.use('user')]).then(function (r) {
+        var db = r[0], user = r[1];
+        if (!db || !user) return null;
+        return user.id().then(function (uid) {
+          if (!uid) return null;
+          var ref = db.doc('data/users/' + uid + '/planner');
+          return ref.get().then(function (snap) {
+            dbRef = ref; cloud = 'ok';
+            var remote = snap.exists ? sane((snap.data() || {}).state) : null;
+            if (remote && remote.t > S.t) {
+              S = remote;
+              try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOK = false; }
+              selToToday(); route(true);
+            } else if (S.t > (remote ? remote.t : 0)) {
+              cloudDirty = true; flushCloud();
+            }
+            updateNote();
+          });
+        });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  /* ---------- dates and progress ---------- */
+  function todayNum() { var d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / MS); }
+  function numOfISO(s) { var p = s.split('-').map(Number); return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / MS); }
+  function isoOfNum(n) { return new Date(n * MS).toISOString().slice(0, 10); }
+  var fmtLong = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  function startNum() { return S.start ? numOfISO(S.start) : null; }
+  function tIdx() { return S.start ? todayNum() - startNum() : null; }
+  function keyAt(i) { return isoOfNum(startNum() + i); }
+  function dateAt(i) { return new Date((startNum() + i) * MS); }
+
+  function dayPts(i) {
+    var e = S.log[keyAt(i)];
+    if (!e) return 0;
+    var an = e.an || S.am.length, pn = e.pn || S.pm.length, parts = [];
+    if (an > 0) parts.push(Math.min(1, e.a.length / an));
+    if (pn > 0) parts.push(Math.min(1, e.p.length / pn));
+    if (!parts.length) return 0;
+    return parts.reduce(function (x, y) { return x + y; }, 0) / parts.length;
+  }
+  function stats() {
+    var total = 0, some = 0, full = 0, streak = 0, i, p;
+    if (S.start) {
+      for (i = 0; i < DAYS; i++) {
+        p = dayPts(i); total += p;
+        if (p >= 0.999) full++; else if (p > 0) some++;
+      }
+      var t = tIdx();
+      if (t !== null && t >= 0) {
+        i = Math.min(t, DAYS - 1);
+        if (dayPts(i) <= 0) i--;
+        while (i >= 0 && dayPts(i) > 0) { streak++; i--; }
+      }
+    }
+    return { total: total, p: Math.min(1, total / DAYS), some: some, full: full, streak: streak };
+  }
+  function stageOf(p, total) {
+    if (total < 0.01) return 'Seed';
+    if (p < 0.07) return 'Sprout';
+    if (p < 0.2) return 'Seedling';
+    if (p < 0.34) return 'Bud';
+    if (p < 0.6) return 'Opening';
+    if (p < 0.92) return 'Blooming';
+    return 'Full bloom';
+  }
+  var sel = 0;
+  function selToToday() {
+    var t = tIdx();
+    sel = t === null ? 0 : Math.max(0, Math.min(t, DAYS - 1));
+  }
+
+  /* ---------- painting ---------- */
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var PAL = {
+    light: {
+      sky: ['#dde5f6', '#ece8f6'],
+      dabs: ['#b7c8ea', '#c7bde6', '#d5e3ef', '#e6cde0', '#bde0d2', '#a8bce0'],
+      water: ['#a2c4d8', '#8fb4cf', '#a6cfc3', '#b9c7e8'],
+      pads: ['#6e9f77', '#5c8c68', '#82ad84'],
+      lily: ['#f0b8ce', '#f6d2df', '#e8a1bf'],
+      soil: ['#8d7b64', '#7b6b57', '#9c8971'],
+      stem: ['#5e8e5e', '#4e7e54', '#6f9e67'],
+      leaf: ['#6b9e69', '#598e5b', '#7eae72', '#4c7c4e'],
+      pet: ['#f4c538', '#efae2a', '#fadb6d', '#f5a53a'],
+      disc: ['#6a4a2b', '#4b3a50', '#8a6130', '#3a4a7c'],
+      star: '#f4cf5e'
+    },
+    dark: {
+      sky: ['#0b1230', '#1a2a62'],
+      dabs: ['#27407f', '#33569b', '#1d2f6b', '#4b73b6', '#6f95cf', '#2b3f86'],
+      halo: '#f2dd86', star: '#f6d55a', star2: '#fff0a8',
+      cyp: ['#12302c', '#1c4a3e', '#0e2422'],
+      field: ['#2f5d57', '#3d6f5f', '#1f4a50', '#5a7d4a', '#8a7a3b'],
+      soil: ['#3b2f26', '#4a3b2e', '#2c231c'],
+      stem: ['#6fa86b', '#5b9560', '#7fb676'],
+      leaf: ['#5f9a64', '#4d8656', '#78b072', '#3f7a50'],
+      pet: ['#f6cf40', '#eeb12b', '#ffe27a', '#f0a02c'],
+      disc: ['#5a3a1f', '#2a2f63', '#8a5a22', '#1b2552']
+    }
+  };
+  function brush(g, x, y, len, ang, w, col, a, bend) {
+    var dx = Math.cos(ang) * len / 2, dy = Math.sin(ang) * len / 2;
+    g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x - dx, y - dy);
+    if (bend) g.quadraticCurveTo(x - Math.sin(ang) * bend, y + Math.cos(ang) * bend, x + dx, y + dy);
+    else g.lineTo(x + dx, y + dy);
+    g.stroke();
+  }
+  function paintBg(g, dark) {
+    var R = rng(dark ? 11 : 5), P = dark ? PAL.dark : PAL.light, i, k, x, y, a;
+    var pick = function (arr) { return arr[Math.floor(R() * arr.length)]; };
+    var gr = g.createLinearGradient(0, 0, 0, 440);
+    gr.addColorStop(0, P.sky[0]); gr.addColorStop(0.7, P.sky[1]);
+    gr.addColorStop(1, dark ? '#1f4a50' : P.water[0]);
+    g.globalAlpha = 1; g.fillStyle = gr; g.fillRect(0, 0, 400, 440);
+    if (!dark) {
+      for (i = 0; i < 380; i++) brush(g, R() * 420 - 10, R() * 330, 14 + R() * 28, (R() - 0.5) * 0.2, 4 + R() * 6, pick(P.dabs), 0.35 + R() * 0.3, (R() - 0.5) * 3);
+      for (i = 0; i < 260; i++) brush(g, R() * 420 - 10, 318 + R() * 130, 18 + R() * 30, (R() - 0.5) * 0.08, 4 + R() * 5, pick(P.water), 0.45 + R() * 0.35, (R() - 0.5) * 2);
+      [[70, 370, 30], [335, 356, 26], [300, 414, 28], [95, 420, 24], [360, 410, 18]].forEach(function (pd) {
+        var px = pd[0], py = pd[1], r = pd[2];
+        for (k = 0; k < 16; k++) {
+          a = k / 16 * Math.PI * 2;
+          brush(g, px + Math.cos(a) * r, py + Math.sin(a) * r * 0.38, r * 0.7, Math.atan2(Math.cos(a) * r * 0.38, -Math.sin(a) * r), 7, pick(P.pads), 0.95, 0);
+        }
+        for (k = 0; k < 8; k++) brush(g, px + (R() - 0.5) * r, py + (R() - 0.5) * r * 0.3, r * 0.6, (R() - 0.5) * 0.3, 7, pick(P.pads), 0.95, 0);
+        if (R() > 0.35) for (k = 0; k < 6; k++) brush(g, px + (R() - 0.5) * 14, py - 5 - R() * 7, 10, (R() - 0.5) * 1.3, 5, pick(P.lily), 0.95, 0);
+      });
+    } else {
+      var V = [[105, 95, 80], [290, 140, 70]];
+      for (i = 0; i < 560; i++) {
+        x = R() * 410 - 5; y = R() * 350;
+        a = Math.sin(x * 0.016 + y * 0.008) * 1.1 + Math.cos(y * 0.02) * 0.8;
+        for (k = 0; k < V.length; k++) {
+          var dx = x - V[k][0], dy = y - V[k][1], d = Math.hypot(dx, dy);
+          if (d < V[k][2]) { var m = 1 - d / V[k][2]; a = a * (1 - m) + (Math.atan2(dy, dx) + Math.PI / 2) * m; }
+        }
+        brush(g, x, y, 16 + R() * 22, a, 3.5 + R() * 4.5, pick(P.dabs), 0.45 + R() * 0.4, (R() - 0.5) * 6);
+      }
+      [[80, 70, 12], [310, 62, 15], [352, 150, 9], [180, 150, 10], [232, 96, 8]].forEach(function (s) {
+        for (k = 0; k < 14; k++) {
+          a = k / 14 * Math.PI * 2;
+          brush(g, s[0] + Math.cos(a) * s[2] * 1.7, s[1] + Math.sin(a) * s[2] * 1.7, s[2] * 0.9, a + Math.PI / 2, 3, P.halo, 0.55, 0);
+        }
+        g.globalAlpha = 0.95; g.fillStyle = P.star; g.beginPath(); g.arc(s[0], s[1], s[2] * 0.75, 0, Math.PI * 2); g.fill();
+        for (k = 0; k < 8; k++) {
+          a = k / 8 * Math.PI * 2;
+          brush(g, s[0] + Math.cos(a) * s[2] * 1.05, s[1] + Math.sin(a) * s[2] * 1.05, s[2] * 0.5, a + Math.PI / 2, 2.5, P.star2, 0.8, 0);
+        }
+      });
+      for (i = 0; i < 260; i++) brush(g, R() * 420 - 10, 345 + R() * 100, 18 + R() * 28, (R() - 0.5) * 0.25, 4 + R() * 5, pick(P.field), 0.85, (R() - 0.5) * 4);
+      for (i = 0; i < 100; i++) {
+        var t = R(), w = 4 + Math.pow(Math.sin(t * Math.PI), 0.7) * 20;
+        brush(g, 38 + (R() - 0.5) * 2 * w, 205 + t * 190, 18 + R() * 12, -Math.PI / 2 + (R() - 0.5) * 0.5, 5 + R() * 3, pick(P.cyp), 0.92, (R() - 0.5) * 6);
+      }
+    }
+    for (i = 0; i < 80; i++) {
+      var ox = (R() - 0.5) * 104, top = 392 - 16 * Math.sqrt(Math.max(0, 1 - Math.pow(ox / 52, 2)));
+      brush(g, 200 + ox, top + R() * 14, 14 + R() * 10, (R() - 0.5) * 0.25, 5 + R() * 3, pick(P.soil), 0.95, 0);
+    }
+    g.globalAlpha = 1;
+  }
+  function drawFlower(g, p, P) {
+    var R = rng(21), pick = function (arr) { return arr[Math.floor(R() * arr.length)]; };
+    var bx = 200, by = 386, i, k;
+    if (p < 0.004) {
+      for (i = 0; i < 9; i++) brush(g, bx + (R() - 0.5) * 9, by - 5 + (R() - 0.5) * 4, 9, 0.3 + (R() - 0.5) * 0.4, 4.5, P.disc[i % 3], 0.95, 0);
+      return;
+    }
+    var stemP = Math.min(1, Math.pow(p / 0.5, 0.7)), H = 14 + stemP * 226;
+    var p1x = bx + 16, p1y = by - H * 0.55, p2x = bx - 6, p2y = by - H;
+    var pt = function (t) { var u = 1 - t; return [u * u * bx + 2 * u * t * p1x + t * t * p2x, u * u * by + 2 * u * t * p1y + t * t * p2y]; };
+    var tg = function (t) { var u = 1 - t; return Math.atan2(2 * u * (p1y - by) + 2 * t * (p2y - p1y), 2 * u * (p1x - bx) + 2 * t * (p2x - p1x)); };
+    var n = Math.max(4, Math.round(H / 8)), q;
+    for (k = 0; k <= n; k++) { q = pt(k / n); brush(g, q[0], q[1], 14, tg(k / n), 8 - 2.5 * (k / n), pick(P.stem), 0.95, 0); }
+    for (k = 0; k <= n; k++) { q = pt(k / n); brush(g, q[0] + 2, q[1], 10, tg(k / n), 3, pick(P.leaf), 0.7, 0); }
+    var th = [0.03, 0.09, 0.17, 0.27], ts = [0.3, 0.44, 0.6, 0.74];
+    for (i = 0; i < 4; i++) {
+      if (p <= th[i]) continue;
+      var s = Math.max(0.3, Math.min(1, (p - th[i]) / 0.08)), side = i % 2 ? 1 : -1, b = pt(ts[i]);
+      var L = 50 * s, ex = b[0] + side * L, ey = b[1] - L * 0.3, cx = b[0] + side * L * 0.55, cy = b[1] - L * 0.7;
+      for (k = 0; k <= 8; k++) {
+        var u = k / 8, v = 1 - u;
+        var lx = v * v * b[0] + 2 * v * u * cx + u * u * ex, ly = v * v * b[1] + 2 * v * u * cy + u * u * ey;
+        var ang = Math.atan2(2 * v * (cy - b[1]) + 2 * u * (ey - cy), 2 * v * (cx - b[0]) + 2 * u * (ex - cx));
+        brush(g, lx, ly, L / 6 + 4, ang, (Math.sin(Math.PI * u) * 0.85 + 0.2) * 13 * s, pick(P.leaf), 0.95, 0);
+      }
+    }
+    var tip = pt(1);
+    var hp = Math.max(0, Math.min(1, (p - 0.08) / 0.8)), Rr = 5 + Math.pow(hp, 0.85) * 57;
+    var o = Math.max(0, Math.min(1, (p - 0.32) / 0.55)), hx = tip[0], hy = tip[1] - Rr * 0.15, a;
+    if (p < 0.32) {
+      for (k = 0; k < 9; k++) {
+        a = -Math.PI / 2 + (k - 4) * 0.26;
+        brush(g, hx + Math.cos(a) * Rr * 0.5, hy + Math.sin(a) * Rr * 0.5, Rr * 1.5, a, Rr * 0.55, pick(P.leaf), 0.95, 0);
+      }
+      if (p > 0.22) {
+        var k2 = (p - 0.22) / 0.1;
+        for (k = 0; k < 5; k++) {
+          a = -Math.PI / 2 + (k - 2) * 0.2;
+          brush(g, hx + Math.cos(a) * Rr * 0.9, hy + Math.sin(a) * Rr * 0.9, Rr * 0.9 * k2, a, Rr * 0.3, pick(P.pet), 0.95, 0);
+        }
+      }
+      return;
+    }
+    var N = 18, len = Rr * (0.5 + 0.55 * o), r0 = Rr * 0.32;
+    var ring = function (off, colFn, w, lenK) {
+      for (var j = 0; j < N; j++) {
+        var an = off + j / N * Math.PI * 2 + (R() - 0.5) * 0.08, Ll = len * lenK * (0.92 + R() * 0.16);
+        g.globalAlpha = 0.95; g.strokeStyle = colFn(j); g.lineWidth = w; g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(hx + Math.cos(an) * r0, hy + Math.sin(an) * r0);
+        g.lineTo(hx + Math.cos(an) * (r0 + Ll), hy + Math.sin(an) * (r0 + Ll));
+        g.stroke();
+      }
+    };
+    ring(0.17, function () { return P.pet[3]; }, Rr * 0.3 * (0.7 + 0.3 * o), 1.08);
+    ring(0, function (j) { return P.pet[j % 3]; }, Rr * 0.27 * (0.7 + 0.3 * o), 1);
+    var rd = Rr * (0.4 + 0.12 * o);
+    for (k = 0; k < 46; k++) {
+      a = k * 2.399963;
+      var rr = rd * Math.sqrt(k / 46);
+      brush(g, hx + Math.cos(a) * rr, hy + Math.sin(a) * rr, rd * 0.28, a + Math.PI / 2, rd * 0.2, P.disc[k % 4], 0.95, 0);
+    }
+    if (p > 0.75) {
+      var sp = P.star || P.pet[2];
+      for (k = 0; k < 10; k++) {
+        a = R() * Math.PI * 2;
+        var rs = Rr * (1.55 + R() * 0.5);
+        brush(g, hx + Math.cos(a) * rs, hy + Math.sin(a) * rs, 6, R() * Math.PI, 2.5, sp, 0.8, 0);
+      }
+    }
+  }
+
+  var cv = $('#flower'), ctx = cv.getContext('2d');
+  var bgCanvas = null, bgDark = null, shown = 0, target = 0, raf = 0;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function draw() {
+    if (!cv.width || !cv.height) return;
+    var dark = isDark();
+    if (!bgCanvas || bgDark !== dark || bgCanvas.width !== cv.width) {
+      bgCanvas = document.createElement('canvas');
+      bgCanvas.width = cv.width; bgCanvas.height = cv.height;
+      var bg = bgCanvas.getContext('2d'), s0 = bgCanvas.width / 400;
+      bg.setTransform(s0, 0, 0, s0, 0, 0);
+      paintBg(bg, dark);
+      bgDark = dark;
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.drawImage(bgCanvas, 0, 0);
+    var sc = cv.width / 400;
+    ctx.setTransform(sc, 0, 0, sc, 0, 0);
+    drawFlower(ctx, shown, dark ? PAL.dark : PAL.light);
+    ctx.globalAlpha = 1;
+  }
+  function fit() {
+    var r = cv.getBoundingClientRect();
+    if (r.width < 10) return;
+    var dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    var w = Math.round(r.width * dpr), h = Math.round(r.width * 1.1 * dpr);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; bgCanvas = null; }
+    draw();
+  }
+  function setTarget(p) {
+    target = p;
+    cancelAnimationFrame(raf);
+    if (reduce.matches || Math.abs(target - shown) < 1e-4 || $('#v-today').hidden) { shown = target; draw(); return; }
+    var from = shown, t0 = performance.now();
+    var step = function (now) {
+      var k = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+      shown = from + (target - from) * e; draw();
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe(cv);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { bgCanvas = null; draw(); });
+  new MutationObserver(function () { bgCanvas = null; draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  /* ---------- today ---------- */
+  function countText(done, total) { return total && done === total ? 'Done' : done + ' of ' + total; }
+  function cardHtml(which, title, steps) {
+    var e = S.log[keyAt(sel)], ids = e ? (which === 'a' ? e.a : e.p) : [];
+    var done = steps.filter(function (s) { return ids.indexOf(s.id) > -1; }).length;
+    var h = '<section class="card' + (steps.length && done === steps.length ? ' done' : '') + '"><div class="card-head"><h2>' + title + '</h2><span class="count">' + (steps.length ? countText(done, steps.length) : '') + '</span></div>';
+    if (!steps.length) return h + '<p class="empty">No steps yet. <a href="#routine">Add some in My Routine</a>.</p></section>';
+    h += '<ul class="steps">';
+    steps.forEach(function (s) {
+      h += '<li><label class="step"><input type="checkbox" data-r="' + which + '" data-id="' + esc(s.id) + '"' + (ids.indexOf(s.id) > -1 ? ' checked' : '') + '><span class="box" aria-hidden="true"></span><span class="txt"><b>' + esc(s.name) + '</b>' + (s.hint ? '<small>' + esc(s.hint) + '</small>' : '') + '</span></label></li>';
+    });
+    return h + '</ul></section>';
+  }
+  function syncStats() {
+    var st = stats(), has = !!S.start, name = stageOf(st.p, st.total), pct = Math.round(st.p * 100);
+    $('#stageName').textContent = name;
+    $('#stagePct').textContent = pct + '% grown';
+    $('#streakN').textContent = st.streak;
+    $('#streakT').textContent = st.streak === 1 ? 'day streak' : 'day streak';
+    cv.setAttribute('aria-label', 'Your flower: ' + name + ', ' + pct + ' percent grown');
+    var m;
+    if (!has) m = 'Plant your seed to begin.';
+    else {
+      var e = S.log[keyAt(sel)] || { a: [], p: [] };
+      var aDone = S.am.length > 0 && S.am.every(function (s) { return e.a.indexOf(s.id) > -1; });
+      var pDone = S.pm.length > 0 && S.pm.every(function (s) { return e.p.indexOf(s.id) > -1; });
+      var need = (S.am.length ? 1 : 0) + (S.pm.length ? 1 : 0), got = (aDone ? 1 : 0) + (pDone ? 1 : 0);
+      if (need && got === need) m = 'All steps done. Your flower grew.';
+      else if (aDone) m = 'Morning done. Evening still to go.';
+      else if (pDone) m = 'Evening done. Morning is still open.';
+      else m = sel === tIdx() ? 'Tick your steps to water your flower.' : 'Missed a day? Tick what you did to catch up.';
+    }
+    $('#msg').textContent = m;
+    setTarget(st.p);
+  }
+  function renderToday() {
+    var has = !!S.start, t = tIdx();
+    $('#onboard').hidden = has;
+    $('#daybar').hidden = !has;
+    $('#routines').hidden = !has;
+    $('#tip').hidden = !has;
+    var over = has && t > DAYS - 1;
+    $('#finish').hidden = !over;
+    if (has) {
+      var last = Math.min(t, DAYS - 1);
+      if (sel > last) sel = last;
+      if (sel < 0) sel = 0;
+      var w = Math.floor(sel / 7);
+      $('#dayWeek').textContent = 'Week ' + (w + 1) + ' · Day ' + (sel % 7 + 1);
+      $('#dayDate').textContent = fmtLong.format(dateAt(sel)) + (sel === t ? ' (today)' : '');
+      $('#prevDay').disabled = sel <= 0;
+      $('#nextDay').disabled = sel >= last;
+      $('#routines').innerHTML = cardHtml('a', 'Morning', S.am) + cardHtml('p', 'Evening', S.pm);
+      $('#tip').innerHTML = '<b>' + PHASES[Math.floor(w / 4)].name + ' · Week ' + (w + 1) + ' tip</b> ' + esc(TIPS[w]);
+      if (over) $('#finishText').textContent = 'Your flower is ' + Math.round(stats().p * 100) + '% grown. You can still open any day to catch up.';
+    }
+    syncStats();
+  }
+  $('#routines').addEventListener('change', function (ev) {
+    var inp = ev.target;
+    if (!inp || inp.type !== 'checkbox' || !S.start) return;
+    var which = inp.getAttribute('data-r'), id = inp.getAttribute('data-id'), key = keyAt(sel);
+    var e = S.log[key];
+    if (!e) e = S.log[key] = { a: [], p: [], an: 0, pn: 0 };
+    e.an = S.am.length; e.pn = S.pm.length;
+    var arr = which === 'a' ? e.a : e.p, at = arr.indexOf(id);
+    if (inp.checked && at < 0) arr.push(id);
+    if (!inp.checked && at > -1) arr.splice(at, 1);
+    save();
+    var card = inp.closest('.card'), boxes = card.querySelectorAll('input[type="checkbox"]'), n = 0;
+    boxes.forEach(function (b) { if (b.checked) n++; });
+    card.querySelector('.count').textContent = countText(n, boxes.length);
+    card.classList.toggle('done', n === boxes.length);
+    syncStats();
+  });
+  $('#prevDay').addEventListener('click', function () { sel--; renderToday(); });
+  $('#nextDay').addEventListener('click', function () { sel++; renderToday(); });
+  $('#beginBtn').addEventListener('click', function () {
+    S.start = isoOfNum(todayNum()); sel = 0; save(); renderToday();
+  });
+
+  /* ---------- 12 weeks ---------- */
+  function renderWeeks() {
+    var st = stats(), t = tIdx(), h = '', ph, w, d, i;
+    if (!S.start) {
+      $('#sumLine').innerHTML = 'Your 12 weeks begin when you plant your seed on the <a href="#today">Today</a> tab.';
+    } else {
+      $('#sumLine').innerHTML = '<span><b>' + st.full + '</b> full days</span><span><b>' + (st.full + st.some) + '</b> of 84 days with progress</span><span><b>' + st.streak + '</b> day streak</span>';
+    }
+    for (ph = 0; ph < 3; ph++) {
+      h += '<section class="phase"><h2>' + PHASES[ph].name + '<span>' + PHASES[ph].weeks + ' · ' + PHASES[ph].line + '</span></h2>';
+      for (w = ph * 4; w < ph * 4 + 4; w++) {
+        var days = '', prog = 0;
+        for (d = 0; d < 7; d++) {
+          i = w * 7 + d;
+          if (!S.start) { days += '<button class="day future" type="button" disabled aria-label="Week ' + (w + 1) + ', day ' + (d + 1) + '"></button>'; continue; }
+          var pts = dayPts(i), fut = i > t, state = pts >= 0.999 ? 'full' : pts > 0 ? 'some' : 'none';
+          if (pts > 0) prog++;
+          var dt = dateAt(i), say = state === 'full' ? 'all steps done' : state === 'some' ? 'some steps done' : fut ? 'not yet' : 'nothing ticked';
+          days += '<button class="day ' + state + (fut ? ' future' : '') + (i === t ? ' today' : '') + '" type="button" data-i="' + i + '"' + (fut ? ' disabled' : '') + ' aria-label="Week ' + (w + 1) + ', day ' + (d + 1) + ', ' + fmtLong.format(dt) + ': ' + say + '">' + dt.getUTCDate() + '</button>';
+        }
+        h += '<div class="wk' + (t !== null && Math.floor(Math.min(t, DAYS - 1) / 7) === w ? ' cur' : '') + '"><span class="wk-l">Wk ' + (w + 1) + '</span>' + days + '<span class="wk-n" aria-label="' + prog + ' of 7 days with progress">' + (S.start ? prog + '/7' : '') + '</span></div>';
+      }
+      h += '</section>';
+    }
+    $('#weeksList').innerHTML = h;
+  }
+  $('#weeksList').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.day') : null;
+    if (!b || b.disabled || !b.hasAttribute('data-i')) return;
+    sel = +b.getAttribute('data-i');
+    location.hash = '#today';
+  });
+
+  /* ---------- my routine ---------- */
+  var confirmReset = false;
+  function newId() { return 'n' + Date.now().toString(36).slice(-7) + Math.floor(Math.random() * 36).toString(36); }
+  function editCard(which, label, steps) {
+    var h = '<section class="card"><h2>' + label + '</h2><ul class="edit-list">';
+    steps.forEach(function (s, i) {
+      h += '<li><input class="field" type="text" maxlength="30" value="' + esc(s.name) + '" data-r="' + which + '" data-id="' + esc(s.id) + '" aria-label="' + label + ' step ' + (i + 1) + '"><button class="x" type="button" data-rm="' + which + '" data-id="' + esc(s.id) + '" aria-label="Remove ' + esc(s.name) + '">&times;</button></li>';
+    });
+    h += '</ul>';
+    if (steps.length < 8) h += '<form class="add" data-r="' + which + '"><input class="field" type="text" id="add-' + which + '" maxlength="30" placeholder="Add a step" autocomplete="off" aria-label="Add a ' + label.toLowerCase() + ' step"><button class="btn" type="submit">Add</button></form>';
+    else h += '<p class="sub">That is the most steps this list can hold.</p>';
+    return h + '</section>';
+  }
+  function renderRoutine() {
+    var h = '<div><h2 class="stage-name">Your steps</h2><p class="lead">Keep it short. Three steps in the morning and two at night is plenty. Changes apply from now on, and days you already ticked stay as they are.</p></div>';
+    h += editCard('a', 'Morning', S.am) + editCard('p', 'Evening', S.pm);
+    h += '<section class="card"><h2>Start date</h2><p class="lead">Week 1 begins on this day.</p><div class="row"><input class="field" style="max-width:14rem" type="date" id="startDate" value="' + (S.start || '') + '" max="' + isoOfNum(todayNum()) + '" aria-label="Start date"></div></section>';
+    h += '<section class="card"><h2>Start over</h2><p class="lead">This clears your ticks and plants a new seed today.</p>';
+    if (confirmReset) h += '<p class="msg">Erase all progress?</p><div class="row"><button id="doReset" class="btn warn" type="button">Yes, start over</button><button id="noReset" class="btn ghost" type="button">Keep my progress</button></div>';
+    else h += '<div class="row"><button id="askReset" class="btn ghost" type="button">Start over</button></div>';
+    h += '</section><p class="foot">Strong ingredients such as retinol are best used on a doctor’s advice if you are under 18. If you are unsure about a product, ask a parent, pharmacist or doctor.</p>';
+    $('#v-routine').innerHTML = h;
+  }
+  var rv = $('#v-routine');
+  rv.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.id === 'startDate') {
+      if (ISO.test(t.value) && numOfISO(t.value) <= todayNum()) {
+        S.start = t.value; selToToday(); save();
+      } else renderRoutine();
+      return;
+    }
+    if (t.classList.contains('field') && t.hasAttribute('data-id')) {
+      var list = t.getAttribute('data-r') === 'a' ? S.am : S.pm, id = t.getAttribute('data-id');
+      var step = list.filter(function (s) { return s.id === id; })[0];
+      var name = t.value.trim().slice(0, 30);
+      if (!step) return;
+      if (!name) { t.value = step.name; return; }
+      if (name !== step.name) {
+        step.name = name; step.hint = '';
+        var rm = t.parentNode.querySelector('.x');
+        if (rm) rm.setAttribute('aria-label', 'Remove ' + name);
+        save();
+      }
+    }
+  });
+  rv.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && ev.target.classList.contains('field') && ev.target.hasAttribute('data-id')) { ev.preventDefault(); ev.target.blur(); }
+  });
+  rv.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('button') : null;
+    if (!b) return;
+    if (b.hasAttribute('data-rm')) {
+      var which = b.getAttribute('data-rm'), id = b.getAttribute('data-id'), f = function (s) { return s.id !== id; };
+      if (which === 'a') S.am = S.am.filter(f); else S.pm = S.pm.filter(f);
+      save(); renderRoutine();
+    } else if (b.id === 'askReset') { confirmReset = true; renderRoutine(); }
+    else if (b.id === 'noReset') { confirmReset = false; renderRoutine(); }
+    else if (b.id === 'doReset') {
+      S.log = {}; S.start = isoOfNum(todayNum()); sel = 0; confirmReset = false; save();
+      location.hash = '#today';
+    }
+  });
+  rv.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var form = ev.target, which = form.getAttribute('data-r'), inp = form.querySelector('input');
+    var name = inp.value.trim().slice(0, 30);
+    if (!name) { inp.focus(); return; }
+    var list = which === 'a' ? S.am : S.pm;
+    if (list.length >= 8) return;
+    list.push({ id: newId(), name: name, hint: '' });
+    save(); renderRoutine();
+    var again = $('#add-' + which);
+    if (again) again.focus();
+  });
+
+  /* ---------- routing ---------- */
+  var VIEWS = ['today', 'weeks', 'routine'];
+  function route(keepScroll) {
+    var h = location.hash.replace('#', ''), v = VIEWS.indexOf(h) > -1 ? h : 'today';
+    VIEWS.forEach(function (n) {
+      $('#v-' + n).hidden = n !== v;
+      var a = $('#tab-' + n);
+      if (n === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (v === 'today') { renderToday(); fit(); }
+    if (v === 'weeks') renderWeeks();
+    if (v === 'routine') { confirmReset = false; renderRoutine(); }
+    if (keepScroll !== true) window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', function () { route(); });
+  var lastT = tIdx();
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    var t = tIdx();
+    if (t !== lastT) { lastT = t; selToToday(); route(true); }
+  });
+
+  /* ---------- start ---------- */
+  selToToday();
+  updateNote();
+  fit();
+  route(true);
+  initCloud();
+})();
+</script>
