@@ -1601,7 +1601,7 @@ body.splashing .app { visibility: hidden; }
     }
     function quiet_down() {
       applyVol();
-      setTimeout(function () { if (!audible() && ctx && ctx.state === 'running') ctx.suspend(); }, 500);
+      setTimeout(function () { if (!audible()) { if (ctx && ctx.state === 'running') ctx.suspend(); if (keep && !keep.paused) keep.pause(); } }, 500);
     }
     function levelFromPoint(x, y) {
       var r = flower.getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
@@ -1655,7 +1655,7 @@ body.splashing .app { visibility: hidden; }
         try { ctx = new AC(); } catch (e) { ctx = null; return null; }
         master = ctx.createGain(); master.gain.value = volGain(); master.connect(ctx.destination);
       }
-      if (ctx.state === 'suspended') { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); }
+      if (ctx.state !== 'running') { try { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
       return ctx;
     }
     function noise() {
@@ -1722,7 +1722,9 @@ body.splashing .app { visibility: hidden; }
       if ((e === 3 || e === 6) && Math.random() < 0.42) pianoNote(MEL[Math.floor(Math.random() * MEL.length)], at + 0.02, 0.26, 1.3);
     }
     function schedule() {
-      if (!ctx || ctx.state !== 'running') return;
+      if (!ctx) return;
+      if (ctx.state !== 'running') { try { var rr = ctx.resume(); if (rr && rr.catch) rr.catch(function () {}); } catch (e) {} return; }
+      if (nextT < ctx.currentTime) nextT = ctx.currentTime + 0.05;
       while (nextT < ctx.currentTime + 1.2) { playStep(step, nextT); nextT += EIGHTH; step++; }
     }
     function startMusic() {
@@ -1742,14 +1744,37 @@ body.splashing .app { visibility: hidden; }
     }
 
     paint();
-    document.addEventListener('pointerdown', function () {
-      if (audible() && !musicOn && !document.getElementById('splash')) startMusic();
-      else if (audible() && ctx && ctx.state === 'suspended') { ensure(); applyVol(); }
+    /* Phones only allow sound after a real tap (touchend or click), and iOS also mutes
+       Web Audio while the ring/silent switch is on unless the page says it is "playback".
+       So every tap tries to unlock audio until the context is really running. */
+    var keep = null, kept = false;
+    function silentWav() {
+      var n = 4410, b = new Uint8Array(44 + n * 2), v = new DataView(b.buffer), i;
+      function w(o, t) { for (var j = 0; j < t.length; j++) b[o + j] = t.charCodeAt(j); }
+      w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 22050, true); v.setUint32(28, 44100, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+      var bin = ''; for (i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
+      return 'data:audio/wav;base64,' + btoa(bin);
+    }
+    function unlock() {
+      if (!AC || !audible()) return;
+      try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; kept = true; } } catch (e) {}
+      if (!kept && !keep) {
+        try { keep = new Audio(silentWav()); keep.loop = true; keep.setAttribute('playsinline', ''); keep.volume = 0.01; } catch (e) { keep = null; }
+      }
+      if (keep && keep.paused) { try { var pr = keep.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+      var c = ensure(); if (!c) return;
+      try { var sb = c.createBufferSource(); sb.buffer = c.createBuffer(1, 1, 22050); sb.connect(c.destination); sb.start(0); } catch (e) {}
+      applyVol();
+      if (!musicOn && !document.getElementById('splash')) startMusic();
+    }
+    ['touchend', 'pointerup', 'click', 'keydown'].forEach(function (n) {
+      document.addEventListener(n, function () { if (audible() && !(ctx && ctx.state === 'running' && musicOn)) unlock(); }, true);
     });
-    document.addEventListener('bloom:enter', function () { startMusic(); play('chime'); });
+    document.addEventListener('bloom:enter', function () { unlock(); startMusic(); play('chime'); });
     document.addEventListener('visibilitychange', function () {
       if (!ctx) return;
-      if (document.hidden) { if (ctx.state === 'running') ctx.suspend(); }
+      if (document.hidden) { if (ctx.state === 'running') ctx.suspend(); if (keep && !keep.paused) keep.pause(); }
       else if (audible()) { ensure(); applyVol(); }
     });
     document.addEventListener('click', function (e) {
