@@ -286,6 +286,47 @@ body.night.is-day .tabs a { color: var(--fg); }
 body.night.is-day #saveNote { background: rgba(255, 255, 255, 0.84); border-radius: 12px; padding: 0.4rem 0.7rem; display: inline-block; }
 body.night.is-day .sound-btn { background: rgba(255, 255, 255, 0.9); border-color: #fff; }
 body.night.is-day .vol-flower .ghost { stroke: rgba(43, 47, 54, 0.35); }
+/* first-time tour */
+#tour { position: fixed; inset: 0; z-index: 90; overflow-y: auto; display: flex; align-items: flex-start; justify-content: center;
+  padding-block: max(1.25rem, env(safe-area-inset-top, 0px)) 6rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: radial-gradient(ellipse at center, rgba(6, 10, 32, 0.55), rgba(6, 10, 32, 0.2) 80%); transition: opacity 0.45s ease; }
+#tour.out { opacity: 0; pointer-events: none; }
+body.touring { overflow: hidden; }
+body.touring .app { visibility: hidden; }
+.tour-card { width: 100%; max-width: 30rem; margin-block: auto; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; text-align: center;
+  padding: 1.4rem 1.2rem 1.3rem; border-radius: 22px; border: 1.5px solid rgba(255, 255, 255, 0.9); background: rgba(11, 18, 48, 0.88);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--fg); }
+.tour-card.in { animation: fcin 0.45s ease both; }
+.tour-card h2 { margin: 0; font-family: 'Gilda Display', Georgia, serif; font-weight: 400; font-size: 1.65rem; line-height: 1.2; text-wrap: balance; outline: none; }
+.tour-p { margin: 0; color: var(--muted); max-width: 26rem; }
+.tour-dots { display: flex; gap: 0.5rem; }
+.tour-dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid rgba(255, 241, 168, 0.7); }
+.tour-dot.past { background: rgba(255, 241, 168, 0.55); }
+.tour-dot.cur { background: var(--accent); border-color: var(--accent); transform: scale(1.3); }
+.tour-flower { width: 5.5rem; height: 5.5rem; animation: splash-spin 14s linear infinite; }
+.tour-seed { width: 9rem; max-width: 60%; }
+.tour-seed .tdrops { opacity: 0; transform: translateY(-6px); }
+.tour-seed.watered .tdrops { animation: tdrop 1.1s ease-in both; }
+.tour-seed.watered .tseed { animation: tgrow 1.2s 0.5s ease both; transform-origin: 60px 64px; }
+@keyframes tdrop { 0% { opacity: 0; transform: translateY(-6px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(40px); } }
+@keyframes tgrow { to { transform: scale(1.35) rotate(-20deg); fill: #8fcf7a; } }
+.tour-grp { width: 100%; display: flex; flex-direction: column; gap: 0.5rem; align-items: stretch; text-align: left; }
+.tour-lab { margin: 0; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.opts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.opt { position: relative; overflow: hidden; font: inherit; font-size: 0.95rem; min-height: 2.6rem; padding: 0.4rem 0.85rem; border-radius: 999px; cursor: pointer; background: transparent; color: var(--fg); border: 1.5px solid var(--line-strong); transition: background 0.2s, border-color 0.2s, transform 0.15s; }
+.opt.on { background: rgba(242, 198, 61, 0.22); border-color: var(--accent); }
+.opt:active { transform: scale(0.94); }
+.opt:focus-visible, .tour-skip:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.tour-add { display: flex; gap: 0.5rem; }
+.tour-add .field { flex: 1; min-width: 0; }
+.tour-err { margin: 0; min-height: 1.2em; color: #ffb1a6; font-size: 0.9rem; }
+.tour-actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; width: 100%; }
+.tour-actions .btn { min-width: 8rem; min-height: 3rem; }
+.tour-actions .btn:disabled { opacity: 0.6; }
+.tour-skip { background: none; border: 0; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; padding: 0.4rem; min-height: 2.4rem; }
+.tour-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; text-align: left; color: var(--muted); }
+.tour-list b { color: var(--fg); }
+@media (prefers-reduced-motion: reduce) { .tour-flower { animation: none; } .tour-card.in, .tour-seed.watered .tdrops, .tour-seed.watered .tseed { animation: none !important; } #tour { transition: none; } }
 /* button feel: hover lift, press squish, ripple, tick burst */
 .btn, .tabs a, .day, .daybar button, .x, .fc-btn, .chip { position: relative; overflow: hidden; transition: transform 0.15s ease, filter 0.15s ease, background 0.2s, box-shadow 0.2s; }
 .step { transition: transform 0.15s ease, background 0.2s; }
@@ -1201,6 +1242,7 @@ body.splashing .app { visibility: hidden; }
   }
   function renderToday() {
     var has = !!S.start, t = tIdx();
+    if (has && tour && !tour.planted) tourClose(true);
     $('#onboard').hidden = has;
     $('#daybar').hidden = !has;
     $('#routines').hidden = !has;
@@ -1857,12 +1899,158 @@ body.splashing .app { visibility: hidden; }
     if (t !== lastT) { lastT = t; selToToday(); route(true); }
   });
 
+  /* ---------- first-time tour ---------- */
+  var TOUR_KEY = 'bloom-tour';
+  var SUG = {
+    a: [['Cleanse', 'Gentle face wash, lukewarm water'], ['Moisturise', 'A light layer on face and neck'], ['Sunscreen', 'SPF 30 or higher, every morning'], ['Toner', 'A few drops on a cotton pad'], ['Serum', 'A thin layer before moisturiser'], ['Lip balm', 'Keep lips soft']],
+    p: [['Cleanse', 'Wash off the day, then pat dry'], ['Moisturise', 'Your skin repairs itself overnight'], ['Toner', 'A few drops on a cotton pad'], ['Serum', 'A thin layer before moisturiser'], ['Lip balm', 'Keep lips soft'], ['Spot care', 'Only where you need it']]
+  };
+  var tour = null;
+  function tourDone() { try { return localStorage.getItem(TOUR_KEY) === 'done'; } catch (e) { return false; } }
+  function tourMark() { try { localStorage.setItem(TOUR_KEY, 'done'); } catch (e) {} }
+  var TOUR_FLOWER = '<svg class="tour-flower" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><g fill="#ff8a7a" opacity="0.9">' +
+    [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map(function (r) { return '<ellipse cx="0" cy="-27" rx="8" ry="17" transform="rotate(' + r + ')"/>'; }).join('') +
+    '</g><g fill="#f4a7c9">' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (r) { return '<ellipse cx="0" cy="-26" rx="10" ry="20" transform="rotate(' + r + ')"/>'; }).join('') +
+    '</g><circle r="11" fill="#f3b63c"/><circle r="5" fill="#8a5a22"/></svg>';
+  var TOUR_SEED = '<svg class="tour-seed" viewBox="0 0 120 90" aria-hidden="true" focusable="false"><rect x="0" y="40" width="120" height="50" rx="10" fill="#5b3f2c"/><path d="M0 40h120" stroke="#2f7a52" stroke-width="5"/>' +
+    '<ellipse class="tseed" cx="60" cy="64" rx="9" ry="6" fill="#c89a5a" transform="rotate(-20 60 64)"/><g class="tdrops" fill="#8fd0ff"><path d="M48 6c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z"/><path d="M62 0c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z"/><path d="M76 8c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z"/></g></svg>';
+  function tourPick(which) {
+    var out = [];
+    (which === 'a' ? S.am : S.pm).forEach(function (s) { out.push(s.name); });
+    return out;
+  }
+  function tourOpen() {
+    if (tour || S.start || tourDone()) return;
+    var el = document.createElement('div');
+    el.id = 'tour'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'tourH');
+    document.body.appendChild(el);
+    document.body.classList.add('touring');
+    tour = { el: el, n: 0, planted: false, a: tourPick('a'), p: tourPick('p'), err: '' };
+    tourRender(false);
+  }
+  function tourClose(mark) {
+    if (!tour) return;
+    if (mark) tourMark();
+    var el = tour.el; tour = null;
+    document.body.classList.remove('touring');
+    el.classList.add('out');
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 450);
+  }
+  function tourOpts(which) {
+    var h = '', seen = {}, list = SUG[which].map(function (x) { return x[0]; });
+    tour[which].forEach(function (n) { if (list.indexOf(n) < 0) list.push(n); });
+    list.forEach(function (n) {
+      if (seen[n]) return; seen[n] = 1;
+      var on = tour[which].indexOf(n) > -1;
+      h += '<button type="button" class="opt' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-w="' + which + '" data-n="' + esc(n) + '"><span aria-hidden="true">' + (on ? '✓' : '+') + '</span> ' + esc(n) + '</button>';
+    });
+    return h;
+  }
+  function tourRender(anim) {
+    var n = tour.n, h = '<div class="tour-card' + (anim ? ' in' : '') + '">';
+    var dots = '';
+    for (var i = 0; i < 4; i++) dots += '<span class="tour-dot' + (i === n ? ' cur' : i < n ? ' past' : '') + '"></span>';
+    h += '<div class="tour-dots" role="img" aria-label="Step ' + (n + 1) + ' of 4">' + dots + '</div>';
+    if (n === 0) {
+      h += TOUR_FLOWER + '<h2 id="tourH" tabindex="-1">Welcome to the Bloom Garden</h2>' +
+        '<p class="tour-p">Grow a flower in 12 weeks by looking after your skin. It only takes a minute to set up.</p>' +
+        '<div class="tour-actions"><button class="btn" id="tourNext" type="button">Let’s begin</button></div>' +
+        '<button class="tour-skip" id="tourSkip" type="button">Skip for now</button>';
+    } else if (n === 1) {
+      h += '<h2 id="tourH" tabindex="-1">Choose your morning and evening skincare steps</h2>' +
+        '<p class="tour-p">Tap to pick the steps you do. Keep it short. You can change them any time in My Routine.</p>' +
+        '<div class="tour-grp"><p class="tour-lab">Morning</p><div class="opts" id="optA">' + tourOpts('a') + '</div>' +
+        '<form class="tour-add" data-w="a"><input class="field" type="text" maxlength="30" placeholder="Add your own" autocomplete="off" aria-label="Add your own morning step"><button class="btn ghost" type="submit">Add</button></form></div>' +
+        '<div class="tour-grp"><p class="tour-lab">Evening</p><div class="opts" id="optP">' + tourOpts('p') + '</div>' +
+        '<form class="tour-add" data-w="p"><input class="field" type="text" maxlength="30" placeholder="Add your own" autocomplete="off" aria-label="Add your own evening step"><button class="btn ghost" type="submit">Add</button></form></div>' +
+        '<p class="tour-err" id="tourErr" role="alert">' + esc(tour.err) + '</p>' +
+        '<div class="tour-actions"><button class="btn ghost" id="tourBack" type="button">Back</button><button class="btn" id="tourNext" type="button">Next</button></div>';
+    } else if (n === 2) {
+      h += TOUR_SEED + '<h2 id="tourH" tabindex="-1">Plant your seed</h2>' +
+        '<p class="tour-p">Your seed starts today as Week 1, Day 1. Each step you pass waters it, and it slowly grows into a flower.</p>' +
+        '<div class="tour-actions"><button class="btn ghost" id="tourBack" type="button"' + (tour.planted ? ' disabled' : '') + '>Back</button><button class="btn" id="tourPlant" type="button">' + (tour.planted ? 'Planted' : 'Plant my seed') + '</button></div>';
+    } else {
+      h += TOUR_FLOWER + '<h2 id="tourH" tabindex="-1">Start tracking your progress</h2>' +
+        '<ul class="tour-list"><li><b>Pass or fail.</b> Each day you get one flashcard per step. Press Pass if you did it, Fail if you didn’t.</li>' +
+        '<li><b>Morning first.</b> Your evening cards unlock 4 hours after you finish the morning ones.</li>' +
+        '<li><b>See it grow.</b> Your flower grows with every pass, and the 12 Weeks page shows your whole journey.</li></ul>' +
+        '<div class="tour-actions"><button class="btn" id="tourGo" type="button">Start tracking</button></div>';
+    }
+    h += '</div>';
+    tour.el.innerHTML = h;
+    var hd = tour.el.querySelector('#tourH'); if (hd) hd.focus({ preventScroll: true });
+    tour.el.scrollTop = 0;
+  }
+  function tourApplySteps() {
+    function build(which, names, defs) {
+      return names.map(function (nm) {
+        var d = defs.filter(function (x) { return x.name === nm; })[0], sg = SUG[which].filter(function (x) { return x[0] === nm; })[0];
+        return { id: d ? d.id : newId(), name: nm, hint: d ? d.hint : sg ? sg[1] : '' };
+      });
+    }
+    var prevA = S.am.concat(DEF_AM), prevP = S.pm.concat(DEF_PM);
+    S.am = build('a', tour.a, prevA); S.pm = build('p', tour.p, prevP);
+    var seen = {}; S.am.concat(S.pm).forEach(function (s) { while (seen[s.id]) s.id = newId(); seen[s.id] = 1; });
+    save();
+  }
+  document.addEventListener('click', function (ev) {
+    if (!tour) return;
+    var b = ev.target.closest ? ev.target.closest('button') : null; if (!b || !tour.el.contains(b)) return;
+    if (b.classList.contains('opt')) {
+      var w = b.getAttribute('data-w'), nm = b.getAttribute('data-n'), L = tour[w], i = L.indexOf(nm);
+      if (i > -1) L.splice(i, 1); else if (L.length < 8) L.push(nm);
+      tour.err = '';
+      var on = L.indexOf(nm) > -1;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? '✓' : '+';
+      var er = $('#tourErr'); if (er) er.textContent = '';
+    } else if (b.id === 'tourSkip') tourClose(true);
+    else if (b.id === 'tourBack') { if (tour.n > 0) { tour.n--; tourRender(true); } }
+    else if (b.id === 'tourNext') {
+      if (tour.n === 1) {
+        if (!tour.a.length && !tour.p.length) { tour.err = 'Pick at least one step to continue.'; var e2 = $('#tourErr'); if (e2) e2.textContent = tour.err; return; }
+        tourApplySteps();
+      }
+      tour.n++; tourRender(true);
+    } else if (b.id === 'tourPlant') {
+      if (tour.planted) return;
+      tour.planted = true; b.textContent = 'Planted'; b.disabled = true;
+      var bk = $('#tourBack'); if (bk) bk.disabled = true;
+      var sd = tour.el.querySelector('.tour-seed'); if (sd) sd.classList.add('watered');
+      if (!S.start) { S.start = isoOfNum(todayNum()); sel = 0; save(); }
+      document.dispatchEvent(new CustomEvent('bloom:answer', { detail: { pass: true, set: null, el: b } }));
+      setTimeout(function () { if (tour) { tour.n = 3; tourRender(true); } }, reduce.matches ? 300 : 1300);
+    } else if (b.id === 'tourGo') {
+      tourClose(true); location.hash = '#today'; renderToday(); window.scrollTo(0, 0);
+    }
+  });
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target; if (!tour || !f.classList || !f.classList.contains('tour-add')) return;
+    ev.preventDefault();
+    var inp = f.querySelector('input'), v = inp.value.replace(/\s+/g, ' ').trim().slice(0, 30), w = f.getAttribute('data-w');
+    if (!v) return;
+    var L = tour[w], low = v.toLowerCase(), hit = null;
+    SUG[w].forEach(function (x) { if (x[0].toLowerCase() === low) hit = x[0]; });
+    L.forEach(function (x) { if (x.toLowerCase() === low) hit = x; });
+    if (L.length >= 8 && (!hit || L.indexOf(hit) < 0)) { tour.err = 'That list is full. Remove a step first.'; var er = $('#tourErr'); if (er) er.textContent = tour.err; return; }
+    var name = hit || v; if (L.indexOf(name) < 0) L.push(name);
+    tour.err = '';
+    var other = { a: 'p', p: 'a' }[w]; void other;
+    $('#opt' + w.toUpperCase()).innerHTML = tourOpts(w); inp.value = '';
+    var er2 = $('#tourErr'); if (er2) er2.textContent = '';
+  });
+  function tourMaybe() {
+    if (S.start || tourDone()) return;
+    if (document.body.classList.contains('splashing')) { document.addEventListener('bloom:enter', function () { setTimeout(tourOpen, 700); }, { once: true }); return; }
+    tourOpen();
+  }
+
   /* ---------- start ---------- */
   selToToday();
   updateNote();
   fit();
   route(true);
   initCloud();
+  tourMaybe();
 })();
 </script>
 
