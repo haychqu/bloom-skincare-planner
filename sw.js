@@ -1,6 +1,6 @@
 // Caches the app shell so Bloom opens offline. Bump CACHE when files change.
 // Requests to the sign-in service (supabase.co) are never touched here.
-var CACHE = 'bloom-v13';
+var CACHE = 'bloom-v14';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 var STATIC_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', function (e) {

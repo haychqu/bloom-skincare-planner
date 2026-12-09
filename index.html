@@ -726,7 +726,7 @@ body.splashing .app { visibility: hidden; }
   var cv = $('#flower'), ctx = cv.getContext('2d');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var SW = 400, SH = 440, GY = 268, SEEDY = 326;
-  var shown = 0, target = 0, dryMix = S.start ? 0 : 1;
+  var shown = 0, target = 0, dryMix = S.start ? 0 : 1, dayT = 0, dayK = 0;
   var drops = [], ripples = [], wetUntil = 0, stageRaf = 0, stageT0 = 0, lastTs = 0, stageOn = false, stageSeen = true, now = 0;
   var SR = rng(9), starList = [], grains = [], pebbles = [], cracks = [], dust = [], i0;
   for (i0 = 0; i0 < 46; i0++) starList.push({ x: SR() * SW, y: SR() * (GY - 40), r: 0.5 + SR() * 1.2, ph: SR() * 6.28, sp: 0.8 + SR() * 1.8 });
@@ -780,15 +780,31 @@ body.splashing .app { visibility: hidden; }
   function drawGrow(t) {
     var g = ctx, p = shown, i, k, a;
     var sky = g.createLinearGradient(0, 0, 0, GY);
-    sky.addColorStop(0, '#0f1b4d'); sky.addColorStop(1, '#3a5fa3');
+    sky.addColorStop(0, mixc('#0f1b4d', '#3f8fe0', dayK)); sky.addColorStop(1, mixc('#3a5fa3', '#cfeaff', dayK));
     g.fillStyle = sky; g.fillRect(0, 0, SW, GY);
-    g.fillStyle = '#fff6d8';
-    for (i = 0; i < starList.length; i++) {
-      g.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * starList[i].sp + starList[i].ph));
-      g.beginPath(); g.arc(starList[i].x, starList[i].y, starList[i].r, 0, 6.2832); g.fill();
+    var base = g.globalAlpha;
+    if (dayK < 0.99) {
+      g.fillStyle = '#fff6d8';
+      for (i = 0; i < starList.length; i++) {
+        g.globalAlpha = base * (1 - dayK) * (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * starList[i].sp + starList[i].ph)));
+        g.beginPath(); g.arc(starList[i].x, starList[i].y, starList[i].r, 0, 6.2832); g.fill();
+      }
     }
-    g.globalAlpha = 1;
-    g.fillStyle = '#1d4468'; g.beginPath(); g.moveTo(0, GY);
+    if (dayK > 0.01) {
+      var sx2 = 318, sy2 = 74, pl = 0.5 + 0.5 * Math.sin(t * 1.1);
+      g.globalAlpha = base * dayK;
+      var gl = g.createRadialGradient(sx2, sy2, 8, sx2, sy2, 84 + pl * 8);
+      gl.addColorStop(0, 'rgba(255,244,190,0.95)'); gl.addColorStop(1, 'rgba(255,240,170,0)');
+      g.fillStyle = gl; g.beginPath(); g.arc(sx2, sy2, 96, 0, 6.2832); g.fill();
+      g.fillStyle = '#fff3b0'; g.beginPath(); g.arc(sx2, sy2, 26, 0, 6.2832); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.9)';
+      for (k = 0; k < 3; k++) {
+        var cx2 = ((t * (6 + k * 3) + k * 150) % (SW + 160)) - 80, cy2 = 52 + k * 42;
+        g.beginPath(); g.ellipse(cx2, cy2, 34, 10, 0, 0, 6.2832); g.ellipse(cx2 - 18, cy2 + 3, 20, 8, 0, 0, 6.2832); g.ellipse(cx2 + 16, cy2 + 2, 22, 9, 0, 0, 6.2832); g.fill();
+      }
+    }
+    g.globalAlpha = base;
+    g.fillStyle = mixc('#1d4468', '#6dbb74', dayK); g.beginPath(); g.moveTo(0, GY);
     for (i = 0; i <= SW; i += 10) g.lineTo(i, GY - 22 - Math.sin(i * 0.02 + 1) * 10 - Math.sin(i * 0.05) * 5);
     g.lineTo(SW, GY); g.fill();
     var wet = clamp01((wetUntil - t) / 5);
@@ -961,6 +977,7 @@ body.splashing .app { visibility: hidden; }
     var dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts; now = (ts - stageT0) / 1000;
     shown += (target - shown) * (1 - Math.exp(-dt * 2.2)); if (Math.abs(target - shown) < 0.0004) shown = target;
     var dt2 = S.start ? 0 : 1; dryMix += (dt2 - dryMix) * (1 - Math.exp(-dt * 2.4)); if (Math.abs(dt2 - dryMix) < 0.002) dryMix = dt2;
+    dayK += (dayT - dayK) * (1 - Math.exp(-dt * 1.6)); if (Math.abs(dayT - dayK) < 0.003) dayK = dayT;
     if (stageSeen) render(dt);
     stageRaf = requestAnimationFrame(stageFrame);
   }
@@ -970,7 +987,7 @@ body.splashing .app { visibility: hidden; }
     stageOn = true; stageT0 = 0; stageRaf = requestAnimationFrame(stageFrame);
   }
   function stopStage() { stageOn = false; cancelAnimationFrame(stageRaf); }
-  function stageStill() { shown = target; dryMix = S.start ? 0 : 1; now = 0; render(0); }
+  function stageStill() { dayK = dayT; shown = target; dryMix = S.start ? 0 : 1; now = 0; render(0); }
   function fit() {
     var r = cv.getBoundingClientRect();
     if (r.width < 10) return;
@@ -1128,6 +1145,16 @@ body.splashing .app { visibility: hidden; }
       save(); renderDeck(false); syncStats();
     }
   });
+  var daySeen = false;
+  function applyDay() {
+    var c = S.start ? current(entry(false)) : null;
+    var day = !!c && ((c.kind === 'card' && c.which === 'a') || c.kind === 'wait');
+    dayT = day ? 1 : 0;
+    if (reduce.matches || !daySeen) dayK = dayT;
+    daySeen = true;
+    if (typeof scene !== 'undefined' && scene && scene.setDay) scene.setDay(day);
+    document.body.classList.toggle('is-day', day);
+  }
   function syncStats() {
     var st = stats(), has = !!S.start, name = stageOf(st.p, st.total), pct = Math.round(st.p * 100);
     $('#stageName').textContent = has ? name : 'Thirsty seed';
@@ -1146,6 +1173,7 @@ body.splashing .app { visibility: hidden; }
     }
     $('#msg').textContent = m;
     setTarget(st.p);
+    applyDay();
   }
   function renderToday() {
     var has = !!S.start, t = tIdx();
@@ -1304,7 +1332,7 @@ body.splashing .app { visibility: hidden; }
   var scene = (function () {
     var cv = $('#scene'), g = cv.getContext('2d');
     var W = 0, H = 0, dpr = 1, stars = [], flowers = [], blades = [], layer = null;
-    var wanted = false, running = false, raf = 0, t0 = 0, shoot = [], nextShoot = 0, resizeT = 0;
+    var wanted = false, running = false, raf = 0, t0 = 0, dayLayer = null, dSet = false, dMix = 0, dTarget = 0, lastT = 0, redraw = null, shoot = [], nextShoot = 0, resizeT = 0;
     var COLS = ['#f4a7c9', '#f6cf40', '#f3f1ff', '#ff8a7a', '#b9a2f0', '#f5a53a'];
     var GREENS = ['#1d5a45', '#256b4d', '#2f7a52', '#184d44'];
 
@@ -1325,7 +1353,31 @@ body.splashing .app { visibility: hidden; }
         c.restore();
       }
     }
+    function buildDay() {
+      dayLayer = document.createElement('canvas');
+      dayLayer.width = Math.round(W * dpr); dayLayer.height = Math.round(H * dpr);
+      var c = dayLayer.getContext('2d'), k, x;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var sky = c.createLinearGradient(0, 0, 0, H * 0.85);
+      sky.addColorStop(0, '#2f7fd8'); sky.addColorStop(0.55, '#74b9f0'); sky.addColorStop(1, '#d6efff');
+      c.fillStyle = sky; c.fillRect(0, 0, W, H);
+      var sx = W * 0.8, sy = H * 0.14, sr = Math.min(W, H) * 0.06;
+      var gl = c.createRadialGradient(sx, sy, sr * 0.6, sx, sy, sr * 5);
+      gl.addColorStop(0, 'rgba(255,248,200,0.95)'); gl.addColorStop(0.35, 'rgba(255,240,170,0.35)'); gl.addColorStop(1, 'rgba(255,240,170,0)');
+      c.fillStyle = gl; c.beginPath(); c.arc(sx, sy, sr * 5, 0, 6.2832); c.fill();
+      c.fillStyle = '#fff6bd'; c.beginPath(); c.arc(sx, sy, sr, 0, 6.2832); c.fill();
+      var cols = ['#7cc47f', '#62b06c', '#4a9a5c'];
+      for (k = 0; k < 3; k++) {
+        c.fillStyle = cols[k]; c.beginPath(); c.moveTo(0, H);
+        for (x = 0; x <= W + 8; x += 8) c.lineTo(x, hill(x, k));
+        c.lineTo(W, H); c.closePath(); c.fill();
+      }
+    }
+    function cloud(x, y, s) {
+      g.beginPath(); g.ellipse(x, y, 54 * s, 15 * s, 0, 0, 6.2832); g.ellipse(x - 30 * s, y + 5 * s, 32 * s, 12 * s, 0, 0, 6.2832); g.ellipse(x + 28 * s, y + 3 * s, 36 * s, 13 * s, 0, 0, 6.2832); g.ellipse(x - 6 * s, y - 10 * s, 28 * s, 14 * s, 0, 0, 6.2832); g.fill();
+    }
     function buildLayer() {
+      buildDay();
       layer = document.createElement('canvas');
       layer.width = Math.round(W * dpr); layer.height = Math.round(H * dpr);
       var c = layer.getContext('2d'), k, x, s = Math.min(W, H);
@@ -1388,14 +1440,26 @@ body.splashing .app { visibility: hidden; }
       var i, a;
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1;
       g.drawImage(layer, 0, 0, W, H);
-      g.fillStyle = '#fff6d8';
-      for (i = 0; i < stars.length; i++) {
-        var st = stars[i];
-        g.globalAlpha = animate ? 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * st.sp + st.ph)) : 0.8;
-        g.beginPath(); g.arc(st.x, st.y, st.r, 0, 6.2832); g.fill();
+      if (dMix > 0.003) { g.globalAlpha = dMix; g.drawImage(dayLayer, 0, 0, W, H); g.globalAlpha = 1; }
+      if (dMix < 0.99) {
+        g.fillStyle = '#fff6d8';
+        for (i = 0; i < stars.length; i++) {
+          var st = stars[i];
+          g.globalAlpha = (1 - dMix) * (animate ? 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * st.sp + st.ph)) : 0.8);
+          g.beginPath(); g.arc(st.x, st.y, st.r, 0, 6.2832); g.fill();
+        }
+        g.globalAlpha = 1;
+        for (i = 0; i < shoot.length; i++) drawShoot(shoot[i]);
       }
-      g.globalAlpha = 1;
-      for (i = 0; i < shoot.length; i++) drawShoot(shoot[i]);
+      if (dMix > 0.003) {
+        g.fillStyle = 'rgba(255,255,255,' + (0.85 * dMix).toFixed(3) + ')';
+        var cw = W + 240;
+        cloud(((t * 7 + W * 0.2) % cw) - 120, H * 0.12, 1.1);
+        cloud(((t * 4 + W * 0.65) % cw) - 120, H * 0.26, 0.85);
+        cloud(((t * 10 + W * 0.9) % cw) - 120, H * 0.38, 1.3);
+        g.fillStyle = 'rgba(255,255,255,' + (0.55 * dMix).toFixed(3) + ')';
+        cloud(((t * 5 + W * 0.45) % cw) - 120, H * 0.5, 1);
+      }
       g.lineCap = 'round';
       for (i = 0; i < blades.length; i++) {
         var b = blades[i];
@@ -1424,8 +1488,10 @@ body.splashing .app { visibility: hidden; }
     function frame(ts) {
       if (!running) return;
       if (!t0) t0 = ts;
-      var t = (ts - t0) / 1000, i;
-      if (t > nextShoot) {
+      var t = (ts - t0) / 1000, i, dts = Math.min(0.05, Math.max(0, t - lastT)); lastT = t;
+      dMix += (dTarget - dMix) * (1 - Math.exp(-dts * 1.6)); if (Math.abs(dTarget - dMix) < 0.003) dMix = dTarget;
+      if (dMix > 0.5 && shoot.length) shoot = [];
+      if (t > nextShoot && dMix < 0.5) {
         var dir = Math.random() < 0.5 ? 1 : -1, sp = 420 + Math.random() * 280, an = 0.35 + Math.random() * 0.3;
         shoot.push({ x: W * (0.15 + Math.random() * 0.7), y: Math.random() * H * 0.3, vx: Math.cos(an) * sp * dir, vy: Math.sin(an) * sp, age: 0, life: 0.9 + Math.random() * 0.6, len: 110 + Math.random() * 70, last: t });
         nextShoot = t + 2.5 + Math.random() * 3.5;
@@ -1450,13 +1516,14 @@ body.splashing .app { visibility: hidden; }
       if (!wanted || document.hidden) return;
       if (!size()) return;
       if (reduce.matches) { draw(0, false); return; }
-      running = true; t0 = 0; nextShoot = 1.2; shoot = [];
+      running = true; t0 = 0; lastT = 0; nextShoot = 1.2; shoot = [];
       raf = requestAnimationFrame(frame);
     }
     window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(begin, 150); });
     document.addEventListener('visibilitychange', begin);
     return {
-      show: function (on) { if (wanted === on) return; wanted = on; begin(); }
+      show: function (on) { if (wanted === on) return; wanted = on; begin(); },
+      setDay: function (d) { dTarget = d ? 1 : 0; if (!dSet) { dSet = true; dMix = dTarget; } if (reduce.matches) { dMix = dTarget; if (layer && wanted) draw(0, false); } }
     };
   })();
 
