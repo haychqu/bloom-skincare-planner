@@ -1728,7 +1728,7 @@ body.splashing .app { visibility: hidden; }
       while (nextT < ctx.currentTime + 1.2) { playStep(step, nextT); nextT += EIGHTH; step++; }
     }
     function startMusic() {
-      if (musicOn || !audible() || !ensure()) return;
+      if (musicOn || !audible() || document.hidden || !ensure()) return;
       musicOn = true;
       var t = ctx.currentTime;
       if (!mus) {
@@ -1757,7 +1757,7 @@ body.splashing .app { visibility: hidden; }
       return 'data:audio/wav;base64,' + btoa(bin);
     }
     function unlock() {
-      if (!AC || !audible()) return;
+      if (!AC || !audible() || document.hidden) return;
       try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; kept = true; } } catch (e) {}
       if (!kept && !keep) {
         try { keep = new Audio(silentWav()); keep.loop = true; keep.setAttribute('playsinline', ''); keep.volume = 0.01; } catch (e) { keep = null; }
@@ -1772,11 +1772,22 @@ body.splashing .app { visibility: hidden; }
       document.addEventListener(n, function () { if (audible() && !(ctx && ctx.state === 'running' && musicOn)) unlock(); }, true);
     });
     document.addEventListener('bloom:enter', function () { unlock(); startMusic(); play('chime'); });
+    /* stop all sound the moment the page is left (app switch, home button, locked screen, other tab) */
+    function hush() {
+      try { if (navigator.audioSession && kept) navigator.audioSession.type = 'auto'; } catch (e) {}
+      if (keep && !keep.paused) { try { keep.pause(); } catch (e) {} }
+      if (master && ctx) { try { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.value = 0; } catch (e) {} }
+      if (ctx && ctx.state !== 'suspended') { try { var sp = ctx.suspend(); if (sp && sp.catch) sp.catch(function () {}); } catch (e) {} }
+      clearInterval(musTimer); musTimer = 0; musicOn = false;
+    }
+    function away() { return document.hidden || (document.visibilityState && document.visibilityState !== 'visible'); }
     document.addEventListener('visibilitychange', function () {
-      if (!ctx) return;
-      if (document.hidden) { if (ctx.state === 'running') ctx.suspend(); if (keep && !keep.paused) keep.pause(); }
-      else if (audible()) { ensure(); applyVol(); }
+      if (away()) hush();
+      else if (audible() && ctx) { ensure(); applyVol(); if (!musicOn && !document.getElementById('splash')) startMusic(); }
     });
+    window.addEventListener('pagehide', hush);
+    window.addEventListener('blur', function () { if (away()) hush(); });
+    document.addEventListener('freeze', hush);
     document.addEventListener('click', function (e) {
       var t = e.target.closest ? e.target.closest('button, .tabs a, .step') : null;
       if (!t || t.id === 'enterBtn' || t.id === 'soundBtn' || t.id === 'volMute' || t.id === 'volDown' || t.id === 'volUp' || t.classList.contains('step') || t.classList.contains('fc-btn')) return;
