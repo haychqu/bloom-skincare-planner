@@ -262,6 +262,30 @@ body.night .msg:empty { display: none; }
 .chip.p { border-color: var(--accent); }
 .chip.f { border-color: #ff8a7a; color: #ffb1a6; }
 @media (prefers-reduced-motion: reduce) { .fc.in, .fc.out { animation: none !important; } .fc-btn, .chip { transition: none; } }
+/* morning sky: charcoal text on light frosted panels (fades back to butter yellow at night) */
+body.night { transition: color 0.8s ease; }
+body.night.is-day {
+  --bg: #cfeaff; --surface: rgba(255, 255, 255, 0.82); --surface-2: rgba(255, 255, 255, 0.7); --tint: rgba(255, 255, 255, 0.9);
+  --fg: #2b2f36; --muted: #4a515c; --line: #b9c6d8; --line-strong: #5d6b80;
+  --accent: #f2c63d; --accent-ink: #1f1a05; --blue: #1c5fb8;
+}
+body.night.is-day .top { text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9); }
+body.night.is-day .daybar, body.night.is-day .fc-review, body.night.is-day .statusrow, body.night.is-day .msg, body.night.is-day .tip,
+body.night.is-day .summary, body.night.is-day .legend, body.night.is-day #v-weeks > .sub, body.night.is-day #v-routine > div:first-child,
+body.night.is-day #v-routine > .foot, body.night.is-day .fc, body.night.is-day .vol-panel { background: rgba(255, 255, 255, 0.84); }
+body.night.is-day .card .msg { background: none; }
+body.night.is-day .card, body.night.is-day .stage, body.night.is-day .phase, body.night.is-day .fc { border-color: rgba(255, 255, 255, 1); }
+body.night.is-day .fc.stack { box-shadow: 0 7px 0 -3px rgba(255, 255, 255, 0.85), 0 7px 0 -2px rgba(90, 110, 140, 0.4), 0 14px 0 -6px rgba(255, 255, 255, 0.7), 0 14px 0 -5px rgba(90, 110, 140, 0.3); }
+body.night.is-day .fc-dot { border-color: rgba(43, 47, 54, 0.6); }
+body.night.is-day .fc-dot.cur { background: rgba(43, 47, 54, 0.35); }
+body.night.is-day .fc-dot.p { background: #d9a514; border-color: #d9a514; }
+body.night.is-day .fc-btn.fail, body.night.is-day .chip.f { color: #a8301f; border-color: #d4503b; }
+body.night.is-day .chip { color: var(--fg); }
+body.night.is-day .chip.p { border-color: #c9951a; }
+body.night.is-day .tabs a { color: var(--fg); }
+body.night.is-day #saveNote { background: rgba(255, 255, 255, 0.84); border-radius: 12px; padding: 0.4rem 0.7rem; display: inline-block; }
+body.night.is-day .sound-btn { background: rgba(255, 255, 255, 0.9); border-color: #fff; }
+body.night.is-day .vol-flower .ghost { stroke: rgba(43, 47, 54, 0.35); }
 /* button feel: hover lift, press squish, ripple, tick burst */
 .btn, .tabs a, .day, .daybar button, .x, .fc-btn, .chip { position: relative; overflow: hidden; transition: transform 0.15s ease, filter 0.15s ease, background 0.2s, box-shadow 0.2s; }
 .step { transition: transform 0.15s ease, background 0.2s; }
