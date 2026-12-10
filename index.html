@@ -327,6 +327,61 @@ body.touring .app { visibility: hidden; }
 .tour-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; text-align: left; color: var(--muted); }
 .tour-list b { color: var(--fg); }
 @media (prefers-reduced-motion: reduce) { .tour-flower { animation: none; } .tour-card.in, .tour-seed.watered .tdrops, .tour-seed.watered .tseed { animation: none !important; } #tour { transition: none; } }
+/* dashboard */
+.greet { margin: 0; font-family: var(--font-display); font-size: 1.35rem; line-height: 1.25; }
+.glass { background: rgba(11, 18, 48, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 14px; }
+.statsrow { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0.6rem 0.9rem; margin: 0; }
+.statsrow p { margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.statsrow b { font-size: 1.5rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.statsrow span { font-size: 0.8rem; color: var(--muted); }
+.dprog { padding: 0.65rem 0.9rem 0.8rem; display: flex; flex-direction: column; gap: 0.5rem; margin: 0; }
+.dprog-t { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.95rem; }
+.dprog-t span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #f4a7c9, #f2c63d); transition: width 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.cta-row { justify-content: center; }
+.cta { width: 100%; min-height: 3.1rem; font-size: 1.05rem; }
+.toast { position: fixed; z-index: 120; left: 50%; bottom: max(5.5rem, calc(env(safe-area-inset-bottom, 0px) + 5rem)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  max-width: min(92vw, 26rem); padding: 0.75rem 1.1rem; border-radius: 16px; text-align: center; font-weight: 600;
+  background: rgba(11, 18, 48, 0.95); color: #fff1a8; border: 1.5px solid rgba(255, 255, 255, 0.9); transition: opacity 0.4s ease, transform 0.4s ease; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.petal-fall { position: fixed; z-index: 115; top: -20px; width: 12px; height: 18px; border-radius: 60% 40% 60% 40%; opacity: 0.9; pointer-events: none; animation: petalfall 4s linear forwards; }
+@keyframes petalfall { to { transform: translate(40px, 105vh) rotate(540deg); opacity: 0.2; } }
+/* progress page */
+.day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; line-height: 1; }
+.day .dn { font-size: 0.74rem; }
+.day .mk { font-size: 0.62rem; min-height: 0.7rem; line-height: 0.7rem; }
+.day.picked { outline: 2px solid var(--fg); outline-offset: 2px; }
+.dot { display: inline-grid; place-items: center; font-size: 0.65rem; font-style: normal; line-height: 1; width: 18px; height: 18px; }
+.dot.fut { border-style: dashed; opacity: 0.5; }
+.dot.tod { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--blue); width: 12px; height: 12px; margin: 3px; }
+body.night .legend { background: rgba(11, 18, 48, 0.66); }
+#dayDetail { display: flex; flex-direction: column; gap: 0.6rem; }
+#dayDetail h2 { outline: none; }
+.dd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.dd-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.dd-list li { display: grid; grid-template-columns: 1.2rem 1fr; column-gap: 0.3rem; font-size: 0.95rem; }
+.dd-list li em { grid-column: 2; font-style: normal; font-size: 0.78rem; color: var(--muted); }
+.dd-list li.p span { color: var(--accent); font-weight: 700; }
+.dd-list li.f span { color: #ff8a7a; }
+@media (max-width: 380px) { .dd-grid { grid-template-columns: 1fr; } }
+/* editable lists with reordering */
+.mv { display: flex; flex-direction: column; gap: 2px; }
+.x.sm { width: 1.8rem; height: 1.45rem; min-height: 0; font-size: 0.85rem; padding: 0; line-height: 1; }
+.x.sm:disabled { opacity: 0.3; }
+.edit-list li.mvrow, .edit-list li.tour-row { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+.tour-row { display: grid; gap: 0.5rem; }
+.tour-lead { font-size: 1.1rem; color: var(--fg); }
+.tour-benefits { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; color: var(--fg); }
+.tour-benefits li::before { content: '\2713'; color: var(--accent); margin-right: 0.5rem; }
+.tour-fine { font-size: 0.9rem; }
+.tabs a { font-size: 0.82rem; line-height: 1.15; padding: 0 0.3rem; }
+body.night.is-day .glass, body.night.is-day .toast { background: rgba(255, 255, 255, 0.86); }
+body.night.is-day .toast { color: #2b2f36; }
+body.night.is-day .bar { background: rgba(43, 47, 54, 0.15); }
+body.night.is-day .greet { text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9); }
+body.night.is-day .tour-card { background: rgba(255, 255, 255, 0.9); }
+@media (prefers-reduced-motion: reduce) { .bar i, .toast { transition: none; } .petal-fall { display: none; } }
 /* button feel: hover lift, press squish, ripple, tick burst */
 .btn, .tabs a, .day, .daybar button, .x, .fc-btn, .chip { position: relative; overflow: hidden; transition: transform 0.15s ease, filter 0.15s ease, background 0.2s, box-shadow 0.2s; }
 .step { transition: transform 0.15s ease, background 0.2s; }
@@ -445,16 +500,17 @@ body.splashing .app { visibility: hidden; }
   <header class="top">
     <div>
       <h1 class="brand">Bloom</h1>
-      <p class="brand-sub">A 12-week skincare planner. Your flower grows as you show up.</p>
+      <p class="brand-sub">Build a skincare routine that actually sticks.</p>
     </div>
     <nav class="tabs" aria-label="Sections">
-      <a id="tab-today" href="#today">Today</a>
-      <a id="tab-weeks" href="#weeks">12 Weeks</a>
-      <a id="tab-routine" href="#routine">My Routine</a>
+      <a id="tab-today" href="#today">Today’s Routine</a>
+      <a id="tab-weeks" href="#weeks">My Progress</a>
+      <a id="tab-routine" href="#routine">Edit My Routine</a>
     </nav>
   </header>
 
   <section id="v-today" class="view" aria-label="Today">
+    <p id="greet" class="greet" hidden></p>
     <div class="statusrow">
       <div>
         <p id="stageName" class="stage-name">Seed</p>
@@ -463,6 +519,11 @@ body.splashing .app { visibility: hidden; }
       <p class="streak"><b id="streakN">0</b> <span id="streakT">day streak</span></p>
     </div>
     <div class="stage"><canvas id="flower" role="img" aria-label="Your flower"></canvas></div>
+
+    <div id="stats" class="statsrow glass" hidden>
+      <p><b id="stDone">0</b><span>days completed</span></p>
+      <p><b id="stLeft">84</b><span>days to go</span></p>
+    </div>
 
     <div id="daybar" class="daybar" hidden>
       <button id="prevDay" type="button" aria-label="Previous day">&#8249;</button>
@@ -473,17 +534,23 @@ body.splashing .app { visibility: hidden; }
       <button id="nextDay" type="button" aria-label="Next day">&#8250;</button>
     </div>
 
+    <div id="dprog" class="dprog glass" hidden>
+      <div class="dprog-t"><span id="dprogT"></span><span id="dprogP"></span></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progress for this day"><i id="dprogF"></i></div>
+    </div>
+
     <p id="msg" class="msg" aria-live="polite"></p>
+    <div class="row cta-row"><button id="cta" class="btn cta" type="button" hidden></button></div>
 
     <section id="onboard" class="card" hidden>
-      <h2>Grow a flower in 12 weeks</h2>
-      <p class="lead">Tick off your morning and evening skincare steps. Every step you finish helps your flower grow. If you miss a day, your flower keeps what it has grown.</p>
-      <div class="row"><button id="beginBtn" class="btn" type="button">Plant my seed</button></div>
-      <p class="sub">You can change your steps any time in My Routine.</p>
+      <h2>Build a skincare routine that actually sticks</h2>
+      <p class="lead">Small daily steps. Healthier habits. Watch your flower grow as you build a routine you can keep. If you miss a day, your flower keeps what it has grown.</p>
+      <div class="row"><button id="beginBtn" class="btn" type="button">Start My 12-Week Journey</button></div>
+      <p class="sub">You can change your steps any time in Edit My Routine.</p>
     </section>
 
     <section id="finish" class="card" hidden>
-      <h2>You finished all 12 weeks</h2>
+      <h2 id="finishH" tabindex="-1">Your 12 weeks are complete</h2>
       <p class="lead" id="finishText"></p>
       <div class="row"><a class="btn ghost" style="display:inline-grid;place-items:center;text-decoration:none" href="#routine">Start a new 12 weeks</a></div>
     </section>
@@ -492,18 +559,25 @@ body.splashing .app { visibility: hidden; }
     <p id="tip" class="tip" hidden></p>
   </section>
 
-  <section id="v-weeks" class="view" aria-label="12 Weeks" hidden>
+  <section id="v-weeks" class="view" aria-label="My Progress" hidden>
     <p class="summary" id="sumLine"></p>
-    <div id="weeksList" class="view"></div>
-    <div class="legend" aria-hidden="true">
-      <span><i class="dot"></i>Nothing yet</span>
-      <span><i class="dot some"></i>Some steps</span>
-      <span><i class="dot full"></i>All steps</span>
+    <div id="overall" class="dprog glass" hidden>
+      <div class="dprog-t"><span id="ovT"></span><span id="ovP"></span></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Flower growth across the 12 weeks"><i id="ovF"></i></div>
     </div>
-    <p class="sub">Tap a day to open it and tick steps.</p>
+    <section id="dayDetail" class="card" hidden aria-live="polite"></section>
+    <div id="weeksList" class="view"></div>
+    <div class="legend">
+      <span><i class="dot full" aria-hidden="true">&#10003;</i>All steps</span>
+      <span><i class="dot some" aria-hidden="true">&#9680;</i>Some steps</span>
+      <span><i class="dot" aria-hidden="true">&ndash;</i>Nothing ticked</span>
+      <span><i class="dot fut" aria-hidden="true"></i>Not yet</span>
+      <span><i class="dot tod" aria-hidden="true"></i>Today</span>
+    </div>
+    <p class="sub">Tap a day to see what you did. Nothing changes until you choose to open that day.</p>
   </section>
 
-  <section id="v-routine" class="view" aria-label="My Routine" hidden></section>
+  <section id="v-routine" class="view" aria-label="Edit My Routine" hidden></section>
 
   <p id="saveNote" class="foot"></p>
 </main>
@@ -766,12 +840,14 @@ body.splashing .app { visibility: hidden; }
   }
   function stageOf(p, total) {
     if (total < 0.01) return 'Seed';
-    if (p < 0.07) return 'Sprout';
-    if (p < 0.2) return 'Seedling';
-    if (p < 0.34) return 'Bud';
-    if (p < 0.6) return 'Opening';
-    if (p < 0.92) return 'Blooming';
-    return 'Full bloom';
+    if (p < 0.12) return 'Sprout';
+    if (p < 0.5) return 'Growing';
+    if (p < 0.995) return 'Budding';
+    return 'Full Bloom';
+  }
+  function dayCount(i) {
+    var e = S.log[keyAt(i)], an = e && e.an ? e.an : S.am.length, pn = e && e.pn ? e.pn : S.pm.length;
+    return { done: e ? Math.min(e.a.length, an) + Math.min(e.p.length, pn) : 0, total: an + pn };
   }
   var sel = 0;
   function selToToday() {
@@ -1161,6 +1237,7 @@ body.splashing .app { visibility: hidden; }
     if (review) h += '<div class="fc-review"><p class="sub">Your answers. Press one to change it.</p>' + review + '</div>';
     return h + '</div>';
   }
+  function weekFull(i) { var w = Math.floor(i / 7), n = 0, d; for (d = 0; d < 7; d++) if (w * 7 + d < DAYS && dayPts(w * 7 + d) >= 0.999) n++; return n; }
   function tickWait() {
     var el = $('#fcLeft');
     if (!el) { clearInterval(deckTimer); deckTimer = 0; return; }
@@ -1188,9 +1265,14 @@ body.splashing .app { visibility: hidden; }
     if (cur.kind !== 'card') return;
     deckBusy = true;
     var keepFocus = document.activeElement && document.activeElement.classList.contains('fc-btn');
+    var stBefore = stageOf(stats().p, stats().total), ptsBefore = dayPts(sel), wkFullBefore = weekFull(sel);
     setAnswer(e, cur.which, cur.step.id, pass ? 'p' : 'f');
     var setDone = !pendingOf(cur.which, e).length ? cur.which : null;
     save(); syncStats();
+    var stAfter = stageOf(stats().p, stats().total);
+    if (pass && stAfter !== stBefore) { toast(stAfter === 'Full Bloom' ? 'Your flower is in full bloom. What a journey.' : 'Your flower has grown into the ' + stAfter.toLowerCase() + ' stage.'); if (stAfter === 'Full Bloom') petalRain(); }
+    else if (pass && weekFull(sel) > wkFullBefore && weekFull(sel) === 7) toast('Week ' + (Math.floor(sel / 7) + 1) + ' complete. Look how far you\u2019ve grown.');
+    else if (pass && ptsBefore < 0.999 && dayPts(sel) >= 0.999) toast(sel === tIdx() ? 'Today\u2019s routine is complete. Beautiful.' : 'That day is complete. Lovely catch-up.');
     document.dispatchEvent(new CustomEvent('bloom:answer', { detail: { pass: pass, set: setDone, el: btn } }));
     var card = $('#routines .fc');
     if (card) { card.classList.remove('in'); card.classList.add('out', pass ? 'out-pass' : 'out-fail'); }
@@ -1220,6 +1302,26 @@ body.splashing .app { visibility: hidden; }
     if (typeof scene !== 'undefined' && scene && scene.setDay) scene.setDay(day);
     document.body.classList.toggle('is-day', day);
   }
+  function renderDash(st) {
+    var has = !!S.start, t = tIdx(), g = $('#greet'), hr = new Date().getHours();
+    g.hidden = !has;
+    if (has) g.textContent = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + '. Let\u2019s keep growing.';
+    $('#stats').hidden = !has; $('#dprog').hidden = !has;
+    var cta = $('#cta');
+    if (!has) { cta.hidden = true; return; }
+    $('#stDone').textContent = st.full;
+    $('#stLeft').textContent = Math.max(0, DAYS - 1 - Math.min(t, DAYS));
+    var dc = dayCount(sel), pc = dc.total ? Math.round(dc.done / dc.total * 100) : 0;
+    $('#dprogT').textContent = dc.total ? dc.done + ' of ' + dc.total + ' steps completed' + (sel === t ? ' today' : '') : 'No steps yet';
+    $('#dprogP').textContent = pc + '%';
+    $('#dprogF').style.width = pc + '%';
+    var pb = $('#dprog .bar'); pb.setAttribute('aria-valuenow', String(pc)); pb.setAttribute('aria-valuetext', dc.done + ' of ' + dc.total + ' steps');
+    var cur = current(entry(false));
+    cta.hidden = false;
+    if (t > DAYS - 1) { var done84 = st.p >= 0.995; cta.textContent = done84 ? 'Celebrate My Bloom' : 'Review My 12 Weeks'; cta.setAttribute('data-act', done84 ? 'celebrate' : 'progress'); }
+    else if (cur.kind === 'card') { cta.textContent = sel === t ? 'Complete Today\u2019s Routine' : 'Complete This Day'; cta.setAttribute('data-act', 'focus'); }
+    else { cta.textContent = 'View Today\u2019s Progress'; cta.setAttribute('data-act', 'progress'); }
+  }
   function syncStats() {
     var st = stats(), has = !!S.start, name = stageOf(st.p, st.total), pct = Math.round(st.p * 100);
     $('#stageName').textContent = has ? name : 'Thirsty seed';
@@ -1230,15 +1332,16 @@ body.splashing .app { visibility: hidden; }
     var m;
     if (!has) m = 'Your seed is drying out. Plant it to give it water.';
     else {
-      var cur = current(entry(false));
-      if (cur.kind === 'card') m = sel === tIdx() ? 'Pass or fail each step to water your flower.' : 'Missed a day? Answer the steps to catch up.';
-      else if (cur.kind === 'wait') m = 'Evening steps open at ' + fmtClock.format(new Date(cur.at)) + '.';
-      else if (cur.kind === 'done') m = stats().total > 0 && dayPts(sel) > 0 ? 'All answered. Your flower grew.' : 'All answered. Tomorrow is a new chance.';
-      else m = 'Add some steps in My Routine to begin.';
+      var cur = current(entry(false)), dc = dayCount(sel);
+      if (cur.kind === 'card') m = sel !== tIdx() ? 'Catching up on a past day. Every step counts.' : dc.done === 0 ? 'Every little step counts.' : 'You\u2019re building something beautiful.';
+      else if (cur.kind === 'wait') m = 'Morning done. Your evening steps open at ' + fmtClock.format(new Date(cur.at)) + '.';
+      else if (cur.kind === 'done') m = dc.done > 0 ? 'Look how far you\u2019ve grown. Your flower is ' + pct + '% grown.' : 'Tomorrow is a new chance. Your flower keeps everything it has grown.';
+      else m = 'Add some steps in Edit My Routine to begin.';
     }
     $('#msg').textContent = m;
     setTarget(st.p);
     applyDay();
+    renderDash(st);
   }
   function renderToday() {
     var has = !!S.start, t = tIdx();
@@ -1260,27 +1363,83 @@ body.splashing .app { visibility: hidden; }
       $('#nextDay').disabled = sel >= last;
       renderDeck(true);
       $('#tip').innerHTML = '<b>' + PHASES[Math.floor(w / 4)].name + ' · Week ' + (w + 1) + ' tip</b> ' + esc(TIPS[w]);
-      if (over) $('#finishText').textContent = 'Your flower is ' + Math.round(stats().p * 100) + '% grown. You can still open any day to catch up.';
+      if (over) {
+        var fp = stats().p, real = fp >= 0.995;
+        $('#finishH').textContent = real ? 'You reached full bloom' : 'Your 12 weeks are complete';
+        $('#finishText').textContent = real ? 'You showed up for 12 weeks and your flower is fully grown. Beautiful work.' : (fp < 0.01 ? 'Your seed is still waiting for its first drop of water.' : 'Your flower is ' + Math.round(fp * 100) + '% grown and keeps everything it has grown.') + ' Open any day in My Progress to catch up, or begin a new 12 weeks.';
+      }
     }
     syncStats();
   }
   $('#prevDay').addEventListener('click', function () { sel--; renderToday(); });
   $('#nextDay').addEventListener('click', function () { sel++; renderToday(); });
-  $('#beginBtn').addEventListener('click', function () {
-    S.start = isoOfNum(todayNum()); sel = 0; save(); renderToday();
-    waterBurst();
+  $('#beginBtn').addEventListener('click', function () { tourOpen(true); });
+  var toastT = 0;
+  function toast(msg) {
+    var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 4200);
+  }
+  function petalRain() {
+    if (reduce.matches) return;
+    var cols = ['#f4a7c9', '#ff8a7a', '#fff1a8', '#b9a2f0'];
+    for (var i = 0; i < 28; i++) {
+      var el = document.createElement('i'); el.className = 'petal-fall';
+      el.style.left = (Math.random() * 100) + 'vw'; el.style.background = cols[i % 4];
+      el.style.animationDelay = (Math.random() * 1.8) + 's'; el.style.animationDuration = (3.2 + Math.random() * 2.4) + 's';
+      document.body.appendChild(el);
+      (function (n) { setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 7500); })(el);
+    }
+  }
+  $('#cta').addEventListener('click', function () {
+    var act = this.getAttribute('data-act');
+    if (act === 'focus') { var f = $('#fcPass'); var box = $('#routines'); if (box) box.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' }); if (f) f.focus({ preventScroll: true }); }
+    else if (act === 'progress') { detailDay = sel; location.hash = '#weeks'; }
+    else if (act === 'celebrate') {
+      var fn = $('#finish'); fn.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' }); $('#finishH').focus({ preventScroll: true });
+      if (stats().p >= 0.995) { petalRain(); document.dispatchEvent(new CustomEvent('bloom:answer', { detail: { pass: true, set: 'p', el: this } })); }
+    }
   });
 
   /* ---------- 12 weeks ---------- */
+  var detailDay = null;
+  function stepRows(which, steps, e) {
+    if (!steps.length) return '';
+    var h = '<div><p class="fc-lab">' + (which === 'a' ? 'Morning' : 'Evening') + '</p><ul class="dd-list">';
+    steps.forEach(function (st) {
+      var v = ans(e, which, st.id);
+      h += '<li class="' + (v || 'o') + '"><span aria-hidden="true">' + (v === 'p' ? '\u2713' : v === 'f' ? '\u2715' : '\u25CB') + '</span> ' + esc(st.name) + '<em>' + (v === 'p' ? 'Done' : v === 'f' ? 'Skipped' : 'Not answered') + '</em></li>';
+    });
+    return h + '</ul></div>';
+  }
+  function renderDetail() {
+    var box = $('#dayDetail'), t = tIdx();
+    if (!S.start) { box.hidden = true; return; }
+    if (detailDay === null || detailDay > DAYS - 1) detailDay = Math.min(Math.max(t, 0), DAYS - 1);
+    var i = detailDay, e = S.log[keyAt(i)], fut = i > t, dc = dayCount(i), pts = dayPts(i);
+    var status = fut ? 'Not started yet' : pts >= 0.999 ? 'Completed. All steps done.' : dc.done > 0 ? 'Partly completed. ' + dc.done + ' of ' + dc.total + ' steps done.' : 'Nothing ticked yet.';
+    var h = '<p class="eyebrow">Week ' + (Math.floor(i / 7) + 1) + ' \u00B7 Day ' + (i % 7 + 1) + (i === t ? ' \u00B7 Today' : '') + '</p><h2 id="ddH" tabindex="-1">' + fmtLong.format(dateAt(i)) + '</h2><p class="lead">' + status + '</p>';
+    if (!fut) {
+      h += '<div class="dd-grid">' + stepRows('a', S.am, e) + stepRows('p', S.pm, e) + '</div>';
+      h += '<div class="row"><button class="btn ghost" type="button" id="ddOpen" data-i="' + i + '">' + (i === t ? 'Go to today\u2019s routine' : 'Open this day to review or change it') + '</button></div>';
+    } else h += '<p class="sub">This day opens when you get there. Your flower will be waiting.</p>';
+    box.innerHTML = h; box.hidden = false;
+  }
   function renderWeeks() {
     var st = stats(), t = tIdx(), h = '', ph, w, d, i;
+    var ov = $('#overall'); ov.hidden = !S.start;
     if (!S.start) {
-      $('#sumLine').innerHTML = 'Your 12 weeks begin when you plant your seed on the <a href="#today">Today</a> tab.';
+      $('#sumLine').innerHTML = 'Your 12 weeks begin when you plant your seed in <a href="#today">Today\u2019s Routine</a>.';
     } else {
-      $('#sumLine').innerHTML = '<span><b>' + st.full + '</b> full days</span><span><b>' + (st.full + st.some) + '</b> of 84 days with progress</span><span><b>' + st.streak + '</b> day streak</span>';
+      var cw = Math.floor(Math.min(t, DAYS - 1) / 7), cp = 0;
+      for (d = 0; d < 7; d++) if (dayPts(cw * 7 + d) > 0) cp++;
+      $('#sumLine').innerHTML = '<span><b>' + st.full + '</b> days completed</span><span><b>' + st.streak + '</b> day streak</span><span>Week <b>' + (cw + 1) + '</b>: ' + cp + ' of 7 days with progress</span>';
+      var pct = Math.round(st.p * 100);
+      $('#ovT').textContent = stageOf(st.p, st.total) + ' \u00B7 ' + (st.full + st.some) + ' of 84 days with progress';
+      $('#ovP').textContent = pct + '% grown'; $('#ovF').style.width = pct + '%';
+      var ob = $('#overall .bar'); ob.setAttribute('aria-valuenow', String(pct)); ob.setAttribute('aria-valuetext', pct + ' percent grown');
     }
     for (ph = 0; ph < 3; ph++) {
-      h += '<section class="phase"><h2>' + PHASES[ph].name + '<span>' + PHASES[ph].weeks + ' · ' + PHASES[ph].line + '</span></h2>';
+      h += '<section class="phase"><h2>' + PHASES[ph].name + '<span>' + PHASES[ph].weeks + ' \u00B7 ' + PHASES[ph].line + '</span></h2>';
       for (w = ph * 4; w < ph * 4 + 4; w++) {
         var days = '', prog = 0;
         for (d = 0; d < 7; d++) {
@@ -1288,20 +1447,26 @@ body.splashing .app { visibility: hidden; }
           if (!S.start) { days += '<button class="day future" type="button" disabled aria-label="Week ' + (w + 1) + ', day ' + (d + 1) + '"></button>'; continue; }
           var pts = dayPts(i), fut = i > t, state = pts >= 0.999 ? 'full' : pts > 0 ? 'some' : 'none';
           if (pts > 0) prog++;
-          var dt = dateAt(i), say = state === 'full' ? 'all steps done' : state === 'some' ? 'some steps done' : fut ? 'not yet' : 'nothing ticked';
-          days += '<button class="day ' + state + (fut ? ' future' : '') + (i === t ? ' today' : '') + '" type="button" data-i="' + i + '"' + (fut ? ' disabled' : '') + ' aria-label="Week ' + (w + 1) + ', day ' + (d + 1) + ', ' + fmtLong.format(dt) + ': ' + say + '">' + dt.getUTCDate() + '</button>';
+          var dt = dateAt(i), say = fut ? 'not yet' : state === 'full' ? 'completed' : state === 'some' ? 'partly completed' : 'nothing ticked';
+          var mk = fut ? '' : state === 'full' ? '\u2713' : state === 'some' ? '\u25D0' : '\u2013';
+          days += '<button class="day ' + state + (fut ? ' future' : '') + (i === t ? ' today' : '') + (i === detailDay ? ' picked' : '') + '" type="button" data-i="' + i + '"' + (fut ? ' disabled' : '') + ' aria-pressed="' + (i === detailDay) + '" aria-label="Week ' + (w + 1) + ', day ' + (d + 1) + ', ' + fmtLong.format(dt) + (i === t ? ', today' : '') + ': ' + say + '"><span class="dn">' + dt.getUTCDate() + '</span><span class="mk" aria-hidden="true">' + mk + '</span></button>';
         }
         h += '<div class="wk' + (t !== null && Math.floor(Math.min(t, DAYS - 1) / 7) === w ? ' cur' : '') + '"><span class="wk-l">Wk ' + (w + 1) + '</span>' + days + '<span class="wk-n" aria-label="' + prog + ' of 7 days with progress">' + (S.start ? prog + '/7' : '') + '</span></div>';
       }
       h += '</section>';
     }
     $('#weeksList').innerHTML = h;
+    renderDetail();
   }
   $('#weeksList').addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('.day') : null;
     if (!b || b.disabled || !b.hasAttribute('data-i')) return;
-    sel = +b.getAttribute('data-i');
-    location.hash = '#today';
+    detailDay = +b.getAttribute('data-i'); renderWeeks();
+    var box = $('#dayDetail'); box.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'nearest' }); var hd = $('#ddH'); if (hd) hd.focus({ preventScroll: true });
+  });
+  $('#dayDetail').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('#ddOpen') : null; if (!b) return;
+    sel = +b.getAttribute('data-i'); location.hash = '#today';
   });
 
   /* ---------- my routine ---------- */
@@ -1310,7 +1475,7 @@ body.splashing .app { visibility: hidden; }
   function editCard(which, label, steps) {
     var h = '<section class="card"><h2>' + label + '</h2><ul class="edit-list">';
     steps.forEach(function (s, i) {
-      h += '<li><input class="field" type="text" maxlength="30" value="' + esc(s.name) + '" data-r="' + which + '" data-id="' + esc(s.id) + '" aria-label="' + label + ' step ' + (i + 1) + '"><button class="x" type="button" data-rm="' + which + '" data-id="' + esc(s.id) + '" aria-label="Remove ' + esc(s.name) + '">&times;</button></li>';
+      h += '<li class="mvrow"><span class="mv"><button type="button" class="x sm" data-mvw="' + which + '" data-d="-1" data-id="' + esc(s.id) + '" aria-label="Move ' + esc(s.name) + ' up"' + (i === 0 ? ' disabled' : '') + '>&#8593;</button><button type="button" class="x sm" data-mvw="' + which + '" data-d="1" data-id="' + esc(s.id) + '" aria-label="Move ' + esc(s.name) + ' down"' + (i === steps.length - 1 ? ' disabled' : '') + '>&#8595;</button></span><input class="field" type="text" maxlength="30" value="' + esc(s.name) + '" data-r="' + which + '" data-id="' + esc(s.id) + '" aria-label="' + label + ' step ' + (i + 1) + '"><button class="x" type="button" data-rm="' + which + '" data-id="' + esc(s.id) + '" aria-label="Remove ' + esc(s.name) + '">&times;</button></li>';
     });
     h += '</ul>';
     if (steps.length < 8) h += '<form class="add" data-r="' + which + '"><input class="field" type="text" id="add-' + which + '" maxlength="30" placeholder="Add a step" autocomplete="off" aria-label="Add a ' + label.toLowerCase() + ' step"><button class="btn" type="submit">Add</button></form>';
@@ -1318,7 +1483,7 @@ body.splashing .app { visibility: hidden; }
     return h + '</section>';
   }
   function renderRoutine() {
-    var h = '<div><h2 class="stage-name">Your steps</h2><p class="lead">Keep it short. Three steps in the morning and two at night is plenty. Changes apply from now on, and days you already ticked stay as they are.</p></div>';
+    var h = '<div><h2 class="stage-name">Edit my routine</h2><p class="lead">Rename, reorder, add or remove steps. Keep it short. Changes apply from now on, and days you already answered stay as they are.</p></div>';
     h = accountHtml() + h;
     h += editCard('a', 'Morning', S.am) + editCard('p', 'Evening', S.pm);
     h += '<section class="card"><h2>Start date</h2><p class="lead">Week 1 begins on this day.</p><div class="row"><input class="field" style="max-width:14rem" type="date" id="startDate" value="' + (S.start || '') + '" max="' + isoOfNum(todayNum()) + '" aria-label="Start date"></div></section>';
@@ -1367,7 +1532,10 @@ body.splashing .app { visibility: hidden; }
     if (b.id === 'noDel') { acct.confirmDel = false; renderRoutine(); return; }
     if (b.id === 'doDel') { signOut(true); return; }
     if (b.id === 'changeEmail') { acct.step = 'email'; acct.msg = ''; acct.focus = 'em'; renderRoutine(); return; }
-    if (b.hasAttribute('data-rm')) {
+    if (b.hasAttribute('data-mvw')) {
+      var mw = b.getAttribute('data-mvw'), ML = mw === 'a' ? S.am : S.pm, mi = ML.map(function (x) { return x.id; }).indexOf(b.getAttribute('data-id')), mj = mi + (+b.getAttribute('data-d'));
+      if (mi > -1 && mj > -1 && mj < ML.length) { var mt = ML[mi]; ML[mi] = ML[mj]; ML[mj] = mt; save(); renderRoutine(); var nb = $('#v-routine [data-mvw="' + mw + '"][data-d="' + b.getAttribute('data-d') + '"][data-id="' + b.getAttribute('data-id') + '"]'); if (nb && !nb.disabled) nb.focus(); }
+    } else if (b.hasAttribute('data-rm')) {
       var which = b.getAttribute('data-rm'), id = b.getAttribute('data-id'), f = function (s) { return s.id !== id; };
       if (which === 'a') S.am = S.am.filter(f); else S.pm = S.pm.filter(f);
       save(); renderRoutine();
@@ -1600,7 +1768,7 @@ body.splashing .app { visibility: hidden; }
     var AC = window.AudioContext || window.webkitAudioContext;
     var btn = $('#soundBtn'), panel = $('#volPanel'), flower = $('#volFlower'), vlabel = $('#volLabel'), mbtn = $('#volMute');
     try {
-      on = localStorage.getItem(PREF) !== '0';
+      on = localStorage.getItem(PREF) === '1';
       var sv = parseInt(localStorage.getItem(VOL), 10);
       if (sv >= 0 && sv <= MAXV) level = sv;
     } catch (e) {}
@@ -1899,33 +2067,42 @@ body.splashing .app { visibility: hidden; }
     if (t !== lastT) { lastT = t; selToToday(); route(true); }
   });
 
-  /* ---------- first-time tour ---------- */
-  var TOUR_KEY = 'bloom-tour';
-  var SUG = {
-    a: [['Cleanse', 'Gentle face wash, lukewarm water'], ['Moisturise', 'A light layer on face and neck'], ['Sunscreen', 'SPF 30 or higher, every morning'], ['Toner', 'A few drops on a cotton pad'], ['Serum', 'A thin layer before moisturiser'], ['Lip balm', 'Keep lips soft']],
-    p: [['Cleanse', 'Wash off the day, then pat dry'], ['Moisturise', 'Your skin repairs itself overnight'], ['Toner', 'A few drops on a cotton pad'], ['Serum', 'A thin layer before moisturiser'], ['Lip balm', 'Keep lips soft'], ['Spot care', 'Only where you need it']]
-  };
+  /* ---------- first-time journey ---------- */
+  var TOUR_KEY = 'bloom-tour', TOUR_ST = 'bloom-tour-state', idCtr = 0;
+  var HINTS = { cleanser: 'Gentle, lukewarm water', serum: 'A thin layer before moisturiser', moisturiser: 'A light layer on face and neck', spf: 'SPF 30 or higher, every morning', treatment: 'Only if you use one' };
+  var TDEF = { a: ['Cleanser', 'Serum', 'Moisturiser', 'SPF'], p: ['Cleanser', 'Treatment', 'Moisturiser'] };
   var tour = null;
+  function tid() { return 'n' + Date.now().toString(36).slice(-6) + (idCtr++).toString(36); }
+  function tItem(n) { return { id: tid(), name: n, hint: HINTS[n.toLowerCase()] || '' }; }
   function tourDone() { try { return localStorage.getItem(TOUR_KEY) === 'done'; } catch (e) { return false; } }
-  function tourMark() { try { localStorage.setItem(TOUR_KEY, 'done'); } catch (e) {} }
+  function tourMark() { try { localStorage.setItem(TOUR_KEY, 'done'); localStorage.removeItem(TOUR_ST); } catch (e) {} }
+  function tourSave() { if (!tour) return; try { localStorage.setItem(TOUR_ST, JSON.stringify({ n: tour.n, a: tour.a, p: tour.p })); } catch (e) {} }
+  function tourLoad() {
+    try {
+      var o = JSON.parse(localStorage.getItem(TOUR_ST) || 'null');
+      if (!o || typeof o !== 'object') return null;
+      var ok = function (L) { return Array.isArray(L) ? L.slice(0, 8).map(function (x) { return { id: String(x.id || tid()).slice(0, 20), name: String(x.name || '').slice(0, 30), hint: String(x.hint || '').slice(0, 80) }; }).filter(function (x) { return x.name; }) : null; };
+      var a = ok(o.a), p = ok(o.p), n = Math.max(0, Math.min(3, +o.n || 0));
+      return a && p ? { n: n, a: a, p: p } : null;
+    } catch (e) { return null; }
+  }
   var TOUR_FLOWER = '<svg class="tour-flower" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><g fill="#ff8a7a" opacity="0.9">' +
     [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map(function (r) { return '<ellipse cx="0" cy="-27" rx="8" ry="17" transform="rotate(' + r + ')"/>'; }).join('') +
     '</g><g fill="#f4a7c9">' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (r) { return '<ellipse cx="0" cy="-26" rx="10" ry="20" transform="rotate(' + r + ')"/>'; }).join('') +
     '</g><circle r="11" fill="#f3b63c"/><circle r="5" fill="#8a5a22"/></svg>';
   var TOUR_SEED = '<svg class="tour-seed" viewBox="0 0 120 90" aria-hidden="true" focusable="false"><rect x="0" y="40" width="120" height="50" rx="10" fill="#5b3f2c"/><path d="M0 40h120" stroke="#2f7a52" stroke-width="5"/>' +
     '<ellipse class="tseed" cx="60" cy="64" rx="9" ry="6" fill="#c89a5a" transform="rotate(-20 60 64)"/><g class="tdrops" fill="#8fd0ff"><path d="M48 6c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z"/><path d="M62 0c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z"/><path d="M76 8c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z"/></g></svg>';
-  function tourPick(which) {
-    var out = [];
-    (which === 'a' ? S.am : S.pm).forEach(function (s) { out.push(s.name); });
-    return out;
-  }
-  function tourOpen() {
-    if (tour || S.start || tourDone()) return;
-    var el = document.createElement('div');
+  function tourOpen(force) {
+    if (tour) return;
+    if (!force && (tourDone())) return;
+    var st = tourLoad(), el = document.createElement('div');
+    if (S.start && !(st && st.n === 3) && !force) return;
     el.id = 'tour'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'tourH');
     document.body.appendChild(el);
     document.body.classList.add('touring');
-    tour = { el: el, n: 0, planted: false, a: tourPick('a'), p: tourPick('p'), err: '' };
+    tour = { el: el, n: st ? st.n : 0, planted: !!S.start, err: '',
+      a: st ? st.a : TDEF.a.map(tItem), p: st ? st.p : TDEF.p.map(tItem) };
+    if (S.start) tour.n = 3;
     tourRender(false);
   }
   function tourClose(mark) {
@@ -1936,78 +2113,84 @@ body.splashing .app { visibility: hidden; }
     el.classList.add('out');
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 450);
   }
-  function tourOpts(which) {
-    var h = '', seen = {}, list = SUG[which].map(function (x) { return x[0]; });
-    tour[which].forEach(function (n) { if (list.indexOf(n) < 0) list.push(n); });
-    list.forEach(function (n) {
-      if (seen[n]) return; seen[n] = 1;
-      var on = tour[which].indexOf(n) > -1;
-      h += '<button type="button" class="opt' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-w="' + which + '" data-n="' + esc(n) + '"><span aria-hidden="true">' + (on ? '✓' : '+') + '</span> ' + esc(n) + '</button>';
+  function tourList(which) {
+    var label = which === 'a' ? 'Morning' : 'Evening', L = tour[which], h = '<ul class="edit-list tour-edit">';
+    L.forEach(function (s, i) {
+      h += '<li class="tour-row"><span class="mv"><button type="button" class="x sm" data-mv="-1" data-w="' + which + '" data-id="' + esc(s.id) + '" aria-label="Move ' + esc(s.name) + ' up"' + (i === 0 ? ' disabled' : '') + '>&#8593;</button>' +
+        '<button type="button" class="x sm" data-mv="1" data-w="' + which + '" data-id="' + esc(s.id) + '" aria-label="Move ' + esc(s.name) + ' down"' + (i === L.length - 1 ? ' disabled' : '') + '>&#8595;</button></span>' +
+        '<input class="field" type="text" maxlength="30" value="' + esc(s.name) + '" data-w="' + which + '" data-id="' + esc(s.id) + '" aria-label="' + label + ' step ' + (i + 1) + '">' +
+        '<button class="x" type="button" data-rm="' + which + '" data-id="' + esc(s.id) + '" aria-label="Remove ' + esc(s.name) + '">&times;</button></li>';
     });
+    h += '</ul>';
+    if (!L.length) h += '<p class="sub">No ' + label.toLowerCase() + ' steps yet. Add one below, or leave it empty.</p>';
+    if (L.length < 8) h += '<form class="tour-add" data-w="' + which + '"><input class="field" type="text" maxlength="30" placeholder="Add a step" autocomplete="off" aria-label="Add a ' + label.toLowerCase() + ' step"><button class="btn ghost" type="submit">Add</button></form>';
+    else h += '<p class="sub">That is the most steps this list can hold.</p>';
     return h;
   }
   function tourRender(anim) {
-    var n = tour.n, h = '<div class="tour-card' + (anim ? ' in' : '') + '">';
-    var dots = '';
+    var n = tour.n, h = '<div class="tour-card' + (anim ? ' in' : '') + '">', dots = '';
     for (var i = 0; i < 4; i++) dots += '<span class="tour-dot' + (i === n ? ' cur' : i < n ? ' past' : '') + '"></span>';
     h += '<div class="tour-dots" role="img" aria-label="Step ' + (n + 1) + ' of 4">' + dots + '</div>';
     if (n === 0) {
-      h += TOUR_FLOWER + '<h2 id="tourH" tabindex="-1">Welcome to the Bloom Garden</h2>' +
-        '<p class="tour-p">Grow a flower in 12 weeks by looking after your skin. It only takes a minute to set up.</p>' +
-        '<div class="tour-actions"><button class="btn" id="tourNext" type="button">Let’s begin</button></div>' +
+      h += TOUR_FLOWER + '<h2 id="tourH" tabindex="-1">Welcome to Bloom.</h2>' +
+        '<p class="tour-p tour-lead">Small steps. Consistent care. A little more confidence in your routine.</p>' +
+        '<p class="tour-p">Bloom helps you build and keep a skincare routine over 12 weeks. Your flower grows as you show up.</p>' +
+        '<ul class="tour-benefits"><li>Build a consistent routine</li><li>Track your progress over 12 weeks</li><li>Celebrate small daily wins</li></ul>' +
+        '<div class="tour-actions"><button class="btn" id="tourNext" type="button">Start My Journey</button></div>' +
         '<button class="tour-skip" id="tourSkip" type="button">Skip for now</button>';
     } else if (n === 1) {
-      h += '<h2 id="tourH" tabindex="-1">Choose your morning and evening skincare steps</h2>' +
-        '<p class="tour-p">Tap to pick the steps you do. Keep it short. You can change them any time in My Routine.</p>' +
-        '<div class="tour-grp"><p class="tour-lab">Morning</p><div class="opts" id="optA">' + tourOpts('a') + '</div>' +
-        '<form class="tour-add" data-w="a"><input class="field" type="text" maxlength="30" placeholder="Add your own" autocomplete="off" aria-label="Add your own morning step"><button class="btn ghost" type="submit">Add</button></form></div>' +
-        '<div class="tour-grp"><p class="tour-lab">Evening</p><div class="opts" id="optP">' + tourOpts('p') + '</div>' +
-        '<form class="tour-add" data-w="p"><input class="field" type="text" maxlength="30" placeholder="Add your own" autocomplete="off" aria-label="Add your own evening step"><button class="btn ghost" type="submit">Add</button></form></div>' +
+      h += '<h2 id="tourH" tabindex="-1">Build your routine</h2>' +
+        '<p class="tour-p">These are examples, not skincare advice. Rename, reorder, add or remove anything so it fits you. You can change it any time.</p>' +
+        '<div class="tour-grp"><p class="tour-lab">Morning</p><div id="optA">' + tourList('a') + '</div></div>' +
+        '<div class="tour-grp"><p class="tour-lab">Evening</p><div id="optP">' + tourList('p') + '</div></div>' +
         '<p class="tour-err" id="tourErr" role="alert">' + esc(tour.err) + '</p>' +
-        '<div class="tour-actions"><button class="btn ghost" id="tourBack" type="button">Back</button><button class="btn" id="tourNext" type="button">Next</button></div>';
+        '<div class="tour-actions"><button class="btn ghost" id="tourBack" type="button">Back</button><button class="btn" id="tourNext" type="button">Continue</button></div>';
     } else if (n === 2) {
       h += TOUR_SEED + '<h2 id="tourH" tabindex="-1">Plant your seed</h2>' +
-        '<p class="tour-p">Your seed starts today as Week 1, Day 1. Each step you pass waters it, and it slowly grows into a flower.</p>' +
-        '<div class="tour-actions"><button class="btn ghost" id="tourBack" type="button"' + (tour.planted ? ' disabled' : '') + '>Back</button><button class="btn" id="tourPlant" type="button">' + (tour.planted ? 'Planted' : 'Plant my seed') + '</button></div>';
+        '<p class="tour-p">Your flower grows as you show up for yourself. Every completed routine is another step towards blooming.</p>' +
+        '<p class="tour-p tour-fine">Missed a day? Nothing is lost. Your flower keeps everything it has grown.</p>' +
+        '<div class="tour-actions"><button class="btn ghost" id="tourBack" type="button"' + (tour.planted ? ' disabled' : '') + '>Back</button><button class="btn" id="tourPlant" type="button">' + (tour.planted ? 'Planted' : 'Plant My Seed') + '</button></div>';
     } else {
-      h += TOUR_FLOWER + '<h2 id="tourH" tabindex="-1">Start tracking your progress</h2>' +
-        '<ul class="tour-list"><li><b>Pass or fail.</b> Each day you get one flashcard per step. Press Pass if you did it, Fail if you didn’t.</li>' +
-        '<li><b>Morning first.</b> Your evening cards unlock 4 hours after you finish the morning ones.</li>' +
-        '<li><b>See it grow.</b> Your flower grows with every pass, and the 12 Weeks page shows your whole journey.</li></ul>' +
-        '<div class="tour-actions"><button class="btn" id="tourGo" type="button">Start tracking</button></div>';
+      h += TOUR_FLOWER + '<h2 id="tourH" tabindex="-1">Enter the garden</h2>' +
+        '<p class="tour-p">Your seed is planted. Here is what to do next.</p>' +
+        '<ul class="tour-list"><li><b>Each day, answer your cards.</b> Press Pass if you did a step, Fail if you didn’t. Only passes water your flower.</li>' +
+        '<li><b>Morning first.</b> Evening cards unlock 4 hours after your morning ones.</li>' +
+        '<li><b>Watch it grow.</b> My Progress shows all 12 weeks.</li></ul>' +
+        '<div class="tour-actions"><button class="btn" id="tourGo" type="button">Enter the Garden</button></div>';
     }
-    h += '</div>';
-    tour.el.innerHTML = h;
+    tour.el.innerHTML = h + '</div>';
+    tourSave();
     var hd = tour.el.querySelector('#tourH'); if (hd) hd.focus({ preventScroll: true });
     tour.el.scrollTop = 0;
   }
+  function tourRefresh(which, focusSel) {
+    $('#opt' + which.toUpperCase()).innerHTML = tourList(which);
+    if (focusSel) { var f = tour.el.querySelector(focusSel); if (f && !f.disabled) f.focus(); }
+    tourSave();
+  }
   function tourApplySteps() {
-    function build(which, names, defs) {
-      return names.map(function (nm) {
-        var d = defs.filter(function (x) { return x.name === nm; })[0], sg = SUG[which].filter(function (x) { return x[0] === nm; })[0];
-        return { id: d ? d.id : newId(), name: nm, hint: d ? d.hint : sg ? sg[1] : '' };
-      });
-    }
-    var prevA = S.am.concat(DEF_AM), prevP = S.pm.concat(DEF_PM);
-    S.am = build('a', tour.a, prevA); S.pm = build('p', tour.p, prevP);
-    var seen = {}; S.am.concat(S.pm).forEach(function (s) { while (seen[s.id]) s.id = newId(); seen[s.id] = 1; });
+    S.am = tour.a.map(function (x) { return { id: x.id, name: x.name, hint: x.hint }; });
+    S.pm = tour.p.map(function (x) { return { id: x.id, name: x.name, hint: x.hint }; });
+    var seen = {}; S.am.concat(S.pm).forEach(function (s) { while (seen[s.id]) s.id = tid(); seen[s.id] = 1; });
     save();
   }
   document.addEventListener('click', function (ev) {
     if (!tour) return;
     var b = ev.target.closest ? ev.target.closest('button') : null; if (!b || !tour.el.contains(b)) return;
-    if (b.classList.contains('opt')) {
-      var w = b.getAttribute('data-w'), nm = b.getAttribute('data-n'), L = tour[w], i = L.indexOf(nm);
-      if (i > -1) L.splice(i, 1); else if (L.length < 8) L.push(nm);
-      tour.err = '';
-      var on = L.indexOf(nm) > -1;
-      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? '✓' : '+';
-      var er = $('#tourErr'); if (er) er.textContent = '';
+    var w = b.getAttribute('data-w'), id = b.getAttribute('data-id'), L, i;
+    if (b.hasAttribute('data-rm')) {
+      w = b.getAttribute('data-rm'); L = tour[w];
+      i = L.map(function (x) { return x.id; }).indexOf(id); if (i > -1) L.splice(i, 1);
+      tour.err = ''; tourRefresh(w, 'form[data-w="' + w + '"] input, .tour-grp button');
+    } else if (b.hasAttribute('data-mv')) {
+      L = tour[w]; i = L.map(function (x) { return x.id; }).indexOf(id); var j = i + (+b.getAttribute('data-mv'));
+      if (i > -1 && j > -1 && j < L.length) { var t = L[i]; L[i] = L[j]; L[j] = t; }
+      tourRefresh(w, 'button[data-mv="' + b.getAttribute('data-mv') + '"][data-id="' + id + '"]');
     } else if (b.id === 'tourSkip') tourClose(true);
     else if (b.id === 'tourBack') { if (tour.n > 0) { tour.n--; tourRender(true); } }
     else if (b.id === 'tourNext') {
       if (tour.n === 1) {
-        if (!tour.a.length && !tour.p.length) { tour.err = 'Pick at least one step to continue.'; var e2 = $('#tourErr'); if (e2) e2.textContent = tour.err; return; }
+        if (!tour.a.length && !tour.p.length) { tour.err = 'Add at least one step to continue.'; var e2 = $('#tourErr'); if (e2) e2.textContent = tour.err; return; }
         tourApplySteps();
       }
       tour.n++; tourRender(true);
@@ -2023,25 +2206,37 @@ body.splashing .app { visibility: hidden; }
       tourClose(true); location.hash = '#today'; renderToday(); window.scrollTo(0, 0);
     }
   });
+  document.addEventListener('input', function (ev) {
+    var f = ev.target; if (!tour || !f.matches || !f.matches('.tour-edit input')) return;
+    var L = tour[f.getAttribute('data-w')], id = f.getAttribute('data-id');
+    L.forEach(function (x) { if (x.id === id) { x.name = f.value.slice(0, 30); x.hint = HINTS[x.name.trim().toLowerCase()] || ''; } });
+    tour.err = ''; var er = $('#tourErr'); if (er) er.textContent = '';
+    tourSave();
+  });
+  document.addEventListener('focusout', function (ev) {
+    var f = ev.target; if (!tour || !f.matches || !f.matches('.tour-edit input')) return;
+    var w = f.getAttribute('data-w'), L = tour[w], id = f.getAttribute('data-id'), v = f.value.replace(/\s+/g, ' ').trim();
+    if (!v) { tour[w] = L.filter(function (x) { return x.id !== id; }); tourRefresh(w); return; }
+    L.forEach(function (x) { if (x.id === id) x.name = v; });
+    tourSave();
+  });
   document.addEventListener('submit', function (ev) {
     var f = ev.target; if (!tour || !f.classList || !f.classList.contains('tour-add')) return;
     ev.preventDefault();
     var inp = f.querySelector('input'), v = inp.value.replace(/\s+/g, ' ').trim().slice(0, 30), w = f.getAttribute('data-w');
-    if (!v) return;
-    var L = tour[w], low = v.toLowerCase(), hit = null;
-    SUG[w].forEach(function (x) { if (x[0].toLowerCase() === low) hit = x[0]; });
-    L.forEach(function (x) { if (x.toLowerCase() === low) hit = x; });
-    if (L.length >= 8 && (!hit || L.indexOf(hit) < 0)) { tour.err = 'That list is full. Remove a step first.'; var er = $('#tourErr'); if (er) er.textContent = tour.err; return; }
-    var name = hit || v; if (L.indexOf(name) < 0) L.push(name);
-    tour.err = '';
-    var other = { a: 'p', p: 'a' }[w]; void other;
-    $('#opt' + w.toUpperCase()).innerHTML = tourOpts(w); inp.value = '';
-    var er2 = $('#tourErr'); if (er2) er2.textContent = '';
+    if (!v) { inp.focus(); return; }
+    if (tour[w].length >= 8) return;
+    tour[w].push(tItem(v)); tour.err = '';
+    tourRefresh(w, 'form[data-w="' + w + '"] input');
   });
   function tourMaybe() {
-    if (S.start || tourDone()) return;
-    if (document.body.classList.contains('splashing')) { document.addEventListener('bloom:enter', function () { setTimeout(tourOpen, 700); }, { once: true }); return; }
-    tourOpen();
+    if (tourDone()) return;
+    if (S.start) { var st = tourLoad(); if (!(st && st.n === 3)) return; }
+    var waited = 0, iv = setInterval(function () {
+      waited += 100;
+      if (!document.body.classList.contains('splashing')) { clearInterval(iv); setTimeout(function () { tourOpen(false); }, 600); }
+      else if (waited > 120000) clearInterval(iv);
+    }, 100);
   }
 
   /* ---------- start ---------- */
@@ -2089,5 +2284,6 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 }
 </script>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
