@@ -415,6 +415,88 @@ body.night.is-day .fc.am { background: linear-gradient(180deg, rgba(255, 244, 20
 body.night.is-day .fc.pm { background: rgba(255, 255, 255, 0.9); }
 body.night.is-day .fc.am .fc-top span:first-child { color: #8a6200; }
 body.night.is-day .pips i { border-color: #5d6b80; }
+/* round 3: checklist, demo, welcome, routine review, milestones */
+#splash[hidden] { display: none !important; }
+.splash-intro { max-width: 27rem; animation: splash-rise 0.8s ease both; }
+.splash-intro p { margin: 0; color: var(--fg); line-height: 1.55; text-shadow: 0 1px 8px rgba(5, 8, 25, 0.95); }
+.splash-actions { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+.splash-actions[hidden] { display: none; }
+.splash-demo { min-width: 11rem; min-height: 48px; background: rgba(11, 18, 48, 0.55); animation: splash-rise 0.8s 0.15s ease both; }
+.cl { display: flex; flex-direction: column; gap: 0.75rem; }
+.cl-sec { border-radius: 16px; padding: 0.8rem 0.9rem; border: 1.5px solid rgba(255, 255, 255, 0.85); background: rgba(11, 18, 48, 0.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.cl-sec.am { border-left: 5px solid #f6d56a; }
+.cl-sec.pm { border-left: 5px solid #9bb8ff; }
+.cl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.4rem; }
+.cl-head h3 { margin: 0; font-size: 1rem; }
+.cl-sec.am .cl-head h3 { color: #f6d56a; }
+.cl-sec.pm .cl-head h3 { color: #b8caff; }
+.cl-head span { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.cl ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.cl-item { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 0.75rem; padding: 0.35rem 0.6rem; border-radius: 12px; border: 1.5px solid transparent; background: transparent; color: var(--fg); font: inherit; text-align: left; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.15s; }
+.cl-item:hover:not(:disabled) { background: rgba(255, 255, 255, 0.07); }
+.cl-item:active:not(:disabled) { transform: scale(0.98); }
+.cl-item:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.cl-item:disabled { opacity: 0.5; cursor: default; }
+.cl-box { flex: none; width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--line-strong); display: grid; place-items: center; font-weight: 800; font-size: 0.95rem; transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+.cl-item.p .cl-box { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.cl-item.p .cl-name { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: rgba(255, 241, 168, 0.55); }
+.cl-item.pop .cl-box { animation: boxpop 0.5s ease; }
+.cl-name { flex: 1; min-width: 0; }
+.cl-tag { flex: none; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid #ff8a7a; color: #ffb1a6; }
+.cl-note { text-align: center; margin: 0; }
+.demo-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 60; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; padding: 0.6rem 0.8rem; border-radius: 14px; border: 1.5px dashed #f6d56a; background: rgba(30, 24, 6, 0.92); color: #fff1a8; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.demo-bar p { margin: 0; font-size: 0.92rem; }
+.demo-bar .row { gap: 0.4rem; }
+.demo-bar .btn { min-height: 40px; padding: 0 0.8rem; font-size: 0.88rem; }
+.demo-cta { border-color: #f6d56a !important; }
+.demo-note { border-style: dashed !important; }
+body.demo .brand::after { content: 'Demo'; margin-left: 0.6rem; font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: middle; padding: 0.15rem 0.5rem; border-radius: 999px; border: 1px dashed currentColor; }
+.chip.sug { min-height: 2.4rem; }
+.rt-am h2 { color: #f6d56a; }
+.rt-pm h2 { color: #b8caff; }
+.rv-card { border-color: #f6d56a !important; }
+.rv-list { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.rv-ok { padding: 0.6rem 0.9rem; border-radius: 12px; }
+.tour-how { text-align: left; margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.55rem; color: var(--muted); }
+.tour-how b { color: var(--fg); }
+.tour-sugs { margin-top: 0.2rem; }
+.tour-grp.am .tour-lab { color: #f6d56a; }
+.tour-grp.pm .tour-lab { color: #b8caff; }
+.tour-sums { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; text-align: left; }
+.tour-sum { border-radius: 14px; padding: 0.6rem 0.8rem; border: 1.5px solid var(--line-strong); }
+.tour-sum.am { border-left: 5px solid #f6d56a; }
+.tour-sum.pm { border-left: 5px solid #9bb8ff; }
+.tour-sum ol { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+@media (max-width: 380px) { .tour-sums { grid-template-columns: 1fr; } }
+.miles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.miles li { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; color: var(--muted); }
+.miles .mi { width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; font-size: 0.75rem; font-weight: 800; }
+.miles li.got .mi { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.miles li.cur .mi { box-shadow: 0 0 0 4px rgba(242, 198, 61, 0.3); }
+.miles .mt { display: flex; flex-direction: column; }
+.miles .mt b { color: var(--fg); }
+.miles .mt em { font-style: normal; font-size: 0.8rem; }
+.miles .ms { font-size: 0.8rem; }
+.miles li.cur .ms { color: var(--fg); font-weight: 700; }
+.dd-st { font-style: normal; font-weight: 400; font-size: 0.78rem; color: var(--muted); margin-left: 0.3rem; }
+.dd-status.full { color: var(--fg); }
+.dd-ver { border-left: 3px solid var(--blue); padding-left: 0.6rem; }
+.pips.pop li.cur i { animation: boxpop 0.6s ease, pipglow 2.4s 0.6s ease-in-out infinite; }
+.pips { grid-template-columns: repeat(6, 1fr); font-size: 0.64rem; }
+body.night.is-day .cl-sec { background: rgba(255, 255, 255, 0.88); border-color: #fff; }
+body.night.is-day .cl-sec.am .cl-head h3 { color: #8a6200; }
+body.night.is-day .cl-sec.pm .cl-head h3 { color: #2a4a9a; }
+body.night.is-day .cl-item.p .cl-name { text-decoration-color: rgba(43, 47, 54, 0.45); }
+body.night.is-day .cl-tag { color: #a8301f; border-color: #d4503b; }
+body.night.is-day .rt-am h2 { color: #8a6200; }
+body.night.is-day .rt-pm h2 { color: #2a4a9a; }
+body.night.is-day .demo-bar { background: rgba(255, 248, 214, 0.95); color: #3a2e00; border-color: #c9951a; }
+@media (prefers-reduced-motion: reduce) { .cl-item, .cl-box { transition: none; } .cl-item.pop .cl-box, .pips.pop li.cur i { animation: none; } .splash-intro, .splash-demo { animation: none; } }
+.splash-demo { background: rgba(11, 18, 48, 0.85) !important; border-color: rgba(255, 255, 255, 0.9) !important; color: #fff1a8 !important; }
+.cl-note { justify-self: center; align-self: center; padding: 0.35rem 0.8rem; border-radius: 999px; background: rgba(11, 18, 48, 0.72); }
+body.night.is-day .cl-note { background: rgba(255, 255, 255, 0.86); }
+.dd-list li span.ddn { color: var(--fg); }
+.dd-list li span.seg { color: inherit; }
 /* button feel: hover lift, press squish, ripple, tick burst */
 .btn, .tabs a, .day, .daybar button, .x, .fc-btn, .chip { position: relative; overflow: hidden; transition: transform 0.15s ease, filter 0.15s ease, background 0.2s, box-shadow 0.2s; }
 .step { transition: transform 0.15s ease, background 0.2s; }
@@ -527,9 +609,16 @@ body.splashing .app { visibility: hidden; }
     <circle r="12" fill="#f3b63c"/><circle r="5.5" fill="#8a5a22"/>
   </svg>
   <p class="splash-sub" id="splashSub">Growing your garden</p>
-  <button id="enterBtn" class="btn splash-btn" type="button" hidden>Enter the Garden</button>
+  <div class="splash-intro" id="splashIntro" hidden>
+    <p>Bloom helps you build a skincare routine that actually sticks. Create your own morning and evening steps, tick them off each day, and watch a flower grow with you over 12 weeks.</p>
+  </div>
+  <div class="splash-actions" id="splashActions" hidden>
+    <button id="enterBtn" class="btn splash-btn" type="button">Enter the Garden</button>
+    <button id="demoBtn" class="btn ghost splash-demo" type="button">Try the demo</button>
+  </div>
 </div>
 <main class="app">
+  <div id="demoBar" class="demo-bar" role="region" aria-label="Demo mode" hidden></div>
   <header class="top">
     <div>
       <h1 class="brand">Bloom</h1>
@@ -576,6 +665,7 @@ body.splashing .app { visibility: hidden; }
     <div class="row cta-row"><button id="cta" class="btn cta" type="button" hidden></button></div>
 
     <div id="routines" class="view" hidden></div>
+    <section id="demoCta" class="card demo-cta" hidden></section>
 
     <div id="stats" class="statsrow glass" hidden>
       <p><b id="stDone"></b><span>days completed</span></p>
@@ -594,6 +684,7 @@ body.splashing .app { visibility: hidden; }
     </div>
     <div class="row jumprow"><button id="jumpWk" class="btn ghost" type="button" hidden>Jump to this week</button></div>
     <section id="dayDetail" class="card" hidden aria-live="polite"></section>
+    <section id="miles" class="card" hidden></section>
     <div id="weeksList" class="view"></div>
     <div class="legend">
       <span><i class="dot full" aria-hidden="true">&#10003;</i>All steps</span>
@@ -609,6 +700,8 @@ body.splashing .app { visibility: hidden; }
 
   <p id="saveNote" class="foot"></p>
 </main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -652,36 +745,46 @@ body.splashing .app { visibility: hidden; }
     'Look back at week 1. Keep your routine going after today.'
   ];
 
-  /* ---------- state ---------- */
+  /* ---------- state ----------
+     S = { v, start, am, pm (current routine), ver: [{ from: '' | 'YYYY-MM-DD', am, pm }], log: { 'YYYY-MM-DD': { a, p, af, pf, at } }, t }
+     Each version applies from its date until the next one, so past days keep the routine they had.
+     MODE is 'real' or 'demo'. In demo mode S is a throwaway in-memory garden and nothing is written anywhere. */
   var storageOK = true, cloud = 'off';
+  var MODE = 'real', realS = null, demoDirty = false, demoAsk = false, demoNudge = false, demoView = 'journey', pendingSignIn = null;
   function fresh() {
-    return {
-      v: 1, start: null,
-      am: DEF_AM.map(function (x) { return { id: x.id, name: x.name, hint: x.hint }; }),
-      pm: DEF_PM.map(function (x) { return { id: x.id, name: x.name, hint: x.hint }; }),
-      log: {}, t: 0
-    };
+    var am = DEF_AM.map(function (x) { return { id: x.id, name: x.name, hint: x.hint }; }), pm = DEF_PM.map(function (x) { return { id: x.id, name: x.name, hint: x.hint }; });
+    return { v: 1, start: null, am: am, pm: pm, ver: [{ from: '', am: am.slice(), pm: pm.slice() }], log: {}, t: 0 };
   }
   var ISO = /^\d{4}-\d{2}-\d{2}$/;
   function sane(o) {
     if (!o || o.v !== 1) return null;
     var steps = function (a) {
-      return Array.isArray(a) ? a.slice(0, 8).filter(function (x) {
-        return x && typeof x.id === 'string' && typeof x.name === 'string';
-      }).map(function (x) {
+      var seen = {};
+      return Array.isArray(a) ? a.filter(function (x) {
+        return x && typeof x.id === 'string' && typeof x.name === 'string' && x.name.trim();
+      }).slice(0, 8).map(function (x) {
         return { id: x.id.slice(0, 12), name: x.name.slice(0, 30), hint: typeof x.hint === 'string' ? x.hint.slice(0, 60) : '' };
-      }) : [];
+      }).filter(function (x) { if (seen[x.id]) return false; seen[x.id] = 1; return true; }) : [];
     };
-    var ids = function (v) { return Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string'; }).slice(0, 8) : []; };
+    var ids = function (v) { var seen = {}; return Array.isArray(v) ? v.filter(function (x) { if (typeof x !== 'string' || seen[x]) return false; seen[x] = 1; return true; }).slice(0, 8) : []; };
     var log = {};
     if (o.log && typeof o.log === 'object') {
       Object.keys(o.log).forEach(function (k) {
         var e = o.log[k];
         if (!ISO.test(k) || !e || typeof e !== 'object') return;
-        log[k] = { a: ids(e.a), p: ids(e.p), af: ids(e.af), pf: ids(e.pf), an: Math.min(8, +e.an || 0), pn: Math.min(8, +e.pn || 0), at: Math.max(0, +e.at || 0) };
+        log[k] = { a: ids(e.a), p: ids(e.p), af: ids(e.af), pf: ids(e.pf), at: Math.max(0, +e.at || 0) };
       });
     }
-    return { v: 1, start: ISO.test(o.start || '') ? o.start : null, am: steps(o.am), pm: steps(o.pm), log: log, t: +o.t || 0 };
+    var ver = [];
+    if (Array.isArray(o.ver)) o.ver.slice(0, 120).forEach(function (v) {
+      if (v && (v.from === '' || ISO.test(v.from || ''))) ver.push({ from: v.from, am: steps(v.am), pm: steps(v.pm) });
+    });
+    if (!ver.length) ver = [{ from: '', am: steps(o.am), pm: steps(o.pm) }];
+    ver.sort(function (x, y) { return x.from < y.from ? -1 : x.from > y.from ? 1 : 0; });
+    ver[0].from = '';
+    var cur = ver[ver.length - 1];
+    var copy = function (L) { return L.map(function (x) { return { id: x.id, name: x.name, hint: x.hint }; }); };
+    return { v: 1, start: ISO.test(o.start || '') ? o.start : null, am: copy(cur.am), pm: copy(cur.pm), ver: ver, log: log, t: +o.t || 0 };
   }
   function loadLocal() {
     try {
@@ -695,12 +798,13 @@ body.splashing .app { visibility: hidden; }
   var dbRef = null, cloudTimer = 0, cloudBusy = false, cloudDirty = false;
   function queueCloud() {
     if (!dbRef) return;
+    if (MODE !== 'real') { cloudDirty = true; return; }
     cloudDirty = true;
     clearTimeout(cloudTimer);
     cloudTimer = setTimeout(flushCloud, 900);
   }
   function flushCloud() {
-    if (!dbRef || cloudBusy || !cloudDirty) return;
+    if (!dbRef || cloudBusy || !cloudDirty || MODE !== 'real') return;
     cloudBusy = true; cloudDirty = false;
     var body;
     try { body = { state: JSON.parse(JSON.stringify(S)) }; } catch (e) { cloudBusy = false; return; }
@@ -709,17 +813,22 @@ body.splashing .app { visibility: hidden; }
       if (cloudDirty) queueCloud();
     });
   }
+  var saveWarned = false;
   function save() {
     S.t = Date.now();
-    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOK = false; }
+    /* Demo mode never reaches storage or the cloud. This is the only function that writes progress. */
+    if (MODE !== 'real') { demoDirty = true; return; }
+    try { localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true; }
+    catch (e) { storageOK = false; if (!saveWarned) { saveWarned = true; toast('This device could not save your progress. Sign in to keep it safe.'); } }
     queueCloud();
     updateNote();
   }
   function updateNote() {
     var t;
+    if (MODE === 'demo') { $('#saveNote').textContent = 'Demo mode. Nothing you do here is saved, and your own garden is untouched.'; return; }
     if (storageOK) t = cloud === 'ok' ? 'Saved on this device and in your account.' : cloud === 'error' ? 'Saved on this device. Syncing is not working right now.' : 'Saved on this device.';
     else t = cloud === 'ok' ? 'Saved to your account.' : 'Progress cannot be saved in this view.';
-    if (!acct.user && !acct.unavailable && storageOK) t += ' Sign in under My Routine to keep it across devices.';
+    if (!acct.user && !acct.unavailable && storageOK) t += ' Sign in under Edit My Routine to keep it across devices.';
     $('#saveNote').textContent = t;
   }
   /* ---------- sign-in and sync (Supabase) ---------- */
@@ -736,8 +845,10 @@ body.splashing .app { visibility: hidden; }
     return 'Something went wrong. Please try again.';
   }
   function onSignedIn(user) {
+    if (MODE !== 'real') { pendingSignIn = user; return; }
     acct.user = user; acct.step = 'email'; acct.msg = '';
     acct.sb.from('planners').select('state').eq('user_id', user.id).maybeSingle().then(function (r) {
+      if (MODE !== 'real') { pendingSignIn = user; return; }
       if (r.error) { cloud = 'error'; updateNote(); refreshRoutine(); return; }
       var remote = r.data ? sane(r.data.state) : null, last = null, replaced = false;
       try { last = localStorage.getItem(UID_KEY); } catch (e) {}
@@ -754,7 +865,7 @@ body.splashing .app { visibility: hidden; }
       try { localStorage.setItem(UID_KEY, user.id); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOK = false; }
       if (!replaced && S.t > (remote ? remote.t : 0)) { cloudDirty = true; flushCloud(); }
       selToToday(); updateNote();
-      if (replaced) route(true); else refreshRoutine();
+      if (replaced) { draft = null; route(true); } else refreshRoutine();
     });
   }
   function initCloud() {
@@ -790,6 +901,7 @@ body.splashing .app { visibility: hidden; }
     });
   }
   function signOut(wipe) {
+    if (MODE !== 'real') return;
     var done = function () {
       return acct.sb.auth.signOut().then(function () {
         S = fresh(); sel = 0; dbRef = null; cloud = 'off'; acct.user = null; acct.step = 'email'; acct.email = ''; acct.confirmDel = false;
@@ -841,42 +953,59 @@ body.splashing .app { visibility: hidden; }
   function keyAt(i) { return isoOfNum(startNum() + i); }
   function dateAt(i) { return new Date((startNum() + i) * MS); }
 
-  function dayPts(i) {
-    var e = S.log[keyAt(i)];
-    if (!e) return 0;
-    var an = e.an || S.am.length, pn = e.pn || S.pm.length, parts = [];
-    if (an > 0) parts.push(Math.min(1, e.a.length / an));
-    if (pn > 0) parts.push(Math.min(1, e.p.length / pn));
-    if (!parts.length) return 0;
-    return parts.reduce(function (x, y) { return x + y; }, 0) / parts.length;
+  function routineAt(i) {
+    var k = S.start ? keyAt(i) : '9999-12-31', r = S.ver[0];
+    for (var j = 1; j < S.ver.length; j++) if (S.ver[j].from <= k) r = S.ver[j];
+    return r;
   }
+  /* steps done that belong to that day's routine, never counted twice, never for future days */
+  function dayCount(i) {
+    var r = routineAt(i), e = S.log[keyAt(i)], t = tIdx(), done = 0;
+    if (e && i <= t) {
+      r.am.forEach(function (s) { if (e.a.indexOf(s.id) > -1) done++; });
+      r.pm.forEach(function (s) { if (e.p.indexOf(s.id) > -1) done++; });
+    }
+    return { done: done, total: r.am.length + r.pm.length };
+  }
+  function dayPts(i) { var c = dayCount(i); return c.total ? c.done / c.total : 0; }
+  /* overall progress = completed valid steps / expected steps across all 84 days */
   function stats() {
-    var total = 0, some = 0, full = 0, streak = 0, i, p;
+    var done = 0, expected = 0, some = 0, full = 0, streak = 0, best = 0, run = 0, weeks = 0, i, c;
     if (S.start) {
-      for (i = 0; i < DAYS; i++) {
-        p = dayPts(i); total += p;
-        if (p >= 0.999) full++; else if (p > 0) some++;
-      }
       var t = tIdx();
+      for (i = 0; i < DAYS; i++) {
+        c = dayCount(i); expected += c.total; done += c.done;
+        var p = c.total ? c.done / c.total : 0;
+        if (i <= t) {
+          if (p >= 0.999) full++; else if (p > 0) some++;
+          if (p > 0) { run++; if (run > best) best = run; } else if (i < t) run = 0;
+        }
+      }
+      for (var w = 0; w < 12; w++) { var n = 0; for (var d = 0; d < 7; d++) if (dayPts(w * 7 + d) >= 0.999) n++; if (n === 7) weeks++; }
       if (t !== null && t >= 0) {
         i = Math.min(t, DAYS - 1);
         if (dayPts(i) <= 0) i--;
         while (i >= 0 && dayPts(i) > 0) { streak++; i--; }
       }
     }
-    return { total: total, p: Math.min(1, total / DAYS), some: some, full: full, streak: streak };
+    return { total: done, expected: expected, p: expected ? Math.min(1, done / expected) : 0, some: some, full: full, streak: streak, best: best, weeks: weeks };
   }
-  function stageOf(p, total) {
-    if (total < 0.01) return 'Seed';
-    if (p < 0.12) return 'Sprout';
-    if (p < 0.5) return 'Growing';
-    if (p < 0.995) return 'Budding';
-    return 'Full Bloom';
+  var STAGES = [
+    { name: 'Seed', at: 0, when: 'Plant your seed', msg: '' },
+    { name: 'Sprout', at: 0, when: 'Your first completed step', msg: 'Your first little sprout!' },
+    { name: 'Growing', at: 0.10, when: 'From 10% of your journey', msg: 'You\u2019re growing beautifully.' },
+    { name: 'Budding', at: 0.30, when: 'From 30% of your journey', msg: 'A bud is forming. Keep going.' },
+    { name: 'Blooming', at: 0.55, when: 'From 55% of your journey', msg: 'Your flower is beginning to bloom.' },
+    { name: 'Full Bloom', at: 0.85, when: 'From 85% of your journey', msg: 'Full bloom. Look how far you\u2019ve come.' }
+  ];
+  function stageOf(p, doneSteps) {
+    if (!doneSteps) return 'Seed';
+    for (var k = STAGES.length - 1; k > 1; k--) if (p >= STAGES[k].at) return STAGES[k].name;
+    return 'Sprout';
   }
-  function dayCount(i) {
-    var e = S.log[keyAt(i)], an = e && e.an ? e.an : S.am.length, pn = e && e.pn ? e.pn : S.pm.length;
-    return { done: e ? Math.min(e.a.length, an) + Math.min(e.p.length, pn) : 0, total: an + pn };
-  }
+  function stageIdx(name) { for (var k = 0; k < STAGES.length; k++) if (STAGES[k].name === name) return k; return 0; }
+  /* the drawing reaches full bloom at 85%, so the flower opens fully when the stage says Full Bloom */
+  function visualGrowth(st) { return st.total ? Math.max(0.03, Math.min(1, st.p / 0.85)) : 0; }
   var sel = 0;
   function selToToday() {
     var t = tIdx();
@@ -1176,14 +1305,13 @@ body.splashing .app { visibility: hidden; }
   document.addEventListener('bloom:water', waterBurst);
 
   /* ---------- today ---------- */
-  /* ---------- flashcards ---------- */
+  /* ---------- flashcards and checklist ---------- */
   var HOUR = 36e5, DELAY = 4 * HOUR, deckBusy = false, deckTimer = 0;
   var fmtClock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
+  function rt() { return routineAt(sel); }
   function entry(create) {
     var k = keyAt(sel), e = S.log[k];
-    if (!e && create) e = S.log[k] = { a: [], p: [], af: [], pf: [], an: S.am.length, pn: S.pm.length, at: 0 };
-    if (e && !e.af) e.af = [];
-    if (e && !e.pf) e.pf = [];
+    if (!e && create) e = S.log[k] = { a: [], p: [], af: [], pf: [], at: 0 };
     return e;
   }
   function ans(e, which, id) {
@@ -1191,45 +1319,90 @@ body.splashing .app { visibility: hidden; }
     var A = which === 'a' ? e.a : e.p, F = (which === 'a' ? e.af : e.pf) || [];
     return A.indexOf(id) > -1 ? 'p' : F.indexOf(id) > -1 ? 'f' : '';
   }
-  function pendingOf(which, e) { return (which === 'a' ? S.am : S.pm).filter(function (s) { return !ans(e, which, s.id); }); }
+  function listOf(r, which) { return which === 'a' ? r.am : r.pm; }
+  function pendingOf(which, e) { return listOf(rt(), which).filter(function (s) { return !ans(e, which, s.id); }); }
   function pmUnlock(e) {
-    /* returns 0 when evening cards are open, otherwise the time they open */
-    if (sel < tIdx() || !S.am.length) return 0;
-    if (S.pm.some(function (s) { return ans(e, 'p', s.id); })) return 0;
+    /* returns 0 when evening steps are open, otherwise the time they open */
+    if (MODE === 'demo') return 0;
+    var r = rt();
+    if (sel < tIdx() || !r.am.length) return 0;
+    if (r.pm.some(function (s) { return ans(e, 'p', s.id); })) return 0;
     if (!e || !e.at) return 0;
     if (new Date(e.at).getHours() >= 18) return 0;
     var at = e.at + DELAY;
     return Date.now() >= at ? 0 : at;
   }
   function current(e) {
-    var a = pendingOf('a', e);
-    if (a.length) return { kind: 'card', which: 'a', step: a[0], idx: S.am.length - a.length + 1, total: S.am.length };
+    var r = rt(), a = pendingOf('a', e);
+    if (a.length) return { kind: 'card', which: 'a', step: a[0], idx: r.am.length - a.length + 1, total: r.am.length };
     var ps = pendingOf('p', e);
-    if (!ps.length) return { kind: S.am.length + S.pm.length ? 'done' : 'empty' };
+    if (!ps.length) return { kind: r.am.length + r.pm.length ? 'done' : 'empty' };
     var at = pmUnlock(e);
     if (at) return { kind: 'wait', at: at };
-    return { kind: 'card', which: 'p', step: ps[0], idx: S.pm.length - ps.length + 1, total: S.pm.length };
+    return { kind: 'card', which: 'p', step: ps[0], idx: r.pm.length - ps.length + 1, total: r.pm.length };
   }
   function leftText(ms) {
     var m = Math.ceil(ms / 60000);
     if (m <= 1) return 'less than a minute to go';
     return (m >= 60 ? Math.floor(m / 60) + 'h ' : '') + (m % 60 ? (m % 60) + 'm' : '').trim() + ' to go';
   }
+  /* one place that changes an answer for a day: no duplicates, stored against that day's date */
+  function mark(i, which, id, v) {
+    var k = keyAt(i), e = S.log[k];
+    if (!e) e = S.log[k] = { a: [], p: [], af: [], pf: [], at: 0 };
+    ['a', 'p', 'af', 'pf'].forEach(function (f) { var x; while ((x = e[f].indexOf(id)) > -1) e[f].splice(x, 1); });
+    if (v) (which === 'a' ? (v === 'p' ? e.a : e.af) : (v === 'p' ? e.p : e.pf)).push(id);
+    var r = routineAt(i);
+    if (which === 'a' && i === tIdx() && !e.at && r.am.length && !r.am.some(function (z) { return !ans(e, 'a', z.id); })) e.at = Date.now();
+    if (!e.a.length && !e.p.length && !e.af.length && !e.pf.length && !e.at) delete S.log[k];
+    return e;
+  }
+  function snap(i) { var st = stats(); return { stage: stageOf(st.p, st.total), day: dayPts(i), wk: weekFull(i) }; }
+  function celebrate(before, i, pass) {
+    if (!pass) return;
+    var st = stats(), stage = stageOf(st.p, st.total);
+    if (stageIdx(stage) > stageIdx(before.stage)) {
+      toast(STAGES[stageIdx(stage)].msg);
+      var pl = $('#pips'); if (pl) { pl.classList.remove('pop'); void pl.offsetWidth; pl.classList.add('pop'); }
+      if (stage === 'Full Bloom') petalRain();
+    } else if (weekFull(i) === 7 && before.wk < 7) toast('Week ' + (Math.floor(i / 7) + 1) + ' complete. Look how far you’ve come.');
+    else if (before.day < 0.999 && dayPts(i) >= 0.999) toast(i === tIdx() ? 'Today’s routine is complete. Beautiful.' : 'That day is complete. Lovely catch-up.');
+    if (before.day < 0.999 && dayPts(i) >= 0.999 && MODE === 'demo' && i === tIdx()) { demoNudge = true; renderDemoCta(); }
+  }
+  function checklistHtml(e) {
+    var r = rt(), cur = current(e), lockAt = cur.kind === 'wait' ? cur.at : 0, h = '<div class="cl">';
+    [['a', '☀ Morning routine', r.am], ['p', '☾ Evening routine', r.pm]].forEach(function (g) {
+      var which = g[0], list = g[2], done = list.filter(function (s) { return ans(e, which, s.id) === 'p'; }).length;
+      var locked = which === 'p' && lockAt;
+      h += '<section class="cl-sec ' + (which === 'a' ? 'am' : 'pm') + '" aria-label="' + (which === 'a' ? 'Morning' : 'Evening') + ' checklist"><div class="cl-head"><h3>' + g[1] + '</h3><span>' + (list.length ? done + ' of ' + list.length + ' done' : '') + '</span></div>';
+      if (!list.length) h += '<p class="sub">No ' + (which === 'a' ? 'morning' : 'evening') + ' steps. <a href="#routine">Add some in Edit My Routine</a>.</p>';
+      else {
+        if (locked) h += '<p class="sub">Opens at ' + fmtClock.format(new Date(lockAt)) + ', 4 hours after your morning steps.</p>';
+        h += '<ul>';
+        list.forEach(function (s) {
+          var v = ans(e, which, s.id);
+          h += '<li><button type="button" class="cl-item ' + (v || 'o') + '" role="checkbox" aria-checked="' + (v === 'p') + '" data-w="' + which + '" data-id="' + esc(s.id) + '"' + (locked ? ' disabled' : '') + '>' +
+            '<span class="cl-box" aria-hidden="true">' + (v === 'p' ? '✓' : '') + '</span><span class="cl-name">' + esc(s.name) + '</span>' + (v === 'f' ? '<span class="cl-tag">Skipped</span>' : '') + '</button></li>';
+        });
+        h += '</ul>';
+      }
+      h += '</section>';
+    });
+    return h + '<p class="sub cl-note">Tap a step to tick it. Tap again to untick.</p></div>';
+  }
   function deckHtml(e, anim) {
-    var cur = current(e), h = '<div class="fc-wrap">', i, st;
-    var dots = '';
-    S.am.concat(S.pm).forEach(function (s, n) {
-      var which = n < S.am.length ? 'a' : 'p';
+    var r = rt(), cur = current(e), h = '<div class="fc-wrap">', st, dots = '';
+    r.am.concat(r.pm).forEach(function (s, n) {
+      var which = n < r.am.length ? 'a' : 'p';
       st = ans(e, which, s.id);
       var isCur = cur.kind === 'card' && cur.step && cur.step.id === s.id && cur.which === which;
-      dots += '<span class="fc-dot' + (st ? ' ' + st : '') + (isCur ? ' cur' : '') + (n === S.am.length && S.am.length ? ' sep' : '') + '"></span>';
+      dots += '<span class="fc-dot' + (st ? ' ' + st : '') + (isCur ? ' cur' : '') + (n === r.am.length && r.am.length ? ' sep' : '') + '"></span>';
     });
     if (dots) h += '<div class="fc-dots" aria-hidden="true">' + dots + '</div>';
     var cls = 'fc' + (anim ? ' in' : '');
     if (cur.kind === 'card') {
       cls += cur.which === 'a' ? ' am' : ' pm';
-      var more = (cur.which === 'a' ? S.am.length - cur.idx : S.pm.length - cur.idx) > 0;
-      var tag = cur.which === 'a' ? '\u2600 Morning' : '\u263E Evening';
+      var more = cur.total - cur.idx > 0, tag = cur.which === 'a' ? '☀ Morning' : '☾ Evening';
       h += '<div class="' + cls + (more ? ' stack' : '') + '" role="group" aria-label="' + tag + ' step ' + cur.idx + ' of ' + cur.total + ': ' + esc(cur.step.name) + '">' +
         '<div class="fc-top"><span>' + tag + '</span><span>' + cur.idx + ' of ' + cur.total + '</span></div>' +
         '<div class="fc-mid"><h2 class="fc-title">' + esc(cur.step.name) + '</h2>' + (cur.step.hint ? '<p class="fc-hint">' + esc(cur.step.hint) + '</p>' : '') + '</div>' +
@@ -1238,32 +1411,24 @@ body.splashing .app { visibility: hidden; }
         '<button class="fc-btn fail" id="fcFail" type="button"><span aria-hidden="true">&#10005;</span> Fail</button></div></div></div>';
     } else if (cur.kind === 'wait') {
       h += '<div class="' + cls + ' wait pm" role="group" aria-label="Evening steps are locked for now">' +
-        '<div class="fc-top"><span>\u263E Evening</span><span>Locked</span></div>' +
+        '<div class="fc-top"><span>☾ Evening</span><span>Locked</span></div>' +
         '<div class="fc-mid"><h2 class="fc-title">Evening steps open at <span id="fcAt">' + fmtClock.format(new Date(cur.at)) + '</span></h2>' +
         '<p class="fc-hint">They unlock 4 hours after you finish your morning steps.</p></div>' +
         '<div class="fc-bottom"><p class="fc-clock" id="fcLeft">' + leftText(cur.at - Date.now()) + '</p></div></div>';
     } else if (cur.kind === 'done') {
       var np = 0, nf = 0;
-      S.am.forEach(function (s) { var v = ans(e, 'a', s.id); if (v === 'p') np++; else if (v === 'f') nf++; });
-      S.pm.forEach(function (s) { var v = ans(e, 'p', s.id); if (v === 'p') np++; else if (v === 'f') nf++; });
+      r.am.forEach(function (s) { var v = ans(e, 'a', s.id); if (v === 'p') np++; else if (v === 'f') nf++; });
+      r.pm.forEach(function (s) { var v = ans(e, 'p', s.id); if (v === 'p') np++; else if (v === 'f') nf++; });
       h += '<div class="' + cls + ' wait" role="group" aria-label="All steps answered">' +
-        '<div class="fc-top"><span>Today</span><span>Finished</span></div>' +
-        '<div class="fc-mid"><h2 class="fc-title">' + (np ? 'All done for today' : 'See you tomorrow') + '</h2>' +
-        '<p class="fc-hint">' + np + ' passed' + (nf ? ' · ' + nf + ' missed' : '') + '. ' + (np ? 'Your flower grew.' : 'Tomorrow is a new chance.') + '</p></div><div class="fc-bottom"></div></div>';
+        '<div class="fc-top"><span>' + (sel === tIdx() ? 'Today' : 'This day') + '</span><span>Finished</span></div>' +
+        '<div class="fc-mid"><h2 class="fc-title">' + (np ? 'All done for ' + (sel === tIdx() ? 'today' : 'this day') : 'See you tomorrow') + '</h2>' +
+        '<p class="fc-hint">' + np + ' done' + (nf ? ' · ' + nf + ' skipped' : '') + '. ' + (np ? 'Your flower grew.' : 'Your flower keeps what it has grown.') + '</p></div><div class="fc-bottom"></div></div>';
     } else {
       h += '<div class="' + cls + ' wait" role="group"><div class="fc-top"><span>Today</span><span></span></div>' +
-        '<div class="fc-mid"><h2 class="fc-title">No steps yet</h2><p class="fc-hint">Add your steps in <a href="#routine">My Routine</a> to start.</p></div><div class="fc-bottom"></div></div>';
+        '<div class="fc-mid"><h2 class="fc-title">No steps yet</h2><p class="fc-hint">Your routine is empty. Add a step or two to start growing.</p></div>' +
+        '<div class="fc-bottom"><a class="btn" href="#routine" style="display:inline-grid;place-items:center;text-decoration:none">Edit My Routine</a></div></div>';
     }
-    var chips = function (which, label, list) {
-      var c = '';
-      list.forEach(function (s) {
-        var v = ans(e, which, s.id);
-        if (v) c += '<button class="chip ' + v + '" type="button" data-w="' + which + '" data-id="' + esc(s.id) + '" aria-label="' + esc(s.name) + ': ' + (v === 'p' ? 'pass' : 'fail') + '. Press to change to ' + (v === 'p' ? 'fail' : 'pass') + '"><span aria-hidden="true">' + (v === 'p' ? '✓' : '✕') + '</span> ' + esc(s.name) + '</button>';
-      });
-      return c ? '<div><p class="fc-lab">' + label + '</p><div class="chips">' + c + '</div></div>' : '';
-    };
-    var review = chips('a', 'Morning', S.am) + chips('p', 'Evening', S.pm);
-    if (review) h += '<div class="fc-review"><p class="sub">Your answers. Press one to change it.</p>' + review + '</div>';
+    if (r.am.length + r.pm.length) h += checklistHtml(e);
     return h + '</div>';
   }
   function weekFull(i) { var w = Math.floor(i / 7), n = 0, d; for (d = 0; d < 7; d++) if (w * 7 + d < DAYS && dayPts(w * 7 + d) >= 0.999) n++; return n; }
@@ -1282,26 +1447,17 @@ body.splashing .app { visibility: hidden; }
     $('#routines').innerHTML = deckHtml(e, anim);
     if (current(e).kind === 'wait') deckTimer = setInterval(tickWait, 1000);
   }
-  function setAnswer(e, which, id, v) {
-    ['a', 'p', 'af', 'pf'].forEach(function (k) { var i = e[k].indexOf(id); if (i > -1) e[k].splice(i, 1); });
-    (which === 'a' ? (v === 'p' ? e.a : e.af) : (v === 'p' ? e.p : e.pf)).push(id);
-    e.an = S.am.length; e.pn = S.pm.length;
-    if (which === 'a' && !e.at && sel === tIdx() && !pendingOf('a', e).length) e.at = Date.now();
-  }
   function answer(pass, btn) {
     if (deckBusy || !S.start) return;
-    var e = entry(true), cur = current(e);
+    var e = entry(false), cur = current(e);
     if (cur.kind !== 'card') return;
     deckBusy = true;
     var keepFocus = document.activeElement && document.activeElement.classList.contains('fc-btn');
-    var stBefore = stageOf(stats().p, stats().total), ptsBefore = dayPts(sel), wkFullBefore = weekFull(sel);
-    setAnswer(e, cur.which, cur.step.id, pass ? 'p' : 'f');
+    var before = snap(sel);
+    e = mark(sel, cur.which, cur.step.id, pass ? 'p' : 'f');
     var setDone = !pendingOf(cur.which, e).length ? cur.which : null;
     save(); syncStats();
-    var stAfter = stageOf(stats().p, stats().total);
-    if (pass && stAfter !== stBefore) { toast(stAfter === 'Full Bloom' ? 'Your flower is in full bloom. What a journey.' : 'Your flower has grown into the ' + stAfter.toLowerCase() + ' stage.'); if (stAfter === 'Full Bloom') petalRain(); }
-    else if (pass && weekFull(sel) > wkFullBefore && weekFull(sel) === 7) toast('Week ' + (Math.floor(sel / 7) + 1) + ' complete. Look how far you\u2019ve grown.');
-    else if (pass && ptsBefore < 0.999 && dayPts(sel) >= 0.999) toast(sel === tIdx() ? 'Today\u2019s routine is complete. Beautiful.' : 'That day is complete. Lovely catch-up.');
+    celebrate(before, sel, pass);
     document.dispatchEvent(new CustomEvent('bloom:answer', { detail: { pass: pass, set: setDone, el: btn } }));
     var card = $('#routines .fc');
     if (card) { card.classList.remove('in'); card.classList.add('out', pass ? 'out-pass' : 'out-fail'); }
@@ -1312,13 +1468,20 @@ body.splashing .app { visibility: hidden; }
   }
   $('#routines').addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('button') : null;
-    if (!b) return;
+    if (!b || b.disabled) return;
     if (b.id === 'fcPass') answer(true, b);
     else if (b.id === 'fcFail') answer(false, b);
-    else if (b.classList.contains('chip')) {
-      var e = entry(true), which = b.getAttribute('data-w'), id = b.getAttribute('data-id');
-      setAnswer(e, which, id, ans(e, which, id) === 'p' ? 'f' : 'p');
+    else if (b.classList.contains('cl-item')) {
+      if (deckBusy || !S.start) return;
+      var e = entry(false), which = b.getAttribute('data-w'), id = b.getAttribute('data-id');
+      var v = ans(e, which, id) === 'p' ? '' : 'p', before = snap(sel);
+      e = mark(sel, which, id, v);
+      var setDone = v === 'p' && !pendingOf(which, e).length && listOf(rt(), which).every(function (s) { return ans(e, which, s.id) === 'p'; }) ? which : null;
       save(); renderDeck(false); syncStats();
+      celebrate(before, sel, v === 'p');
+      var again = $('#routines .cl-item[data-w="' + which + '"][data-id="' + id + '"]');
+      document.dispatchEvent(new CustomEvent('bloom:answer', { detail: { pass: v === 'p', set: setDone, el: again || b } }));
+      if (again) { again.focus({ preventScroll: true }); if (v === 'p' && !reduce.matches) again.classList.add('pop'); }
     }
   });
   var daySeen = false;
@@ -1334,16 +1497,16 @@ body.splashing .app { visibility: hidden; }
   function renderDash(st) {
     var has = !!S.start, t = tIdx(), g = $('#greet'), hr = new Date().getHours();
     g.hidden = !has;
-    if (has) g.textContent = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + '. Let\u2019s keep growing.';
+    if (has) g.textContent = t > DAYS - 1 ? 'Your 12 weeks are complete.' : (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + '. Let\u2019s keep growing.';
     $('#stats').hidden = !has; $('#dprog').hidden = !has; if (!has) $('#pips').hidden = true;
     var cta = $('#cta');
     if (!has) { cta.hidden = true; return; }
     $('#stDone').textContent = st.full;
     $('#stLeft').textContent = Math.max(0, DAYS - 1 - Math.min(t, DAYS));
-    var ovp = Math.round(st.p * 100); $('#stPct').textContent = ovp + '% grown'; $('#stBar').style.width = ovp + '%';
-    var sb = $('#stats .bar'); sb.setAttribute('aria-valuenow', String(ovp)); sb.setAttribute('aria-valuetext', ovp + ' percent grown');
-    var names = ['Seed', 'Sprout', 'Growing', 'Budding', 'Full Bloom'], cur0 = names.indexOf(stageOf(st.p, st.total)), ph = '';
-    names.forEach(function (n, k) { ph += '<li class="' + (k === cur0 ? 'cur' : k < cur0 ? 'past' : '') + '"' + (k === cur0 ? ' aria-current="step"' : '') + '><i aria-hidden="true">' + (k < cur0 ? '\u2713' : '') + '</i>' + n + '</li>'; });
+    var ovp = Math.round(st.p * 100); $('#stPct').textContent = ovp + '% complete \u00B7 ' + st.total + ' of ' + st.expected + ' steps'; $('#stBar').style.width = ovp + '%';
+    var sb = $('#stats .bar'); sb.setAttribute('aria-valuenow', String(ovp)); sb.setAttribute('aria-valuetext', ovp + ' percent of the 12-week journey complete');
+    var cur0 = stageIdx(stageOf(st.p, st.total)), ph = '';
+    STAGES.map(function (x) { return x.name; }).forEach(function (n, k) { ph += '<li class="' + (k === cur0 ? 'cur' : k < cur0 ? 'past' : '') + '"' + (k === cur0 ? ' aria-current="step"' : '') + '><i aria-hidden="true">' + (k < cur0 ? '\u2713' : '') + '</i>' + n + '</li>'; });
     var pl = $('#pips'); pl.innerHTML = ph; pl.hidden = false;
     var dc = dayCount(sel), pc = dc.total ? Math.round(dc.done / dc.total * 100) : 0;
     $('#dprogT').textContent = dc.total ? dc.done + ' of ' + dc.total + ' steps completed' + (sel === t ? ' today' : '') : 'No steps yet';
@@ -1352,33 +1515,36 @@ body.splashing .app { visibility: hidden; }
     var pb = $('#dprog .bar'); pb.setAttribute('aria-valuenow', String(pc)); pb.setAttribute('aria-valuetext', dc.done + ' of ' + dc.total + ' steps');
     var cur = current(entry(false));
     cta.hidden = false;
-    if (t > DAYS - 1) { var done84 = st.p >= 0.995; cta.textContent = done84 ? 'Celebrate My Bloom' : 'Review My 12 Weeks'; cta.setAttribute('data-act', done84 ? 'celebrate' : 'progress'); }
+    if (t > DAYS - 1) { var done84 = stageOf(st.p, st.total) === 'Full Bloom'; cta.textContent = done84 ? 'Celebrate My Bloom' : 'Review My 12 Weeks'; cta.setAttribute('data-act', done84 ? 'celebrate' : 'progress'); }
     else if (cur.kind === 'card') { cta.textContent = sel === t ? 'Complete Today\u2019s Routine' : 'Complete This Day'; cta.setAttribute('data-act', 'focus'); }
     else { cta.textContent = 'View Today\u2019s Progress'; cta.setAttribute('data-act', 'progress'); }
   }
   function syncStats() {
     var st = stats(), has = !!S.start, name = stageOf(st.p, st.total), pct = Math.round(st.p * 100);
     $('#stageName').textContent = has ? name : 'Thirsty seed';
-    $('#stagePct').textContent = has ? pct + '% grown' : 'Plant it to save it';
+    $('#stagePct').textContent = has ? pct + '% of your 12 weeks' : 'Plant it to save it';
     $('#streakN').textContent = st.streak;
     $('#streakT').textContent = 'day streak';
-    cv.setAttribute('aria-label', has ? 'Your flower growing in soil: ' + name + ', ' + pct + ' percent grown' : 'A seed drying out on cracked, dry soil. Plant it to save it.');
+    cv.setAttribute('aria-label', has ? 'Your flower growing in soil: ' + name + ', ' + pct + ' percent of your 12 weeks complete' : 'A seed drying out on cracked, dry soil. Plant it to save it.');
     var m;
     if (!has) m = 'Your seed is drying out. Plant it to give it water.';
     else {
       var cur = current(entry(false)), dc = dayCount(sel);
-      if (cur.kind === 'card') m = sel !== tIdx() ? 'Catching up on a past day. Every step counts.' : dc.done === 0 ? 'Every little step counts.' : 'You\u2019re building something beautiful.';
+      var tt = tIdx(), back = sel === tt && tt > 1 && dayPts(tt - 1) === 0 && dayPts(tt - 2) === 0 && st.total > 0;
+      if (cur.kind === 'card') m = sel !== tt ? 'Catching up on a past day. Every step counts.' : dc.done === 0 ? (back ? 'Welcome back. Your flower kept everything it has grown.' : 'Every little step counts.') : 'You\u2019re building something beautiful.';
       else if (cur.kind === 'wait') m = 'Morning done. Your evening steps open at ' + fmtClock.format(new Date(cur.at)) + '.';
-      else if (cur.kind === 'done') m = dc.done > 0 ? 'Look how far you\u2019ve grown. Your flower is ' + pct + '% grown.' : 'Tomorrow is a new chance. Your flower keeps everything it has grown.';
+      else if (cur.kind === 'done') m = dc.done > 0 ? 'Look how far you\u2019ve come. ' + pct + '% of your 12 weeks complete.' : 'Tomorrow is a new chance. Your flower keeps what it has grown.';
       else m = 'Add some steps in Edit My Routine to begin.';
     }
     $('#msg').textContent = m;
-    setTarget(st.p);
+    setTarget(visualGrowth(st));
     applyDay();
     renderDash(st);
   }
   function renderToday() {
     var has = !!S.start, t = tIdx();
+    document.body.setAttribute('data-journey', journeyState());
+    renderDemoCta();
     if (has && tour && !tour.planted) tourClose(true);
     renderOnboard(has);
     $('#daybar').hidden = !has;
@@ -1405,18 +1571,23 @@ body.splashing .app { visibility: hidden; }
   function renderOnboard(has) {
     var el = $('#onboard');
     if (has) { el.innerHTML = ''; el.hidden = true; return; }
+    var js = journeyState();
+    if (js === 'setup' || js === 'ready') {
+      el.innerHTML = '<h2>' + (js === 'ready' ? 'Your seed is ready to plant' : 'Your routine is half made') + '</h2><p class="lead">' + (js === 'ready' ? 'Your routine is set. Plant your seed to begin your 12 weeks.' : 'Pick up where you left off and finish your morning and evening steps.') + '</p><div class="row"><button id="beginBtn" class="btn" type="button">' + (js === 'ready' ? 'Plant my seed' : 'Continue setting up') + '</button></div>';
+      el.hidden = false; return;
+    }
     el.innerHTML = '<h2>Build a skincare routine that actually sticks</h2><p class="lead">Small daily steps. Healthier habits. Watch your flower grow as you build a routine you can keep. If you miss a day, your flower keeps what it has grown.</p><div class="row"><button id="beginBtn" class="btn" type="button">Start My 12-Week Journey</button></div><p class="sub">You can change your steps any time in Edit My Routine.</p>';
     el.hidden = false;
   }
   var finishAsk = false;
-  function totalPasses() { var n = 0, k; for (k in S.log) n += S.log[k].a.length + S.log[k].p.length; return n; }
   function renderFinish(over) {
     var el = $('#finish');
     if (!over) { el.innerHTML = ''; el.hidden = true; finishAsk = false; return; }
-    var st = stats(), real = st.p >= 0.995, pct = Math.round(st.p * 100);
+    var st = stats(), real = stageOf(st.p, st.total) === 'Full Bloom', pct = Math.round(st.p * 100);
     var h = '<h2 id="finishH" tabindex="-1">' + (real ? 'You reached full bloom' : 'Your 12 weeks are complete') + '</h2>';
-    h += '<p class="lead">' + (real ? 'You showed up for 12 weeks and your flower is fully grown. Beautiful work.' : (st.p < 0.01 ? 'Your seed is still waiting for its first drop of water.' : 'Your flower is ' + pct + '% grown and keeps everything it has grown.') + ' Open any day in My Progress to catch up, or begin a new 12 weeks.') + '</p>';
-    h += '<ul class="fin-sum"><li><b>' + st.full + '</b> days completed</li><li><b>' + (st.full + st.some) + '</b> days with progress</li><li><b>' + totalPasses() + '</b> steps done</li><li><b>' + pct + '%</b> grown</li></ul>';
+    h += '<p class="lead">' + (real ? 'You showed up for 12 weeks and your flower is fully grown. Beautiful work.' : (!st.total ? 'Your seed is still waiting for its first drop of water.' : 'Your flower reached the ' + stageOf(st.p, st.total).toLowerCase() + ' stage and keeps everything it has grown.') + ' Open any day in My Progress to catch up, or begin a new 12 weeks.') + '</p>';
+    h += '<ul class="fin-sum"><li><b>' + st.full + '</b> days completed</li><li><b>' + (st.full + st.some) + '</b> days with progress</li><li><b>' + st.total + '</b> of ' + st.expected + ' steps done</li><li><b>' + st.best + '</b> day best streak</li></ul>';
+    if (MODE === 'demo') h += '<p class="sub">This is a demo garden. Ready to grow your own? Use the demo bar above, or exit the demo to start.</p>';
     if (finishAsk) h += '<p class="msg">Start again? This clears your current journey and plants a new seed today.</p><div class="row"><button id="finYes" class="btn warn" type="button">Yes, plant a new seed</button><button id="finNo" class="btn ghost" type="button">Keep my flower</button></div>';
     else h += '<div class="row"><button id="finNew" class="btn ghost" type="button">Start a new 12 weeks</button></div>';
     el.innerHTML = h; el.hidden = false;
@@ -1426,7 +1597,7 @@ body.splashing .app { visibility: hidden; }
     var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return;
     if (b.id === 'finNew') { finishAsk = true; renderFinish(true); var y = $('#finNo'); if (y) y.focus(); }
     else if (b.id === 'finNo') { finishAsk = false; renderFinish(true); }
-    else if (b.id === 'finYes') { S.log = {}; S.start = isoOfNum(todayNum()); sel = 0; finishAsk = false; try { localStorage.removeItem('bloom-celebrated'); } catch (e) {} save(); renderToday(); window.scrollTo(0, 0); toast('A new seed is planted. Welcome back.'); }
+    else if (b.id === 'finYes') { S.log = {}; S.start = isoOfNum(todayNum()); S.ver = [{ from: '', am: copySteps(S.am), pm: copySteps(S.pm) }]; sel = 0; finishAsk = false; save(); renderToday(); window.scrollTo(0, 0); toast('A new seed is planted. Welcome back.'); }
   });
   var toastT = 0;
   function toast(msg) {
@@ -1446,79 +1617,92 @@ body.splashing .app { visibility: hidden; }
   }
   $('#cta').addEventListener('click', function () {
     var act = this.getAttribute('data-act');
-    if (act === 'focus') { var f = $('#fcPass'); var box = $('#routines'); if (box) box.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' }); if (f) f.focus({ preventScroll: true }); }
+    if (act === 'focus') { var f = $('#fcPass') || $('#routines .cl-item:not([disabled])'); var box = $('#routines'); if (box) box.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' }); if (f) f.focus({ preventScroll: true }); }
     else if (act === 'progress') { detailDay = sel; location.hash = '#weeks'; }
     else if (act === 'celebrate') {
       var fn = $('#finish'); fn.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' }); $('#finishH').focus({ preventScroll: true });
-      if (stats().p >= 0.995) { petalRain(); document.dispatchEvent(new CustomEvent('bloom:answer', { detail: { pass: true, set: 'p', el: this } })); }
+      var cs = stats(); if (stageOf(cs.p, cs.total) === 'Full Bloom') { petalRain(); document.dispatchEvent(new CustomEvent('bloom:answer', { detail: { pass: true, set: 'p', el: this } })); }
     }
   });
 
-  /* ---------- 12 weeks ---------- */
+  /* ---------- my progress (12 weeks) ---------- */
   var detailDay = null;
-  function stepRows(which, steps, e, i) {
+  function stepRows(which, steps, e) {
     if (!steps.length) return '';
-    var h = '<div><p class="fc-lab">' + (which === 'a' ? '\u2600 Morning' : '\u263E Evening') + '</p><ul class="dd-list">';
+    var h = '<div><p class="fc-lab">' + (which === 'a' ? '☀ Morning' : '☾ Evening') + '</p><ul class="dd-list">';
     steps.forEach(function (st) {
       var v = ans(e, which, st.id);
-      h += '<li class="' + (v || 'o') + '"><span class="ddn">' + esc(st.name) + '</span><span class="seg" role="group" aria-label="' + esc(st.name) + '">' +
+      h += '<li class="' + (v || 'o') + '"><span class="ddn">' + esc(st.name) + ' <em class="dd-st">' + (v === 'p' ? 'Done' : v === 'f' ? 'Skipped' : 'Not done') + '</em></span><span class="seg" role="group" aria-label="' + esc(st.name) + '">' +
         '<button type="button" data-fix="' + which + '" data-id="' + esc(st.id) + '" data-v="p" aria-pressed="' + (v === 'p') + '">Done</button>' +
         '<button type="button" data-fix="' + which + '" data-id="' + esc(st.id) + '" data-v="f" aria-pressed="' + (v === 'f') + '">Skipped</button></span></li>';
     });
     return h + '</ul></div>';
   }
   function fixAnswer(i, which, id, v) {
-    var k = keyAt(i), e = S.log[k];
-    if (!e) e = S.log[k] = { a: [], p: [], af: [], pf: [], an: S.am.length, pn: S.pm.length, at: 0 };
-    ['a', 'p', 'af', 'pf'].forEach(function (f) { var x = e[f].indexOf(id); if (x > -1) e[f].splice(x, 1); });
-    if (v) (which === 'a' ? (v === 'p' ? e.a : e.af) : (v === 'p' ? e.p : e.pf)).push(id);
-    e.an = S.am.length; e.pn = S.pm.length;
-    if (which === 'a' && i === tIdx() && !e.at && !S.am.some(function (z) { return !ans(e, 'a', z.id); })) e.at = Date.now();
-    save();
+    var before = snap(i);
+    mark(i, which, id, v); save();
+    celebrate(before, i, v === 'p');
   }
   function renderDetail() {
     var box = $('#dayDetail'), t = tIdx();
     if (!S.start) { box.hidden = true; box.innerHTML = ''; return; }
     if (detailDay === null || detailDay > DAYS - 1) detailDay = Math.min(Math.max(t, 0), DAYS - 1);
     var i = detailDay, e = S.log[keyAt(i)], fut = i > t, dc = dayCount(i), pts = dayPts(i), w = Math.floor(i / 7), wp = 0, wf = 0, d;
-    for (d = 0; d < 7; d++) { var q = dayPts(w * 7 + d); if (q > 0) wp++; if (q >= 0.999) wf++; }
-    var status = fut ? 'Not started yet' : pts >= 0.999 ? 'Completed. All steps done.' : dc.done > 0 ? 'Partly completed. ' + dc.done + ' of ' + dc.total + ' steps done.' : 'Nothing ticked yet.';
+    var r = routineAt(i), latest = S.ver[S.ver.length - 1];
+    for (d = 0; d < 7; d++) { var q = dayPts(w * 7 + d); if (w * 7 + d <= t && q > 0) wp++; if (q >= 0.999) wf++; }
+    var status = fut ? 'A future day. It opens when you get there.' :
+      pts >= 0.999 ? 'Completed. All ' + dc.total + ' steps done.' :
+      dc.done > 0 ? 'Partly completed. ' + dc.done + ' of ' + dc.total + ' steps done.' :
+      i === t ? 'Nothing ticked yet today.' : 'Missed. No steps were ticked. Your flower kept what it had grown.';
     var last = Math.min(t, DAYS - 1);
-    var h = '<div class="dd-head"><button type="button" class="x" id="ddPrev" aria-label="Previous day"' + (i <= 0 ? ' disabled' : '') + '>&#8249;</button><div><p class="eyebrow">Week ' + (w + 1) + ' \u00B7 Day ' + (i % 7 + 1) + (i === t ? ' \u00B7 Today' : '') + '</p><h2 id="ddH" tabindex="-1">' + fmtLong.format(dateAt(i)) + '</h2></div><button type="button" class="x" id="ddNext" aria-label="Next day"' + (i >= last ? ' disabled' : '') + '>&#8250;</button></div>';
-    h += '<p class="lead">' + status + '</p><p class="sub">Week ' + (w + 1) + ': ' + wp + ' of 7 days with progress, ' + wf + ' fully completed.</p>';
+    var h = '<div class="dd-head"><button type="button" class="x" id="ddPrev" aria-label="Previous day"' + (i <= 0 ? ' disabled' : '') + '>&#8249;</button><div><p class="eyebrow">Week ' + (w + 1) + ' · Day ' + (i % 7 + 1) + (i === t ? ' · Today' : '') + '</p><h2 id="ddH" tabindex="-1">' + fmtLong.format(dateAt(i)) + '</h2></div><button type="button" class="x" id="ddNext" aria-label="Next day"' + (i >= last ? ' disabled' : '') + '>&#8250;</button></div>';
+    h += '<p class="lead dd-status ' + (fut ? 'fut' : pts >= 0.999 ? 'full' : dc.done ? 'some' : 'none') + '">' + status + '</p><p class="sub">Week ' + (w + 1) + ': ' + wp + ' of 7 days with progress, ' + wf + ' fully completed.</p>';
     if (!fut) {
-      h += '<p class="sub">Need to fix an entry? Choose Done or Skipped. Press the same button again to clear it.</p><div class="dd-grid">' + stepRows('a', S.am, e, i) + stepRows('p', S.pm, e, i) + '</div>';
-      if (i !== t) h += '<div class="row"><button class="btn ghost" type="button" id="ddOpen" data-i="' + i + '">Open this day on the Today page</button></div>';
-      else h += '<div class="row"><button class="btn ghost" type="button" id="ddOpen" data-i="' + i + '">Go to today\u2019s routine</button></div>';
-    } else h += '<p class="sub">This day opens when you get there. Your flower will be waiting.</p>';
+      if (r !== latest) h += '<p class="sub dd-ver">This day used the routine you had then (' + (r.am.length + r.pm.length) + ' steps). Later changes don’t affect it.</p>';
+      h += '<p class="sub">Need to fix an entry? Choose Done or Skipped. Press the same button again to clear it.</p><div class="dd-grid">' + stepRows('a', r.am, e) + stepRows('p', r.pm, e) + '</div>';
+      h += '<div class="row"><button class="btn ghost" type="button" id="ddOpen" data-i="' + i + '">' + (i === t ? 'Go to today’s routine' : 'Open this day on Today’s Routine') + '</button></div>';
+    }
     box.innerHTML = h; box.hidden = false;
+  }
+  function renderMiles(st) {
+    var el = $('#miles');
+    if (!S.start) { el.hidden = true; el.innerHTML = ''; return; }
+    var cur = stageIdx(stageOf(st.p, st.total)), h = '<h2>Milestones</h2><ol class="miles">';
+    STAGES.forEach(function (s, k) {
+      var got = k <= cur;
+      h += '<li class="' + (got ? 'got' : '') + (k === cur ? ' cur' : '') + '"><span class="mi" aria-hidden="true">' + (got ? '✓' : '') + '</span>' +
+        '<span class="mt"><b>' + s.name + '</b><em>' + s.when + '</em></span><span class="ms">' + (k === cur ? 'You are here' : got ? 'Reached' : 'Ahead') + '</span></li>';
+    });
+    h += '</ol><ul class="fin-sum"><li><b>' + st.weeks + '</b> of 12 weeks fully completed</li><li><b>' + st.best + '</b> day best streak</li><li><b>' + st.total + '</b> of ' + st.expected + ' steps done</li><li><b>' + (st.full + st.some) + '</b> days with progress</li></ul>';
+    h += '<p class="sub">Missed days never take growth away. Your flower keeps what it has grown.</p>';
+    el.innerHTML = h; el.hidden = false;
   }
   function renderWeeks() {
     var st = stats(), t = tIdx(), h = '', ph, w, d, i;
     var ov = $('#overall'); ov.hidden = !S.start; $('#jumpWk').hidden = !S.start;
     if (!S.start) {
-      $('#sumLine').innerHTML = 'Your 12 weeks begin when you plant your seed in <a href="#today">Today\u2019s Routine</a>.';
+      $('#sumLine').innerHTML = 'Your 12 weeks begin when you plant your seed in <a href="#today">Today’s Routine</a>.';
     } else {
       var cw = Math.floor(Math.min(t, DAYS - 1) / 7), cp = 0;
-      for (d = 0; d < 7; d++) if (dayPts(cw * 7 + d) > 0) cp++;
-      $('#sumLine').innerHTML = '<span><b>' + st.full + '</b> days completed</span><span><b>' + st.streak + '</b> day streak</span><span>Week <b>' + (cw + 1) + '</b>: ' + cp + ' of 7 days with progress</span>';
+      for (d = 0; d < 7; d++) if (cw * 7 + d <= t && dayPts(cw * 7 + d) > 0) cp++;
+      $('#sumLine').innerHTML = '<span>Day <b>' + (Math.min(t, DAYS - 1) + 1) + '</b> of 84</span><span><b>' + st.full + '</b> days completed</span><span><b>' + st.streak + '</b> day streak</span><span>Week <b>' + (cw + 1) + '</b>: ' + cp + ' of 7 days with progress</span>';
       var pct = Math.round(st.p * 100);
-      $('#ovT').textContent = stageOf(st.p, st.total) + ' \u00B7 ' + (st.full + st.some) + ' of 84 days with progress';
-      $('#ovP').textContent = pct + '% grown'; $('#ovF').style.width = pct + '%';
-      var ob = $('#overall .bar'); ob.setAttribute('aria-valuenow', String(pct)); ob.setAttribute('aria-valuetext', pct + ' percent grown');
+      $('#ovT').textContent = stageOf(st.p, st.total) + ' · ' + st.total + ' of ' + st.expected + ' steps';
+      $('#ovP').textContent = pct + '% complete'; $('#ovF').style.width = pct + '%';
+      var ob = $('#overall .bar'); ob.setAttribute('aria-valuenow', String(pct)); ob.setAttribute('aria-valuetext', pct + ' percent of the 12-week journey complete');
     }
     for (ph = 0; ph < 3; ph++) {
-      h += '<section class="phase"><h2>' + PHASES[ph].name + '<span>' + PHASES[ph].weeks + ' \u00B7 ' + PHASES[ph].line + '</span></h2>';
+      h += '<section class="phase"><h2>' + PHASES[ph].name + '<span>' + PHASES[ph].weeks + ' · ' + PHASES[ph].line + '</span></h2>';
       for (w = ph * 4; w < ph * 4 + 4; w++) {
         var days = '', prog = 0;
         for (d = 0; d < 7; d++) {
           i = w * 7 + d;
           if (!S.start) { days += '<button class="day future" type="button" disabled aria-label="Week ' + (w + 1) + ', day ' + (d + 1) + '"></button>'; continue; }
-          var pts = dayPts(i), fut = i > t, state = pts >= 0.999 ? 'full' : pts > 0 ? 'some' : 'none';
-          if (pts > 0) prog++;
-          var dt = dateAt(i), say = fut ? 'not yet' : state === 'full' ? 'completed' : state === 'some' ? 'partly completed' : 'nothing ticked';
-          var mk = fut ? '' : state === 'full' ? '\u2713' : state === 'some' ? '\u25D0' : '\u2013';
-          days += '<button class="day ' + state + (fut ? ' future' : '') + (i === t ? ' today' : '') + (i === detailDay ? ' picked' : '') + '" type="button" data-i="' + i + '"' + (fut ? ' disabled' : '') + ' aria-pressed="' + (i === detailDay) + '" aria-label="Week ' + (w + 1) + ', day ' + (d + 1) + ', ' + fmtLong.format(dt) + (i === t ? ', today' : '') + ': ' + say + '"><span class="dn">' + dt.getUTCDate() + '</span><span class="mk" aria-hidden="true">' + mk + '</span></button>';
+          var pts = dayPts(i), fut = i > t, state = fut ? 'none' : pts >= 0.999 ? 'full' : pts > 0 ? 'some' : 'none';
+          if (!fut && pts > 0) prog++;
+          var dt = dateAt(i), say = fut ? 'future day' : state === 'full' ? 'all steps done' : state === 'some' ? 'some steps done' : i === t ? 'nothing ticked yet' : 'missed';
+          var mk = fut ? '' : state === 'full' ? '✓' : state === 'some' ? '◐' : '–';
+          days += '<button class="day ' + state + (fut ? ' future' : '') + (i === t ? ' today' : '') + (i === detailDay ? ' picked' : '') + '" type="button" data-i="' + i + '"' + (fut ? ' disabled' : '') + ' aria-pressed="' + (i === detailDay) + '" title="' + say.charAt(0).toUpperCase() + say.slice(1) + '" aria-label="Week ' + (w + 1) + ', day ' + (d + 1) + ', ' + fmtLong.format(dt) + (i === t ? ', today' : '') + ': ' + say + '"><span class="dn">' + dt.getUTCDate() + '</span><span class="mk" aria-hidden="true">' + mk + '</span></button>';
         }
         h += '<div class="wk' + (t !== null && Math.floor(Math.min(t, DAYS - 1) / 7) === w ? ' cur' : '') + '"><span class="wk-l">Wk ' + (w + 1) + '</span>' + days + '<span class="wk-n" aria-label="' + prog + ' of 7 days with progress">' + (S.start ? prog + '/7' : '') + '</span></div>';
       }
@@ -1526,6 +1710,7 @@ body.splashing .app { visibility: hidden; }
     }
     $('#weeksList').innerHTML = h;
     renderDetail();
+    renderMiles(st);
   }
   $('#weeksList').addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('.day') : null;
@@ -1534,15 +1719,17 @@ body.splashing .app { visibility: hidden; }
     var box = $('#dayDetail'); box.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'nearest' }); var hd = $('#ddH'); if (hd) hd.focus({ preventScroll: true });
   });
   $('#dayDetail').addEventListener('click', function (ev) {
-    var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return;
+    var b = ev.target.closest ? ev.target.closest('button') : null; if (!b || b.disabled) return;
     if (b.id === 'ddOpen') { sel = +b.getAttribute('data-i'); location.hash = '#today'; }
     else if (b.id === 'ddPrev' || b.id === 'ddNext') {
       detailDay = Math.max(0, Math.min(Math.min(tIdx(), DAYS - 1), detailDay + (b.id === 'ddPrev' ? -1 : 1))); renderWeeks();
       var nb = $('#' + b.id); if (nb && !nb.disabled) nb.focus(); else { var hd = $('#ddH'); if (hd) hd.focus(); }
     } else if (b.hasAttribute('data-fix')) {
       var which = b.getAttribute('data-fix'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v'), e = S.log[keyAt(detailDay)];
-      fixAnswer(detailDay, which, id, ans(e, which, id) === v ? '' : v);
+      var nv = ans(e, which, id) === v ? '' : v;
+      fixAnswer(detailDay, which, id, nv);
       renderWeeks(); var again = $('#dayDetail [data-fix="' + which + '"][data-id="' + id + '"][data-v="' + v + '"]'); if (again) again.focus();
+      document.dispatchEvent(new CustomEvent('bloom:answer', { detail: { pass: nv === 'p', set: null, el: again || b, quiet: true } }));
     }
   });
   $('#jumpWk').addEventListener('click', function () {
@@ -1550,28 +1737,80 @@ body.splashing .app { visibility: hidden; }
     var wk = $('.wk.cur'); if (wk) wk.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
   });
 
-  /* ---------- my routine ---------- */
-  var confirmReset = false;
-  function newId() { return 'n' + Date.now().toString(36).slice(-7) + Math.floor(Math.random() * 36).toString(36); }
+  /* ---------- edit my routine (changes are drafted, reviewed, then saved as a new version) ---------- */
+  var confirmReset = false, draft = null, MAXSTEPS = 8;
+  var SUGG = ['Cleanser', 'Toner', 'Serum', 'Moisturiser', 'Eye cream', 'SPF', 'Makeup removal'];
+  var SHINT = { cleanser: 'Gentle, lukewarm water', toner: 'A few drops on a cotton pad', serum: 'A thin layer before moisturiser', moisturiser: 'A light layer on face and neck', 'eye cream': 'A tiny amount, patted gently', spf: 'SPF 30 or higher, every morning', 'makeup removal': 'Before you cleanse', treatment: 'Only if you use one' };
+  var idSeq = 0;
+  function newId() { return 'n' + Date.now().toString(36).slice(-6) + (idSeq++).toString(36) + Math.floor(Math.random() * 36).toString(36); }
+  function copySteps(L) { return L.map(function (x) { return { id: x.id, name: x.name, hint: x.hint || '' }; }); }
+  function getDraft() { if (!draft) draft = { am: copySteps(S.am), pm: copySteps(S.pm) }; return draft; }
+  function commitRoutine(am, pm) {
+    am = copySteps(am); pm = copySteps(pm);
+    var key = isoOfNum(todayNum());
+    if (!S.start || key <= S.start) S.ver = [{ from: '', am: am, pm: pm }];
+    else {
+      S.ver = S.ver.filter(function (v) { return v.from < key; });
+      S.ver.push({ from: key, am: am, pm: pm });
+      if (S.ver.length > 120) S.ver.splice(1, S.ver.length - 120);
+    }
+    S.am = copySteps(am); S.pm = copySteps(pm);
+  }
+  function diffLines() {
+    if (!draft) return [];
+    var out = [];
+    [['a', 'Morning', S.am, draft.am], ['p', 'Evening', S.pm, draft.pm]].forEach(function (g) {
+      var was = g[2], now = g[3], wasIds = was.map(function (x) { return x.id; }), nowIds = now.map(function (x) { return x.id; });
+      now.forEach(function (x) { if (wasIds.indexOf(x.id) < 0) out.push(g[1] + ': add “' + x.name + '”'); });
+      was.forEach(function (x) {
+        var n = now.filter(function (y) { return y.id === x.id; })[0];
+        if (!n) out.push(g[1] + ': remove “' + x.name + '”');
+        else if (n.name !== x.name) out.push(g[1] + ': rename “' + x.name + '” to “' + n.name + '”');
+      });
+      var keep = nowIds.filter(function (id) { return wasIds.indexOf(id) > -1; }), old = wasIds.filter(function (id) { return nowIds.indexOf(id) > -1; });
+      if (keep.join() !== old.join()) out.push(g[1] + ': new order');
+    });
+    return out;
+  }
   function editCard(which, label, steps) {
-    var h = '<section class="card"><h2>' + label + '</h2><ul class="edit-list">';
+    var h = '<section class="card ' + (which === 'a' ? 'rt-am' : 'rt-pm') + '"><h2>' + (which === 'a' ? '☀ ' : '☾ ') + label + '</h2>';
+    if (!steps.length) h += '<p class="sub">No ' + label.toLowerCase() + ' steps yet. That is fine. Add one below if you like.</p>';
+    h += '<ul class="edit-list">';
     steps.forEach(function (s, i) {
-      h += '<li class="mvrow"><span class="mv"><button type="button" class="x sm" data-mvw="' + which + '" data-d="-1" data-id="' + esc(s.id) + '" aria-label="Move ' + esc(s.name) + ' up"' + (i === 0 ? ' disabled' : '') + '>&#8593;</button><button type="button" class="x sm" data-mvw="' + which + '" data-d="1" data-id="' + esc(s.id) + '" aria-label="Move ' + esc(s.name) + ' down"' + (i === steps.length - 1 ? ' disabled' : '') + '>&#8595;</button></span><input class="field" type="text" maxlength="30" value="' + esc(s.name) + '" data-r="' + which + '" data-id="' + esc(s.id) + '" aria-label="' + label + ' step ' + (i + 1) + '"><button class="x" type="button" data-rm="' + which + '" data-id="' + esc(s.id) + '" aria-label="Remove ' + esc(s.name) + '">&times;</button></li>';
+      h += '<li class="mvrow"><span class="mv"><button type="button" class="x sm" data-mvw="' + which + '" data-d="-1" data-id="' + esc(s.id) + '" aria-label="Move ' + esc(s.name) + ' up"' + (i === 0 ? ' disabled' : '') + '>&#8593;</button><button type="button" class="x sm" data-mvw="' + which + '" data-d="1" data-id="' + esc(s.id) + '" aria-label="Move ' + esc(s.name) + ' down"' + (i === steps.length - 1 ? ' disabled' : '') + '>&#8595;</button></span><input class="field" type="text" maxlength="30" value="' + esc(s.name) + '" data-r="' + which + '" data-id="' + esc(s.id) + '" aria-label="' + label + ' step ' + (i + 1) + ' name"><button class="x" type="button" data-rm="' + which + '" data-id="' + esc(s.id) + '" aria-label="Delete ' + esc(s.name) + '">&times;</button></li>';
     });
     h += '</ul>';
-    if (steps.length < 8) h += '<form class="add" data-r="' + which + '"><input class="field" type="text" id="add-' + which + '" maxlength="30" placeholder="Add a step" autocomplete="off" aria-label="Add a ' + label.toLowerCase() + ' step"><button class="btn" type="submit">Add</button></form>';
-    else h += '<p class="sub">That is the most steps this list can hold.</p>';
+    if (steps.length < MAXSTEPS) {
+      var have = steps.map(function (x) { return x.name.trim().toLowerCase(); }), sg = '';
+      SUGG.forEach(function (n) { if (have.indexOf(n.toLowerCase()) < 0) sg += '<button type="button" class="chip sug" data-sug="' + which + '" data-n="' + n + '"><span aria-hidden="true">+</span> ' + n + '</button>'; });
+      if (sg) h += '<p class="fc-lab">Suggestions</p><div class="chips">' + sg + '</div>';
+      h += '<form class="add" data-r="' + which + '"><input class="field" type="text" id="add-' + which + '" maxlength="30" placeholder="Add your own step" autocomplete="off" aria-label="Add your own ' + label.toLowerCase() + ' step"><button class="btn" type="submit">Add</button></form>';
+    } else h += '<p class="sub">That is the most steps this list can hold (' + MAXSTEPS + ').</p>';
     return h + '</section>';
   }
-  function renderRoutine() {
-    var h = '<div><h2 class="stage-name">Edit my routine</h2><p class="lead">Rename, reorder, add or remove steps. Keep it short. Changes apply from now on, and days you already answered stay as they are.</p></div>';
-    h = accountHtml() + h;
-    h += editCard('a', 'Morning', S.am) + editCard('p', 'Evening', S.pm);
-    h += '<section class="card"><h2>Start date</h2><p class="lead">Week 1 begins on this day.</p><div class="row"><input class="field" style="max-width:14rem" type="date" id="startDate" value="' + (S.start || '') + '" max="' + isoOfNum(todayNum()) + '" aria-label="Start date"></div></section>';
-    h += '<section class="card"><h2>Start over</h2><p class="lead">This clears your ticks and plants a new seed today.</p>';
-    if (confirmReset) h += '<p class="msg">Erase all progress?</p><div class="row"><button id="doReset" class="btn warn" type="button">Yes, start over</button><button id="noReset" class="btn ghost" type="button">Keep my progress</button></div>';
-    else h += '<div class="row"><button id="askReset" class="btn ghost" type="button">Start over</button></div>';
-    h += '</section><p class="foot">Strong ingredients such as retinol are best used on a doctor’s advice if you are under 18. If you are unsure about a product, ask a parent, pharmacist or doctor.</p>';
+  function reviewHtml(msg) {
+    var lines = diffLines();
+    if (!lines.length) return msg ? '<p class="msg rv-ok" role="status">' + esc(msg) + '</p>' : '';
+    var h = '<section class="card rv-card" aria-labelledby="rvH"><h2 id="rvH">Review your changes</h2><ul class="rv-list">';
+    lines.forEach(function (l) { h += '<li>' + esc(l) + '</li>'; });
+    h += '</ul><p class="sub">' + (S.start ? 'Changes apply from today. Earlier days keep the routine they had, so your history stays accurate.' : 'This will be the routine you start with.') + '</p>';
+    h += '<p class="msg" id="rvErr" role="alert">' + esc(msg || '') + '</p><div class="row"><button id="rvSave" class="btn" type="button">Save changes</button><button id="rvDiscard" class="btn ghost" type="button">Discard</button></div></section>';
+    return h;
+  }
+  function renderReview(msg) { var w = $('#rvWrap'); if (w) w.innerHTML = reviewHtml(msg); }
+  function demoNoteHtml() {
+    return '<section class="card demo-note"><h2>Demo routine</h2><p class="lead">This is an example routine. Edit it as much as you like. Nothing here is saved, and your own routine is never touched.</p></section>';
+  }
+  function renderRoutine(msg) {
+    var d = getDraft();
+    var h = (MODE === 'demo' ? demoNoteHtml() : accountHtml()) + '<div><h2 class="stage-name">Edit my routine</h2><p class="lead">Add, rename, reorder or delete steps. Keep it as simple as you like. Nothing changes until you save.</p></div>';
+    h += editCard('a', 'Morning', d.am) + editCard('p', 'Evening', d.pm);
+    h += '<div id="rvWrap">' + reviewHtml(msg) + '</div>';
+    h += '<section class="card"><h2>Start date</h2><p class="lead">Week 1 began on this day.</p><div class="row"><input class="field" style="max-width:14rem" type="date" id="startDate" value="' + (S.start || '') + '" max="' + isoOfNum(todayNum()) + '" aria-label="Start date"' + (S.start ? '' : ' disabled') + '></div></section>';
+    h += '<section class="card"><h2>Start over</h2><p class="lead">This clears your progress and plants a new seed today. Your routine stays.</p>';
+    if (confirmReset) h += '<p class="msg">Erase all progress? This cannot be undone.</p><div class="row"><button id="doReset" class="btn warn" type="button">Yes, start over</button><button id="noReset" class="btn ghost" type="button">Keep my progress</button></div>';
+    else h += '<div class="row"><button id="askReset" class="btn ghost" type="button"' + (S.start ? '' : ' disabled') + '>Start over</button></div>';
+    h += '</section><p class="foot">These are suggestions, not skincare advice. Strong ingredients such as retinol are best used on a doctor’s advice if you are under 18. If you are unsure about a product, ask a parent, pharmacist or doctor.</p>';
     $('#v-routine').innerHTML = h;
     if (acct.focus) {
       var f = $(acct.focus === 'cd' ? '#codeIn' : '#emailIn');
@@ -1583,64 +1822,77 @@ body.splashing .app { visibility: hidden; }
   rv.addEventListener('change', function (ev) {
     var t = ev.target;
     if (t.id === 'startDate') {
-      if (ISO.test(t.value) && numOfISO(t.value) <= todayNum()) {
-        S.start = t.value; selToToday(); save();
+      if (S.start && ISO.test(t.value) && numOfISO(t.value) <= todayNum()) {
+        S.start = t.value; if (S.ver.length === 1) S.ver[0].from = ''; selToToday(); save(); toast('Start date updated.');
       } else renderRoutine();
       return;
     }
     if (t.classList.contains('field') && t.hasAttribute('data-id')) {
-      var list = t.getAttribute('data-r') === 'a' ? S.am : S.pm, id = t.getAttribute('data-id');
+      var d = getDraft(), list = t.getAttribute('data-r') === 'a' ? d.am : d.pm, id = t.getAttribute('data-id');
       var step = list.filter(function (s) { return s.id === id; })[0];
-      var name = t.value.trim().slice(0, 30);
+      var name = t.value.replace(/\s+/g, ' ').trim().slice(0, 30);
       if (!step) return;
-      if (!name) { t.value = step.name; return; }
+      if (!name) { t.value = step.name; renderReview('A step needs a name. To remove it, use its delete button.'); return; }
       if (name !== step.name) {
-        step.name = name; step.hint = '';
-        var rm = t.parentNode.querySelector('.x');
-        if (rm) rm.setAttribute('aria-label', 'Remove ' + name);
-        save();
+        step.name = name; step.hint = SHINT[name.toLowerCase()] || '';
+        var rm = t.parentNode.querySelector('[data-rm]');
+        if (rm) rm.setAttribute('aria-label', 'Delete ' + name);
       }
+      renderReview();
     }
   });
   rv.addEventListener('keydown', function (ev) {
     if (ev.key === 'Enter' && ev.target.classList.contains('field') && ev.target.hasAttribute('data-id')) { ev.preventDefault(); ev.target.blur(); }
   });
+  function refocus(sel2) { var n = $(sel2); if (n && !n.disabled) n.focus(); }
   rv.addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('button') : null;
-    if (!b) return;
-    if (b.id === 'signOut') { signOut(false); return; }
-    if (b.id === 'askDel') { acct.confirmDel = true; renderRoutine(); return; }
-    if (b.id === 'noDel') { acct.confirmDel = false; renderRoutine(); return; }
-    if (b.id === 'doDel') { signOut(true); return; }
-    if (b.id === 'changeEmail') { acct.step = 'email'; acct.msg = ''; acct.focus = 'em'; renderRoutine(); return; }
+    if (!b || b.disabled) return;
+    if (MODE === 'real') {
+      if (b.id === 'signOut') { signOut(false); return; }
+      if (b.id === 'askDel') { acct.confirmDel = true; renderRoutine(); return; }
+      if (b.id === 'noDel') { acct.confirmDel = false; renderRoutine(); return; }
+      if (b.id === 'doDel') { signOut(true); return; }
+      if (b.id === 'changeEmail') { acct.step = 'email'; acct.msg = ''; acct.focus = 'em'; renderRoutine(); return; }
+    }
+    var d = getDraft();
     if (b.hasAttribute('data-mvw')) {
-      var mw = b.getAttribute('data-mvw'), ML = mw === 'a' ? S.am : S.pm, mi = ML.map(function (x) { return x.id; }).indexOf(b.getAttribute('data-id')), mj = mi + (+b.getAttribute('data-d'));
-      if (mi > -1 && mj > -1 && mj < ML.length) { var mt = ML[mi]; ML[mi] = ML[mj]; ML[mj] = mt; save(); renderRoutine(); var nb = $('#v-routine [data-mvw="' + mw + '"][data-d="' + b.getAttribute('data-d') + '"][data-id="' + b.getAttribute('data-id') + '"]'); if (nb && !nb.disabled) nb.focus(); }
+      var mw = b.getAttribute('data-mvw'), ML = mw === 'a' ? d.am : d.pm, mi = ML.map(function (x) { return x.id; }).indexOf(b.getAttribute('data-id')), mj = mi + (+b.getAttribute('data-d'));
+      if (mi > -1 && mj > -1 && mj < ML.length) { var mt = ML[mi]; ML[mi] = ML[mj]; ML[mj] = mt; renderRoutine(); refocus('#v-routine [data-mvw="' + mw + '"][data-d="' + b.getAttribute('data-d') + '"][data-id="' + b.getAttribute('data-id') + '"]'); }
     } else if (b.hasAttribute('data-rm')) {
       var which = b.getAttribute('data-rm'), id = b.getAttribute('data-id'), f = function (s) { return s.id !== id; };
-      if (which === 'a') S.am = S.am.filter(f); else S.pm = S.pm.filter(f);
-      save(); renderRoutine();
-    } else if (b.id === 'askReset') { confirmReset = true; renderRoutine(); }
+      if (which === 'a') d.am = d.am.filter(f); else d.pm = d.pm.filter(f);
+      renderRoutine(); refocus('#add-' + which);
+    } else if (b.hasAttribute('data-sug')) {
+      var sw = b.getAttribute('data-sug'), SL = sw === 'a' ? d.am : d.pm, nm = b.getAttribute('data-n');
+      if (SL.length < MAXSTEPS) SL.push({ id: newId(), name: nm, hint: SHINT[nm.toLowerCase()] || '' });
+      renderRoutine(); refocus('#add-' + sw);
+    } else if (b.id === 'rvSave') {
+      if (S.start && !d.am.length && !d.pm.length) { renderReview('Keep at least one step so your flower has something to grow from.'); return; }
+      commitRoutine(d.am, d.pm); draft = null; save();
+      renderRoutine(S.start ? 'Saved. Your new routine applies from today.' : 'Saved.');
+      toast('Routine saved.');
+      refocus('#v-routine .rv-ok');
+    } else if (b.id === 'rvDiscard') { draft = null; renderRoutine('Changes discarded.'); }
+    else if (b.id === 'askReset') { confirmReset = true; renderRoutine(); refocus('#noReset'); }
     else if (b.id === 'noReset') { confirmReset = false; renderRoutine(); }
     else if (b.id === 'doReset') {
-      S.log = {}; S.start = isoOfNum(todayNum()); sel = 0; confirmReset = false; save();
-      location.hash = '#today';
+      S.log = {}; S.start = isoOfNum(todayNum()); S.ver = [{ from: '', am: copySteps(S.am), pm: copySteps(S.pm) }]; sel = 0; confirmReset = false; save();
+      toast('A new seed is planted.'); location.hash = '#today';
     }
   });
   rv.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var form = ev.target;
-    if (form.id === 'emailForm') { acct.email = $('#emailIn').value; sendCode(); return; }
-    if (form.id === 'codeForm') { verifyCode($('#codeIn').value.trim()); return; }
+    if (form.id === 'emailForm') { if (MODE === 'real') { acct.email = $('#emailIn').value; sendCode(); } return; }
+    if (form.id === 'codeForm') { if (MODE === 'real') verifyCode($('#codeIn').value.trim()); return; }
     var which = form.getAttribute('data-r'), inp = form.querySelector('input');
-    var name = inp.value.trim().slice(0, 30);
+    var name = inp.value.replace(/\s+/g, ' ').trim().slice(0, 30);
     if (!name) { inp.focus(); return; }
-    var list = which === 'a' ? S.am : S.pm;
-    if (list.length >= 8) return;
-    list.push({ id: newId(), name: name, hint: '' });
-    save(); renderRoutine();
-    var again = $('#add-' + which);
-    if (again) again.focus();
+    var d = getDraft(), list = which === 'a' ? d.am : d.pm;
+    if (list.length >= MAXSTEPS) return;
+    list.push({ id: newId(), name: name, hint: SHINT[name.toLowerCase()] || '' });
+    renderRoutine(); refocus('#add-' + which);
   });
 
   /* ---------- night garden background ---------- */
@@ -2062,7 +2314,7 @@ body.splashing .app { visibility: hidden; }
     ['touchend', 'pointerup', 'click', 'keydown'].forEach(function (n) {
       document.addEventListener(n, function () { if (audible() && !(ctx && ctx.state === 'running' && musicOn)) unlock(); }, true);
     });
-    document.addEventListener('bloom:enter', function () { unlock(); startMusic(); play('chime'); });
+    document.addEventListener('bloom:enter', function (e) { if (e.detail && e.detail.quiet) return; unlock(); startMusic(); play('chime'); });
     /* stop all sound the moment the page is left (app switch, home button, locked screen, other tab) */
     function hush() {
       try { if (navigator.audioSession && kept) navigator.audioSession.type = 'auto'; } catch (e) {}
@@ -2148,24 +2400,26 @@ body.splashing .app { visibility: hidden; }
     if (t !== lastT) { lastT = t; selToToday(); route(true); }
   });
 
-  /* ---------- first-time journey ---------- */
-  var TOUR_KEY = 'bloom-tour', TOUR_ST = 'bloom-tour-state', idCtr = 0;
-  var HINTS = { cleanser: 'Gentle, lukewarm water', serum: 'A thin layer before moisturiser', moisturiser: 'A light layer on face and neck', spf: 'SPF 30 or higher, every morning', treatment: 'Only if you use one' };
-  var TDEF = { a: ['Cleanser', 'Serum', 'Moisturiser', 'SPF'], p: ['Cleanser', 'Treatment', 'Moisturiser'] };
+  /* ---------- first-time journey: how it works, create routine, review and plant, what next ---------- */
+  var TOUR_KEY = 'bloom-tour', TOUR_ST = 'bloom-tour-state';
+  var TDEF = { a: ['Cleanser', 'Moisturiser', 'SPF'], p: ['Cleanser', 'Moisturiser'] };
   var tour = null;
-  function tid() { return 'n' + Date.now().toString(36).slice(-6) + (idCtr++).toString(36); }
-  function tItem(n) { return { id: tid(), name: n, hint: HINTS[n.toLowerCase()] || '' }; }
+  function tItem(n) { return { id: newId(), name: n, hint: SHINT[n.toLowerCase()] || '' }; }
   function tourDone() { try { return localStorage.getItem(TOUR_KEY) === 'done'; } catch (e) { return false; } }
-  function tourMark() { try { localStorage.setItem(TOUR_KEY, 'done'); localStorage.removeItem(TOUR_ST); } catch (e) {} }
-  function tourSave() { if (!tour) return; try { localStorage.setItem(TOUR_ST, JSON.stringify({ n: tour.n, a: tour.a, p: tour.p })); } catch (e) {} }
+  function tourMark() { if (MODE !== 'real') return; try { localStorage.setItem(TOUR_KEY, 'done'); localStorage.removeItem(TOUR_ST); } catch (e) {} }
+  function tourSave() { if (!tour || MODE !== 'real') return; try { localStorage.setItem(TOUR_ST, JSON.stringify({ n: tour.n, a: tour.a, p: tour.p })); } catch (e) {} }
   function tourLoad() {
     try {
       var o = JSON.parse(localStorage.getItem(TOUR_ST) || 'null');
       if (!o || typeof o !== 'object') return null;
-      var ok = function (L) { return Array.isArray(L) ? L.slice(0, 8).map(function (x) { return { id: String(x.id || tid()).slice(0, 20), name: String(x.name || '').slice(0, 30), hint: String(x.hint || '').slice(0, 80) }; }).filter(function (x) { return x.name; }) : null; };
+      var ok = function (L) { return Array.isArray(L) ? L.slice(0, MAXSTEPS).map(function (x) { return { id: String(x.id || newId()).slice(0, 12), name: String(x.name || '').slice(0, 30), hint: String(x.hint || '').slice(0, 60) }; }).filter(function (x) { return x.name; }) : null; };
       var a = ok(o.a), p = ok(o.p), n = Math.max(0, Math.min(3, +o.n || 0));
       return a && p ? { n: n, a: a, p: p } : null;
     } catch (e) { return null; }
+  }
+  function journeyState() {
+    if (!S.start) { var st = tourLoad(); return st && st.n === 2 ? 'ready' : st && st.n === 1 ? 'setup' : 'welcome'; }
+    return tIdx() > DAYS - 1 ? 'complete' : 'active';
   }
   var TOUR_FLOWER = '<svg class="tour-flower" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><g fill="#ff8a7a" opacity="0.9">' +
     [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map(function (r) { return '<ellipse cx="0" cy="-27" rx="8" ry="17" transform="rotate(' + r + ')"/>'; }).join('') +
@@ -2174,15 +2428,16 @@ body.splashing .app { visibility: hidden; }
   var TOUR_SEED = '<svg class="tour-seed" viewBox="0 0 120 90" aria-hidden="true" focusable="false"><rect x="0" y="40" width="120" height="50" rx="10" fill="#5b3f2c"/><path d="M0 40h120" stroke="#2f7a52" stroke-width="5"/>' +
     '<ellipse class="tseed" cx="60" cy="64" rx="9" ry="6" fill="#c89a5a" transform="rotate(-20 60 64)"/><g class="tdrops" fill="#8fd0ff"><path d="M48 6c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z"/><path d="M62 0c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z"/><path d="M76 8c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z"/></g></svg>';
   function tourOpen(force) {
-    if (tour) return;
-    if (!force && (tourDone())) return;
-    var st = tourLoad(), el = document.createElement('div');
+    if (tour || MODE !== 'real') return;
+    if (!force && tourDone()) return;
+    var st = tourLoad();
     if (S.start && !(st && st.n === 3) && !force) return;
+    var el = document.createElement('div');
     el.id = 'tour'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'tourH');
     document.body.appendChild(el);
     document.body.classList.add('touring');
     tour = { el: el, n: st ? st.n : 0, planted: !!S.start, err: '',
-      a: st ? st.a : TDEF.a.map(tItem), p: st ? st.p : TDEF.p.map(tItem) };
+      a: st ? st.a : (S.start ? copySteps(S.am) : TDEF.a.map(tItem)), p: st ? st.p : (S.start ? copySteps(S.pm) : TDEF.p.map(tItem)) };
     if (S.start) tour.n = 3;
     tourRender(false);
   }
@@ -2199,14 +2454,23 @@ body.splashing .app { visibility: hidden; }
     L.forEach(function (s, i) {
       h += '<li class="tour-row"><span class="mv"><button type="button" class="x sm" data-mv="-1" data-w="' + which + '" data-id="' + esc(s.id) + '" aria-label="Move ' + esc(s.name) + ' up"' + (i === 0 ? ' disabled' : '') + '>&#8593;</button>' +
         '<button type="button" class="x sm" data-mv="1" data-w="' + which + '" data-id="' + esc(s.id) + '" aria-label="Move ' + esc(s.name) + ' down"' + (i === L.length - 1 ? ' disabled' : '') + '>&#8595;</button></span>' +
-        '<input class="field" type="text" maxlength="30" value="' + esc(s.name) + '" data-w="' + which + '" data-id="' + esc(s.id) + '" aria-label="' + label + ' step ' + (i + 1) + '">' +
-        '<button class="x" type="button" data-rm="' + which + '" data-id="' + esc(s.id) + '" aria-label="Remove ' + esc(s.name) + '">&times;</button></li>';
+        '<input class="field" type="text" maxlength="30" value="' + esc(s.name) + '" data-w="' + which + '" data-id="' + esc(s.id) + '" aria-label="' + label + ' step ' + (i + 1) + ' name">' +
+        '<button class="x" type="button" data-rm="' + which + '" data-id="' + esc(s.id) + '" aria-label="Delete ' + esc(s.name) + '">&times;</button></li>';
     });
     h += '</ul>';
     if (!L.length) h += '<p class="sub">No ' + label.toLowerCase() + ' steps yet. Add one below, or leave it empty.</p>';
-    if (L.length < 8) h += '<form class="tour-add" data-w="' + which + '"><input class="field" type="text" maxlength="30" placeholder="Add a step" autocomplete="off" aria-label="Add a ' + label.toLowerCase() + ' step"><button class="btn ghost" type="submit">Add</button></form>';
-    else h += '<p class="sub">That is the most steps this list can hold.</p>';
+    if (L.length < MAXSTEPS) {
+      var have = L.map(function (x) { return x.name.trim().toLowerCase(); }), sg = '';
+      SUGG.forEach(function (n) { if (have.indexOf(n.toLowerCase()) < 0) sg += '<button type="button" class="chip sug" data-tsug="' + which + '" data-n="' + n + '"><span aria-hidden="true">+</span> ' + n + '</button>'; });
+      if (sg) h += '<div class="chips tour-sugs" aria-label="Suggested ' + label.toLowerCase() + ' steps">' + sg + '</div>';
+      h += '<form class="tour-add" data-w="' + which + '"><input class="field" type="text" maxlength="30" placeholder="Add your own step" autocomplete="off" aria-label="Add your own ' + label.toLowerCase() + ' step"><button class="btn ghost" type="submit">Add</button></form>';
+    } else h += '<p class="sub">That is the most steps this list can hold.</p>';
     return h;
+  }
+  function tourSummary(which) {
+    var L = tour[which];
+    return '<div class="tour-sum ' + (which === 'a' ? 'am' : 'pm') + '"><p class="tour-lab">' + (which === 'a' ? '☀ Morning' : '☾ Evening') + '</p>' +
+      (L.length ? '<ol>' + L.map(function (s) { return '<li>' + esc(s.name) + '</li>'; }).join('') + '</ol>' : '<p class="sub">No steps</p>') + '</div>';
   }
   function tourRender(anim) {
     var n = tour.n, h = '<div class="tour-card' + (anim ? ' in' : '') + '">', dots = '';
@@ -2215,29 +2479,29 @@ body.splashing .app { visibility: hidden; }
     if (n === 0) {
       h += TOUR_FLOWER + '<h2 id="tourH" tabindex="-1">Welcome to Bloom.</h2>' +
         '<p class="tour-p tour-lead">Small steps. Consistent care. A little more confidence in your routine.</p>' +
-        '<p class="tour-p">Bloom helps you build and keep a skincare routine over 12 weeks. Your flower grows as you show up.</p>' +
-        '<ul class="tour-benefits"><li>Build a consistent routine</li><li>Track your progress over 12 weeks</li><li>Celebrate small daily wins</li></ul>' +
-        '<div class="tour-actions"><button class="btn" id="tourNext" type="button">Start My Journey</button></div>' +
+        '<ol class="tour-how"><li><b>Create your routine.</b> Your own morning and evening steps.</li><li><b>Complete your steps each day.</b> Tick them off, morning and evening.</li><li><b>Watch your flower grow.</b> Over 12 weeks, it grows as you show up.</li></ol>' +
+        '<div class="tour-actions"><button class="btn" id="tourNext" type="button">Create my routine</button></div>' +
         '<button class="tour-skip" id="tourSkip" type="button">Skip for now</button>';
     } else if (n === 1) {
-      h += '<h2 id="tourH" tabindex="-1">Build your routine</h2>' +
-        '<p class="tour-p">These are examples, not skincare advice. Rename, reorder, add or remove anything so it fits you. You can change it any time.</p>' +
-        '<div class="tour-grp"><p class="tour-lab">Morning</p><div id="optA">' + tourList('a') + '</div></div>' +
-        '<div class="tour-grp"><p class="tour-lab">Evening</p><div id="optP">' + tourList('p') + '</div></div>' +
+      h += '<h2 id="tourH" tabindex="-1">Create your routine</h2>' +
+        '<p class="tour-p">Use as many or as few steps as you like. Suggestions are just ideas, not skincare advice.</p>' +
+        '<div class="tour-grp am"><p class="tour-lab">☀ Morning</p><div id="optA">' + tourList('a') + '</div></div>' +
+        '<div class="tour-grp pm"><p class="tour-lab">☾ Evening</p><div id="optP">' + tourList('p') + '</div></div>' +
         '<p class="tour-err" id="tourErr" role="alert">' + esc(tour.err) + '</p>' +
-        '<div class="tour-actions"><button class="btn ghost" id="tourBack" type="button">Back</button><button class="btn" id="tourNext" type="button">Continue</button></div>';
+        '<div class="tour-actions"><button class="btn ghost" id="tourBack" type="button">Back</button><button class="btn" id="tourNext" type="button">Review my routine</button></div>';
     } else if (n === 2) {
       h += TOUR_SEED + '<h2 id="tourH" tabindex="-1">Plant your seed</h2>' +
-        '<p class="tour-p">Your flower grows as you show up for yourself. Every completed routine is another step towards blooming.</p>' +
-        '<p class="tour-p tour-fine">Missed a day? Nothing is lost. Your flower keeps everything it has grown.</p>' +
-        '<div class="tour-actions"><button class="btn ghost" id="tourBack" type="button"' + (tour.planted ? ' disabled' : '') + '>Back</button><button class="btn" id="tourPlant" type="button">' + (tour.planted ? 'Planted' : 'Plant My Seed') + '</button></div>';
+        '<p class="tour-p">Here is your routine. Your 12-week journey begins today, and your flower grows as you show up for yourself.</p>' +
+        '<div class="tour-sums">' + tourSummary('a') + tourSummary('p') + '</div>' +
+        '<p class="tour-p tour-fine">Missed a day? Nothing is lost. Your flower keeps what it has grown.</p>' +
+        '<div class="tour-actions"><button class="btn ghost" id="tourBack" type="button"' + (tour.planted ? ' disabled' : '') + '>Edit routine</button><button class="btn" id="tourPlant" type="button"' + (tour.planted ? ' disabled' : '') + '>' + (tour.planted ? 'Planted' : 'Plant my seed') + '</button></div>';
     } else {
       h += TOUR_FLOWER + '<h2 id="tourH" tabindex="-1">Your seed is planted</h2>' +
         '<p class="tour-p">Here is exactly what to do next.</p>' +
-        '<ul class="tour-list"><li><b>Each day, answer your cards.</b> Press Pass if you did a step, Fail if you didn’t. Only passes water your flower.</li>' +
-        '<li><b>Morning first.</b> Evening cards unlock 4 hours after your morning ones.</li>' +
-        '<li><b>Watch it grow.</b> My Progress shows all 12 weeks.</li></ul>' +
-        '<div class="tour-actions"><button class="btn" id="tourGo" type="button">Go to Today\u2019s Routine</button></div>';
+        '<ul class="tour-list"><li><b>Tick your steps.</b> Use the morning and evening checklists, or answer one card at a time. Tap again to untick.</li>' +
+        '<li><b>Morning first.</b> Evening steps open 4 hours after your morning ones.</li>' +
+        '<li><b>Watch it grow.</b> My Progress shows all 12 weeks and your milestones.</li></ul>' +
+        '<div class="tour-actions"><button class="btn" id="tourGo" type="button">Go to Today’s Routine</button></div>';
     }
     tour.el.innerHTML = h + '</div>';
     tourSave();
@@ -2250,55 +2514,59 @@ body.splashing .app { visibility: hidden; }
     tourSave();
   }
   function tourApplySteps() {
-    S.am = tour.a.map(function (x) { return { id: x.id, name: x.name, hint: x.hint }; });
-    S.pm = tour.p.map(function (x) { return { id: x.id, name: x.name, hint: x.hint }; });
-    var seen = {}; S.am.concat(S.pm).forEach(function (s) { while (seen[s.id]) s.id = tid(); seen[s.id] = 1; });
-    save();
+    var seen = {}, fix = function (L) { return copySteps(L).map(function (s) { while (seen[s.id]) s.id = newId(); seen[s.id] = 1; return s; }); };
+    var am = fix(tour.a), pm = fix(tour.p);
+    S.am = am; S.pm = pm; S.ver = [{ from: '', am: copySteps(am), pm: copySteps(pm) }];
   }
   document.addEventListener('click', function (ev) {
     if (!tour) return;
-    var b = ev.target.closest ? ev.target.closest('button') : null; if (!b || !tour.el.contains(b)) return;
+    var b = ev.target.closest ? ev.target.closest('button') : null; if (!b || b.disabled || !tour.el.contains(b)) return;
     var w = b.getAttribute('data-w'), id = b.getAttribute('data-id'), L, i;
     if (b.hasAttribute('data-rm')) {
       w = b.getAttribute('data-rm'); L = tour[w];
       i = L.map(function (x) { return x.id; }).indexOf(id); if (i > -1) L.splice(i, 1);
-      tour.err = ''; tourRefresh(w, 'form[data-w="' + w + '"] input, .tour-grp button');
+      tour.err = ''; tourRefresh(w, 'form[data-w="' + w + '"] input');
     } else if (b.hasAttribute('data-mv')) {
       L = tour[w]; i = L.map(function (x) { return x.id; }).indexOf(id); var j = i + (+b.getAttribute('data-mv'));
       if (i > -1 && j > -1 && j < L.length) { var t = L[i]; L[i] = L[j]; L[j] = t; }
       tourRefresh(w, 'button[data-mv="' + b.getAttribute('data-mv') + '"][data-id="' + id + '"]');
+    } else if (b.hasAttribute('data-tsug')) {
+      w = b.getAttribute('data-tsug'); if (tour[w].length < MAXSTEPS) tour[w].push(tItem(b.getAttribute('data-n')));
+      tour.err = ''; var er0 = $('#tourErr'); if (er0) er0.textContent = '';
+      tourRefresh(w, 'form[data-w="' + w + '"] input');
     } else if (b.id === 'tourSkip') tourClose(true);
     else if (b.id === 'tourBack') { if (tour.n > 0) { tour.n--; tourRender(true); } }
     else if (b.id === 'tourNext') {
       if (tour.n === 1) {
+        tour.a = tour.a.filter(function (x) { return x.name.trim(); }); tour.p = tour.p.filter(function (x) { return x.name.trim(); });
         if (!tour.a.length && !tour.p.length) { tour.err = 'Add at least one step to continue.'; var e2 = $('#tourErr'); if (e2) e2.textContent = tour.err; return; }
-        tourApplySteps();
       }
       tour.n++; tourRender(true);
     } else if (b.id === 'tourPlant') {
-      if (tour.planted) return;
+      if (tour.planted || S.start) return;
       tour.planted = true; b.textContent = 'Planted'; b.disabled = true;
       var bk = $('#tourBack'); if (bk) bk.disabled = true;
       var sd = tour.el.querySelector('.tour-seed'); if (sd) sd.classList.add('watered');
-      if (!S.start) { S.start = isoOfNum(todayNum()); sel = 0; save(); }
+      tourApplySteps(); draft = null;
+      S.start = isoOfNum(todayNum()); S.log = {}; sel = 0; save();
       document.dispatchEvent(new CustomEvent('bloom:answer', { detail: { pass: true, set: null, el: b } }));
       setTimeout(function () { if (tour) { tour.n = 3; tourRender(true); } }, reduce.matches ? 300 : 1300);
     } else if (b.id === 'tourGo') {
-      tourClose(true); location.hash = '#today'; renderToday(); window.scrollTo(0, 0);
+      tourClose(true); location.hash = '#today'; route(true); window.scrollTo(0, 0);
     }
   });
   document.addEventListener('input', function (ev) {
     var f = ev.target; if (!tour || !f.matches || !f.matches('.tour-edit input')) return;
     var L = tour[f.getAttribute('data-w')], id = f.getAttribute('data-id');
-    L.forEach(function (x) { if (x.id === id) { x.name = f.value.slice(0, 30); x.hint = HINTS[x.name.trim().toLowerCase()] || ''; } });
+    L.forEach(function (x) { if (x.id === id) { x.name = f.value.slice(0, 30); x.hint = SHINT[x.name.trim().toLowerCase()] || ''; } });
     tour.err = ''; var er = $('#tourErr'); if (er) er.textContent = '';
     tourSave();
   });
   document.addEventListener('focusout', function (ev) {
     var f = ev.target; if (!tour || !f.matches || !f.matches('.tour-edit input')) return;
-    var w = f.getAttribute('data-w'), L = tour[w], id = f.getAttribute('data-id'), v = f.value.replace(/\s+/g, ' ').trim();
-    if (!v) { tour[w] = L.filter(function (x) { return x.id !== id; }); tourRefresh(w); return; }
-    L.forEach(function (x) { if (x.id === id) x.name = v; });
+    var w = f.getAttribute('data-w'), id = f.getAttribute('data-id'), v = f.value.replace(/\s+/g, ' ').trim();
+    if (!v) { tour[w] = tour[w].filter(function (x) { return x.id !== id; }); tourRefresh(w); return; }
+    tour[w].forEach(function (x) { if (x.id === id) x.name = v; });
     tourSave();
   });
   document.addEventListener('submit', function (ev) {
@@ -2306,19 +2574,113 @@ body.splashing .app { visibility: hidden; }
     ev.preventDefault();
     var inp = f.querySelector('input'), v = inp.value.replace(/\s+/g, ' ').trim().slice(0, 30), w = f.getAttribute('data-w');
     if (!v) { inp.focus(); return; }
-    if (tour[w].length >= 8) return;
+    if (tour[w].length >= MAXSTEPS) return;
     tour[w].push(tItem(v)); tour.err = '';
     tourRefresh(w, 'form[data-w="' + w + '"] input');
   });
   function tourMaybe() {
-    if (tourDone()) return;
+    if (MODE !== 'real' || tourDone()) return;
     if (S.start) { var st = tourLoad(); if (!(st && st.n === 3)) return; }
-    var waited = 0, iv = setInterval(function () {
-      waited += 100;
-      if (!document.body.classList.contains('splashing')) { clearInterval(iv); setTimeout(function () { tourOpen(false); }, 600); }
-      else if (waited > 120000) clearInterval(iv);
-    }, 100);
+    tourOpen(false);
   }
+
+  /* ---------- demo mode: a separate, in-memory garden that is never saved ---------- */
+  function buildDemo(view) {
+    var R = rng(view === 'bloom' ? 84084 : 41041), td = todayNum(), iso = isoOfNum;
+    var am = [{ id: 'da1', name: 'Gentle cleanser', hint: 'Lukewarm water, pat dry' }, { id: 'da2', name: 'Moisturiser', hint: 'A light layer on face and neck' }, { id: 'da3', name: 'SPF', hint: 'SPF 30 or higher' }];
+    var pm = [{ id: 'dp1', name: 'Gentle cleanser', hint: 'Wash off the day' }, { id: 'dp2', name: 'Serum', hint: 'A thin layer before moisturiser' }, { id: 'dp3', name: 'Moisturiser', hint: 'Your skin repairs overnight' }];
+    var pmEarly = [pm[0], pm[2]];
+    var o = { v: 1, log: {}, t: 0, am: am, pm: pm };
+    var start, upto, ver;
+    if (view === 'bloom') { start = td - 84; upto = 83; ver = [{ from: '', am: am, pm: pm }]; }
+    else { start = td - 40; upto = 39; ver = [{ from: '', am: am, pm: pmEarly }, { from: iso(start + 14), am: am, pm: pm }]; }
+    o.start = iso(start); o.ver = ver;
+    function rAt(i) { var k = iso(start + i), r = ver[0]; ver.forEach(function (v) { if (v.from <= k) r = v; }); return r; }
+    for (var i = 0; i <= upto; i++) {
+      var r = rAt(i), x = R(), e = { a: [], p: [], af: [], pf: [], at: 0 }, streakRun = view !== 'bloom' && i >= upto - 5;
+      var missed = !streakRun && (view === 'bloom' ? x < 0.03 : (x < 0.09 || i === 20 || i === 21));
+      var partial = !streakRun && !missed && (view === 'bloom' ? x < 0.1 : x < 0.32);
+      if (missed) continue;
+      r.am.forEach(function (s) { if (!partial || R() < 0.6) e.a.push(s.id); else if (R() < 0.5) e.af.push(s.id); });
+      r.pm.forEach(function (s) { if (!partial || R() < 0.45) e.p.push(s.id); else if (R() < 0.5) e.pf.push(s.id); });
+      if (partial && e.a.length + e.p.length === r.am.length + r.pm.length) e.p.pop();
+      if (!e.a.length && !e.p.length) e.a.push(r.am[0].id);
+      o.log[iso(start + i)] = e;
+    }
+    return sane(o);
+  }
+  function renderDemoBar() {
+    var bar = $('#demoBar');
+    if (MODE !== 'demo') { bar.hidden = true; bar.innerHTML = ''; return; }
+    var h;
+    if (demoAsk) h = '<p><b>Leave the demo?</b> Your demo changes will be cleared.</p><div class="row"><button id="dmLeave" class="btn" type="button">Leave demo</button><button id="dmStay" class="btn ghost" type="button">Stay</button></div>';
+    else h = '<p><b>Demo mode</b> — your progress won’t be saved.</p><div class="row"><button id="dmView" class="btn ghost" type="button">' + (demoView === 'bloom' ? 'Back to the demo journey' : 'Preview full bloom') + '</button><button id="dmExit" class="btn ghost" type="button">Exit demo</button></div>';
+    bar.innerHTML = h; bar.hidden = false;
+  }
+  function renderDemoCta() {
+    var el = $('#demoCta');
+    if (MODE !== 'demo' || !demoNudge) { el.hidden = true; el.innerHTML = ''; return; }
+    var own = realS && realS.start;
+    el.innerHTML = '<h2>Ready to grow your own flower?</h2><p class="lead">' + (own ? 'Your own garden is waiting, exactly as you left it.' : 'Create your routine and plant a real seed. It only takes a minute.') + '</p>' +
+      '<div class="row"><button class="btn" type="button" id="dmStart">' + (own ? 'Back to my garden' : 'Start my 12-week journey') + '</button><button class="btn ghost" type="button" id="dmMore">Keep exploring</button></div>';
+    el.hidden = false;
+  }
+  function enterDemo() {
+    if (MODE === 'demo') return;
+    if (tour) tourClose(false);
+    clearTimeout(cloudTimer);
+    realS = S; MODE = 'demo'; demoView = 'journey';
+    S = buildDemo('journey');
+    demoDirty = false; demoAsk = false; demoNudge = false; draft = null; detailDay = null; finishAsk = false; confirmReset = false;
+    try { sessionStorage.setItem('bloom-demo', '1'); } catch (e) {}
+    document.body.classList.add('demo');
+    renderDemoBar(); renderDemoCta(); selToToday(); updateNote();
+    if (location.hash && location.hash !== '#today') location.hash = '#today'; else route();
+    toast('Welcome to the demo. Explore freely. Nothing is saved.');
+  }
+  function exitDemo(opts) {
+    if (MODE !== 'demo') return;
+    opts = opts || {};
+    MODE = 'real';
+    S = loadLocal() || realS || fresh();
+    realS = null; demoDirty = false; demoAsk = false; demoNudge = false; draft = null; detailDay = null; finishAsk = false; confirmReset = false;
+    try { sessionStorage.removeItem('bloom-demo'); } catch (e) {}
+    document.body.classList.remove('demo');
+    renderDemoBar(); renderDemoCta(); selToToday(); updateNote();
+    if (pendingSignIn) { var u = pendingSignIn; pendingSignIn = null; onSignedIn(u); }
+    if (cloudDirty) queueCloud();
+    if (location.hash && location.hash !== '#today') location.hash = '#today'; else route();
+    window.scrollTo(0, 0);
+    if (opts.start) { if (!S.start) tourOpen(true); }
+    else if (!opts.stay) document.dispatchEvent(new Event('bloom:welcome'));
+  }
+  $('#demoBar').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return;
+    if (b.id === 'dmExit') { if (demoDirty) { demoAsk = true; renderDemoBar(); var s2 = $('#dmStay'); if (s2) s2.focus(); } else exitDemo({}); }
+    else if (b.id === 'dmStay') { demoAsk = false; renderDemoBar(); var x = $('#dmExit'); if (x) x.focus(); }
+    else if (b.id === 'dmLeave') exitDemo({});
+    else if (b.id === 'dmView') {
+      demoView = demoView === 'bloom' ? 'journey' : 'bloom';
+      S = buildDemo(demoView); draft = null; detailDay = null; finishAsk = false; demoNudge = false;
+      selToToday(); renderDemoBar(); renderDemoCta();
+      if (location.hash && location.hash !== '#today') location.hash = '#today'; else route();
+      window.scrollTo(0, 0);
+      if (demoView === 'bloom') { toast('This is what 12 weeks of showing up can look like.'); petalRain(); }
+      else toast('Back to day 41 of the demo journey.');
+      var vb = $('#dmView'); if (vb) vb.focus({ preventScroll: true });
+    }
+  });
+  $('#demoCta').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return;
+    if (b.id === 'dmStart') { var own = realS && realS.start; exitDemo(own ? { stay: true } : { start: true }); }
+    else if (b.id === 'dmMore') { demoNudge = false; renderDemoCta(); }
+  });
+  document.addEventListener('bloom:enter', function (ev) {
+    var d = ev.detail || {};
+    if (d.demo) enterDemo();
+    else if (MODE === 'demo') exitDemo({ stay: true });
+    else setTimeout(tourMaybe, d.quiet ? 0 : 600);
+  });
 
   /* ---------- start ---------- */
   selToToday();
@@ -2326,7 +2688,6 @@ body.splashing .app { visibility: hidden; }
   fit();
   route(true);
   initCloud();
-  tourMaybe();
 })();
 </script>
 
@@ -2334,30 +2695,38 @@ body.splashing .app { visibility: hidden; }
 (function () {
   var el = document.getElementById('splash'), body = document.body;
   if (!el) return;
-  var done = false, seen = false;
-  try { seen = sessionStorage.getItem('bloom-splash') === '1'; } catch (e) {}
-  function finish() {
+  var done = false, seen = false, demo = false;
+  try { seen = sessionStorage.getItem('bloom-splash') === '1'; demo = sessionStorage.getItem('bloom-demo') === '1'; } catch (e) {}
+  var acts = document.getElementById('splashActions'), intro = document.getElementById('splashIntro');
+  var btn = document.getElementById('enterBtn'), dbtn = document.getElementById('demoBtn'), sub = document.getElementById('splashSub');
+  function finish(asDemo) {
     if (done) return; done = true;
     try { sessionStorage.setItem('bloom-splash', '1'); } catch (e) {}
     body.classList.remove('splashing');
-    document.dispatchEvent(new Event('bloom:enter'));
     el.classList.add('out');
-    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 900);
+    document.dispatchEvent(new CustomEvent('bloom:enter', { detail: { demo: !!asDemo } }));
+    setTimeout(function () { if (done) el.hidden = true; }, 900);
   }
-  if (seen) { body.classList.remove('splashing'); if (el.parentNode) el.parentNode.removeChild(el); return; }
+  function ready() {
+    sub.textContent = 'Your garden is ready';
+    intro.hidden = false; acts.hidden = false;
+    try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
+  }
+  document.addEventListener('bloom:welcome', function () {
+    done = false; el.hidden = false; el.classList.remove('out'); body.classList.add('splashing');
+    window.scrollTo(0, 0); ready();
+  });
+  btn.addEventListener('click', function () { finish(false); });
+  dbtn.addEventListener('click', function () { finish(true); });
+  if (seen) {
+    done = true; body.classList.remove('splashing'); el.hidden = true;
+    document.dispatchEvent(new CustomEvent('bloom:enter', { detail: { demo: demo, quiet: true } }));
+    return;
+  }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var minMs = reduce ? 500 : 1800, born = Date.now();
-  var btn = document.getElementById('enterBtn'), sub = document.getElementById('splashSub');
   var fontsReady = (document.fonts && document.fonts.ready) ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve();
-  fontsReady.then(function () {
-    setTimeout(function () {
-      if (done) return;
-      sub.textContent = 'Your garden is ready';
-      btn.hidden = false;
-      try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
-    }, Math.max(0, minMs - (Date.now() - born)));
-  });
-  btn.addEventListener('click', finish);
+  fontsReady.then(function () { setTimeout(function () { if (!done) ready(); }, Math.max(0, minMs - (Date.now() - born))); });
 })();
 </script>
 <script>
@@ -2365,6 +2734,5 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 }
 </script>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

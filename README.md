@@ -13,3 +13,17 @@ Required Supabase setup: the `planners` table with row level security policies, 
 ## Install on a phone or tablet
 
 Once hosted on GitHub Pages (Settings > Pages > `main` branch), open the site link on the device. On iPhone or iPad use Share > Add to Home Screen. On Android use the browser menu > Install app. The app files (`manifest.webmanifest`, `sw.js`, icons) are already included, and the app opens offline after the first visit.
+
+## How progress works
+
+- Your routine is stored in versions. Each version applies from the day you saved it, so past days keep the routine they had.
+- Overall progress = completed steps that belong to each day's routine ÷ expected steps across all 84 days. Future days never count, and a step can only count once.
+- Flower stages: Seed (nothing yet), Sprout (first step), Growing (10%), Budding (30%), Blooming (55%), Full Bloom (85%). Missing a day never takes growth away.
+
+## Demo mode
+
+"Try the demo" on the welcome screen opens an example garden with sample history. It lives only in memory: the one function that writes progress (`save()`) returns early in demo mode, cloud sync is paused, and leaving the demo reloads your real garden from storage. Refreshing during the demo starts it again from the sample data.
+
+## Tests
+
+With the site served locally (`python3 -m http.server 8123`), run `node tests/bloom.e2e.js` (needs the `playwright` package). It walks through setup, daily ticking, progress maths, routine changes, growth stages, completion, demo isolation, time zones and layout sizes.
