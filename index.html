@@ -382,6 +382,39 @@ body.night.is-day .bar { background: rgba(43, 47, 54, 0.15); }
 body.night.is-day .greet { text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9); }
 body.night.is-day .tour-card { background: rgba(255, 255, 255, 0.9); }
 @media (prefers-reduced-motion: reduce) { .bar i, .toast { transition: none; } .petal-fall { display: none; } }
+/* second round */
+.pips { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 0.5rem 0.4rem; margin: 0; text-align: center; font-size: 0.7rem; color: var(--muted); }
+.pips li { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+.pips i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; font-size: 0.55rem; font-style: normal; }
+.pips li.past i { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pips li.cur { color: var(--fg); font-weight: 700; }
+.pips li.cur i { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(242, 198, 61, 0.35); animation: pipglow 2.4s ease-in-out infinite; }
+@keyframes pipglow { 50% { box-shadow: 0 0 0 6px rgba(242, 198, 61, 0.1); } }
+.statsrow .ovbar { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 0.4rem; }
+.fc.am { border-color: #f6d56a; background: linear-gradient(180deg, rgba(86, 66, 20, 0.55), rgba(11, 18, 48, 0.9) 60%); }
+.fc.pm { border-color: #9bb8ff; background: linear-gradient(180deg, rgba(40, 52, 120, 0.7), rgba(11, 18, 48, 0.92) 60%); }
+.fc.am .fc-top span:first-child { color: #f6d56a; font-weight: 700; }
+.fc.pm .fc-top span:first-child { color: #b8caff; font-weight: 700; }
+.fc-dot.sep { margin-left: 0.7rem; }
+.fin-sum { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 1rem; color: var(--muted); }
+.fin-sum b { color: var(--fg); font-size: 1.2rem; }
+.wk.cur { background: var(--tint); border-radius: 12px; padding: 4px 2px; margin-inline: -2px; }
+.jumprow { justify-content: flex-start; }
+.dd-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; text-align: center; }
+.dd-list li { grid-template-columns: 1fr; row-gap: 0.25rem; padding-bottom: 0.3rem; }
+.ddn { font-weight: 600; }
+.seg { display: inline-flex; border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden; width: max-content; }
+.seg button { font: inherit; font-size: 0.82rem; min-height: 2.2rem; padding: 0 0.7rem; background: transparent; color: var(--fg); border: 0; cursor: pointer; }
+.seg button + button { border-left: 1.5px solid var(--line-strong); }
+.seg button[aria-pressed="true"][data-v="p"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.seg button[aria-pressed="true"][data-v="f"] { background: #ff8a7a; color: #2a0d08; font-weight: 700; }
+.seg button:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.sound-btn { width: 44px; height: 44px; opacity: 0.6; background: rgba(11, 18, 48, 0.5); border-color: rgba(255, 255, 255, 0.5); transition: opacity 0.2s, transform 0.15s ease; }
+.sound-btn:hover, .sound-btn:focus-visible, .sound-btn[aria-pressed="true"] { opacity: 1; }
+body.night.is-day .fc.am { background: linear-gradient(180deg, rgba(255, 244, 200, 0.95), rgba(255, 255, 255, 0.9) 70%); border-color: #d9a514; }
+body.night.is-day .fc.pm { background: rgba(255, 255, 255, 0.9); }
+body.night.is-day .fc.am .fc-top span:first-child { color: #8a6200; }
+body.night.is-day .pips i { border-color: #5d6b80; }
 /* button feel: hover lift, press squish, ripple, tick burst */
 .btn, .tabs a, .day, .daybar button, .x, .fc-btn, .chip { position: relative; overflow: hidden; transition: transform 0.15s ease, filter 0.15s ease, background 0.2s, box-shadow 0.2s; }
 .step { transition: transform 0.15s ease, background 0.2s; }
@@ -494,7 +527,7 @@ body.splashing .app { visibility: hidden; }
     <circle r="12" fill="#f3b63c"/><circle r="5.5" fill="#8a5a22"/>
   </svg>
   <p class="splash-sub" id="splashSub">Growing your garden</p>
-  <button id="enterBtn" class="btn splash-btn" type="button" hidden>Enter</button>
+  <button id="enterBtn" class="btn splash-btn" type="button" hidden>Enter the Garden</button>
 </div>
 <main class="app">
   <header class="top">
@@ -511,19 +544,9 @@ body.splashing .app { visibility: hidden; }
 
   <section id="v-today" class="view" aria-label="Today">
     <p id="greet" class="greet" hidden></p>
-    <div class="statusrow">
-      <div>
-        <p id="stageName" class="stage-name">Seed</p>
-        <p id="stagePct" class="sub">0% grown</p>
-      </div>
-      <p class="streak"><b id="streakN">0</b> <span id="streakT">day streak</span></p>
-    </div>
-    <div class="stage"><canvas id="flower" role="img" aria-label="Your flower"></canvas></div>
 
-    <div id="stats" class="statsrow glass" hidden>
-      <p><b id="stDone">0</b><span>days completed</span></p>
-      <p><b id="stLeft">84</b><span>days to go</span></p>
-    </div>
+    <section id="onboard" class="card" hidden></section>
+    <section id="finish" class="card" hidden></section>
 
     <div id="daybar" class="daybar" hidden>
       <button id="prevDay" type="button" aria-label="Previous day">&#8249;</button>
@@ -534,6 +557,16 @@ body.splashing .app { visibility: hidden; }
       <button id="nextDay" type="button" aria-label="Next day">&#8250;</button>
     </div>
 
+    <div class="statusrow">
+      <div>
+        <p id="stageName" class="stage-name"></p>
+        <p id="stagePct" class="sub"></p>
+      </div>
+      <p class="streak" id="streakP"><b id="streakN"></b> <span id="streakT"></span></p>
+    </div>
+    <div class="stage"><canvas id="flower" role="img" aria-label="Your flower"></canvas></div>
+    <ol id="pips" class="pips glass" aria-label="Flower growth stages" hidden></ol>
+
     <div id="dprog" class="dprog glass" hidden>
       <div class="dprog-t"><span id="dprogT"></span><span id="dprogP"></span></div>
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progress for this day"><i id="dprogF"></i></div>
@@ -542,20 +575,14 @@ body.splashing .app { visibility: hidden; }
     <p id="msg" class="msg" aria-live="polite"></p>
     <div class="row cta-row"><button id="cta" class="btn cta" type="button" hidden></button></div>
 
-    <section id="onboard" class="card" hidden>
-      <h2>Build a skincare routine that actually sticks</h2>
-      <p class="lead">Small daily steps. Healthier habits. Watch your flower grow as you build a routine you can keep. If you miss a day, your flower keeps what it has grown.</p>
-      <div class="row"><button id="beginBtn" class="btn" type="button">Start My 12-Week Journey</button></div>
-      <p class="sub">You can change your steps any time in Edit My Routine.</p>
-    </section>
-
-    <section id="finish" class="card" hidden>
-      <h2 id="finishH" tabindex="-1">Your 12 weeks are complete</h2>
-      <p class="lead" id="finishText"></p>
-      <div class="row"><a class="btn ghost" style="display:inline-grid;place-items:center;text-decoration:none" href="#routine">Start a new 12 weeks</a></div>
-    </section>
-
     <div id="routines" class="view" hidden></div>
+
+    <div id="stats" class="statsrow glass" hidden>
+      <p><b id="stDone"></b><span>days completed</span></p>
+      <p><b id="stLeft"></b><span>days to go</span></p>
+      <div class="ovbar"><div class="dprog-t"><span>Your 12-week journey</span><span id="stPct"></span></div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Overall growth across 12 weeks"><i id="stBar"></i></div></div>
+    </div>
     <p id="tip" class="tip" hidden></p>
   </section>
 
@@ -565,6 +592,7 @@ body.splashing .app { visibility: hidden; }
       <div class="dprog-t"><span id="ovT"></span><span id="ovP"></span></div>
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Flower growth across the 12 weeks"><i id="ovF"></i></div>
     </div>
+    <div class="row jumprow"><button id="jumpWk" class="btn ghost" type="button" hidden>Jump to this week</button></div>
     <section id="dayDetail" class="card" hidden aria-live="polite"></section>
     <div id="weeksList" class="view"></div>
     <div class="legend">
@@ -1194,13 +1222,14 @@ body.splashing .app { visibility: hidden; }
       var which = n < S.am.length ? 'a' : 'p';
       st = ans(e, which, s.id);
       var isCur = cur.kind === 'card' && cur.step && cur.step.id === s.id && cur.which === which;
-      dots += '<span class="fc-dot' + (st ? ' ' + st : '') + (isCur ? ' cur' : '') + '"></span>';
+      dots += '<span class="fc-dot' + (st ? ' ' + st : '') + (isCur ? ' cur' : '') + (n === S.am.length && S.am.length ? ' sep' : '') + '"></span>';
     });
     if (dots) h += '<div class="fc-dots" aria-hidden="true">' + dots + '</div>';
     var cls = 'fc' + (anim ? ' in' : '');
     if (cur.kind === 'card') {
+      cls += cur.which === 'a' ? ' am' : ' pm';
       var more = (cur.which === 'a' ? S.am.length - cur.idx : S.pm.length - cur.idx) > 0;
-      var tag = cur.which === 'a' ? 'Morning' : 'Evening';
+      var tag = cur.which === 'a' ? '\u2600 Morning' : '\u263E Evening';
       h += '<div class="' + cls + (more ? ' stack' : '') + '" role="group" aria-label="' + tag + ' step ' + cur.idx + ' of ' + cur.total + ': ' + esc(cur.step.name) + '">' +
         '<div class="fc-top"><span>' + tag + '</span><span>' + cur.idx + ' of ' + cur.total + '</span></div>' +
         '<div class="fc-mid"><h2 class="fc-title">' + esc(cur.step.name) + '</h2>' + (cur.step.hint ? '<p class="fc-hint">' + esc(cur.step.hint) + '</p>' : '') + '</div>' +
@@ -1208,8 +1237,8 @@ body.splashing .app { visibility: hidden; }
         '<div class="fc-actions"><button class="fc-btn pass" id="fcPass" type="button"><span aria-hidden="true">&#10003;</span> Pass</button>' +
         '<button class="fc-btn fail" id="fcFail" type="button"><span aria-hidden="true">&#10005;</span> Fail</button></div></div></div>';
     } else if (cur.kind === 'wait') {
-      h += '<div class="' + cls + ' wait" role="group" aria-label="Evening steps are locked for now">' +
-        '<div class="fc-top"><span>Evening</span><span>Locked</span></div>' +
+      h += '<div class="' + cls + ' wait pm" role="group" aria-label="Evening steps are locked for now">' +
+        '<div class="fc-top"><span>\u263E Evening</span><span>Locked</span></div>' +
         '<div class="fc-mid"><h2 class="fc-title">Evening steps open at <span id="fcAt">' + fmtClock.format(new Date(cur.at)) + '</span></h2>' +
         '<p class="fc-hint">They unlock 4 hours after you finish your morning steps.</p></div>' +
         '<div class="fc-bottom"><p class="fc-clock" id="fcLeft">' + leftText(cur.at - Date.now()) + '</p></div></div>';
@@ -1306,11 +1335,16 @@ body.splashing .app { visibility: hidden; }
     var has = !!S.start, t = tIdx(), g = $('#greet'), hr = new Date().getHours();
     g.hidden = !has;
     if (has) g.textContent = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + '. Let\u2019s keep growing.';
-    $('#stats').hidden = !has; $('#dprog').hidden = !has;
+    $('#stats').hidden = !has; $('#dprog').hidden = !has; if (!has) $('#pips').hidden = true;
     var cta = $('#cta');
     if (!has) { cta.hidden = true; return; }
     $('#stDone').textContent = st.full;
     $('#stLeft').textContent = Math.max(0, DAYS - 1 - Math.min(t, DAYS));
+    var ovp = Math.round(st.p * 100); $('#stPct').textContent = ovp + '% grown'; $('#stBar').style.width = ovp + '%';
+    var sb = $('#stats .bar'); sb.setAttribute('aria-valuenow', String(ovp)); sb.setAttribute('aria-valuetext', ovp + ' percent grown');
+    var names = ['Seed', 'Sprout', 'Growing', 'Budding', 'Full Bloom'], cur0 = names.indexOf(stageOf(st.p, st.total)), ph = '';
+    names.forEach(function (n, k) { ph += '<li class="' + (k === cur0 ? 'cur' : k < cur0 ? 'past' : '') + '"' + (k === cur0 ? ' aria-current="step"' : '') + '><i aria-hidden="true">' + (k < cur0 ? '\u2713' : '') + '</i>' + n + '</li>'; });
+    var pl = $('#pips'); pl.innerHTML = ph; pl.hidden = false;
     var dc = dayCount(sel), pc = dc.total ? Math.round(dc.done / dc.total * 100) : 0;
     $('#dprogT').textContent = dc.total ? dc.done + ' of ' + dc.total + ' steps completed' + (sel === t ? ' today' : '') : 'No steps yet';
     $('#dprogP').textContent = pc + '%';
@@ -1327,7 +1361,7 @@ body.splashing .app { visibility: hidden; }
     $('#stageName').textContent = has ? name : 'Thirsty seed';
     $('#stagePct').textContent = has ? pct + '% grown' : 'Plant it to save it';
     $('#streakN').textContent = st.streak;
-    $('#streakT').textContent = st.streak === 1 ? 'day streak' : 'day streak';
+    $('#streakT').textContent = 'day streak';
     cv.setAttribute('aria-label', has ? 'Your flower growing in soil: ' + name + ', ' + pct + ' percent grown' : 'A seed drying out on cracked, dry soil. Plant it to save it.');
     var m;
     if (!has) m = 'Your seed is drying out. Plant it to give it water.';
@@ -1346,12 +1380,12 @@ body.splashing .app { visibility: hidden; }
   function renderToday() {
     var has = !!S.start, t = tIdx();
     if (has && tour && !tour.planted) tourClose(true);
-    $('#onboard').hidden = has;
+    renderOnboard(has);
     $('#daybar').hidden = !has;
     $('#routines').hidden = !has;
     $('#tip').hidden = !has;
     var over = has && t > DAYS - 1;
-    $('#finish').hidden = !over;
+    renderFinish(over);
     if (has) {
       var last = Math.min(t, DAYS - 1);
       if (sel > last) sel = last;
@@ -1363,17 +1397,37 @@ body.splashing .app { visibility: hidden; }
       $('#nextDay').disabled = sel >= last;
       renderDeck(true);
       $('#tip').innerHTML = '<b>' + PHASES[Math.floor(w / 4)].name + ' · Week ' + (w + 1) + ' tip</b> ' + esc(TIPS[w]);
-      if (over) {
-        var fp = stats().p, real = fp >= 0.995;
-        $('#finishH').textContent = real ? 'You reached full bloom' : 'Your 12 weeks are complete';
-        $('#finishText').textContent = real ? 'You showed up for 12 weeks and your flower is fully grown. Beautiful work.' : (fp < 0.01 ? 'Your seed is still waiting for its first drop of water.' : 'Your flower is ' + Math.round(fp * 100) + '% grown and keeps everything it has grown.') + ' Open any day in My Progress to catch up, or begin a new 12 weeks.';
-      }
     }
     syncStats();
   }
   $('#prevDay').addEventListener('click', function () { sel--; renderToday(); });
   $('#nextDay').addEventListener('click', function () { sel++; renderToday(); });
-  $('#beginBtn').addEventListener('click', function () { tourOpen(true); });
+  function renderOnboard(has) {
+    var el = $('#onboard');
+    if (has) { el.innerHTML = ''; el.hidden = true; return; }
+    el.innerHTML = '<h2>Build a skincare routine that actually sticks</h2><p class="lead">Small daily steps. Healthier habits. Watch your flower grow as you build a routine you can keep. If you miss a day, your flower keeps what it has grown.</p><div class="row"><button id="beginBtn" class="btn" type="button">Start My 12-Week Journey</button></div><p class="sub">You can change your steps any time in Edit My Routine.</p>';
+    el.hidden = false;
+  }
+  var finishAsk = false;
+  function totalPasses() { var n = 0, k; for (k in S.log) n += S.log[k].a.length + S.log[k].p.length; return n; }
+  function renderFinish(over) {
+    var el = $('#finish');
+    if (!over) { el.innerHTML = ''; el.hidden = true; finishAsk = false; return; }
+    var st = stats(), real = st.p >= 0.995, pct = Math.round(st.p * 100);
+    var h = '<h2 id="finishH" tabindex="-1">' + (real ? 'You reached full bloom' : 'Your 12 weeks are complete') + '</h2>';
+    h += '<p class="lead">' + (real ? 'You showed up for 12 weeks and your flower is fully grown. Beautiful work.' : (st.p < 0.01 ? 'Your seed is still waiting for its first drop of water.' : 'Your flower is ' + pct + '% grown and keeps everything it has grown.') + ' Open any day in My Progress to catch up, or begin a new 12 weeks.') + '</p>';
+    h += '<ul class="fin-sum"><li><b>' + st.full + '</b> days completed</li><li><b>' + (st.full + st.some) + '</b> days with progress</li><li><b>' + totalPasses() + '</b> steps done</li><li><b>' + pct + '%</b> grown</li></ul>';
+    if (finishAsk) h += '<p class="msg">Start again? This clears your current journey and plants a new seed today.</p><div class="row"><button id="finYes" class="btn warn" type="button">Yes, plant a new seed</button><button id="finNo" class="btn ghost" type="button">Keep my flower</button></div>';
+    else h += '<div class="row"><button id="finNew" class="btn ghost" type="button">Start a new 12 weeks</button></div>';
+    el.innerHTML = h; el.hidden = false;
+  }
+  $('#onboard').addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('#beginBtn')) tourOpen(true); });
+  $('#finish').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return;
+    if (b.id === 'finNew') { finishAsk = true; renderFinish(true); var y = $('#finNo'); if (y) y.focus(); }
+    else if (b.id === 'finNo') { finishAsk = false; renderFinish(true); }
+    else if (b.id === 'finYes') { S.log = {}; S.start = isoOfNum(todayNum()); sel = 0; finishAsk = false; try { localStorage.removeItem('bloom-celebrated'); } catch (e) {} save(); renderToday(); window.scrollTo(0, 0); toast('A new seed is planted. Welcome back.'); }
+  });
   var toastT = 0;
   function toast(msg) {
     var t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -1402,31 +1456,46 @@ body.splashing .app { visibility: hidden; }
 
   /* ---------- 12 weeks ---------- */
   var detailDay = null;
-  function stepRows(which, steps, e) {
+  function stepRows(which, steps, e, i) {
     if (!steps.length) return '';
-    var h = '<div><p class="fc-lab">' + (which === 'a' ? 'Morning' : 'Evening') + '</p><ul class="dd-list">';
+    var h = '<div><p class="fc-lab">' + (which === 'a' ? '\u2600 Morning' : '\u263E Evening') + '</p><ul class="dd-list">';
     steps.forEach(function (st) {
       var v = ans(e, which, st.id);
-      h += '<li class="' + (v || 'o') + '"><span aria-hidden="true">' + (v === 'p' ? '\u2713' : v === 'f' ? '\u2715' : '\u25CB') + '</span> ' + esc(st.name) + '<em>' + (v === 'p' ? 'Done' : v === 'f' ? 'Skipped' : 'Not answered') + '</em></li>';
+      h += '<li class="' + (v || 'o') + '"><span class="ddn">' + esc(st.name) + '</span><span class="seg" role="group" aria-label="' + esc(st.name) + '">' +
+        '<button type="button" data-fix="' + which + '" data-id="' + esc(st.id) + '" data-v="p" aria-pressed="' + (v === 'p') + '">Done</button>' +
+        '<button type="button" data-fix="' + which + '" data-id="' + esc(st.id) + '" data-v="f" aria-pressed="' + (v === 'f') + '">Skipped</button></span></li>';
     });
     return h + '</ul></div>';
   }
+  function fixAnswer(i, which, id, v) {
+    var k = keyAt(i), e = S.log[k];
+    if (!e) e = S.log[k] = { a: [], p: [], af: [], pf: [], an: S.am.length, pn: S.pm.length, at: 0 };
+    ['a', 'p', 'af', 'pf'].forEach(function (f) { var x = e[f].indexOf(id); if (x > -1) e[f].splice(x, 1); });
+    if (v) (which === 'a' ? (v === 'p' ? e.a : e.af) : (v === 'p' ? e.p : e.pf)).push(id);
+    e.an = S.am.length; e.pn = S.pm.length;
+    if (which === 'a' && i === tIdx() && !e.at && !S.am.some(function (z) { return !ans(e, 'a', z.id); })) e.at = Date.now();
+    save();
+  }
   function renderDetail() {
     var box = $('#dayDetail'), t = tIdx();
-    if (!S.start) { box.hidden = true; return; }
+    if (!S.start) { box.hidden = true; box.innerHTML = ''; return; }
     if (detailDay === null || detailDay > DAYS - 1) detailDay = Math.min(Math.max(t, 0), DAYS - 1);
-    var i = detailDay, e = S.log[keyAt(i)], fut = i > t, dc = dayCount(i), pts = dayPts(i);
+    var i = detailDay, e = S.log[keyAt(i)], fut = i > t, dc = dayCount(i), pts = dayPts(i), w = Math.floor(i / 7), wp = 0, wf = 0, d;
+    for (d = 0; d < 7; d++) { var q = dayPts(w * 7 + d); if (q > 0) wp++; if (q >= 0.999) wf++; }
     var status = fut ? 'Not started yet' : pts >= 0.999 ? 'Completed. All steps done.' : dc.done > 0 ? 'Partly completed. ' + dc.done + ' of ' + dc.total + ' steps done.' : 'Nothing ticked yet.';
-    var h = '<p class="eyebrow">Week ' + (Math.floor(i / 7) + 1) + ' \u00B7 Day ' + (i % 7 + 1) + (i === t ? ' \u00B7 Today' : '') + '</p><h2 id="ddH" tabindex="-1">' + fmtLong.format(dateAt(i)) + '</h2><p class="lead">' + status + '</p>';
+    var last = Math.min(t, DAYS - 1);
+    var h = '<div class="dd-head"><button type="button" class="x" id="ddPrev" aria-label="Previous day"' + (i <= 0 ? ' disabled' : '') + '>&#8249;</button><div><p class="eyebrow">Week ' + (w + 1) + ' \u00B7 Day ' + (i % 7 + 1) + (i === t ? ' \u00B7 Today' : '') + '</p><h2 id="ddH" tabindex="-1">' + fmtLong.format(dateAt(i)) + '</h2></div><button type="button" class="x" id="ddNext" aria-label="Next day"' + (i >= last ? ' disabled' : '') + '>&#8250;</button></div>';
+    h += '<p class="lead">' + status + '</p><p class="sub">Week ' + (w + 1) + ': ' + wp + ' of 7 days with progress, ' + wf + ' fully completed.</p>';
     if (!fut) {
-      h += '<div class="dd-grid">' + stepRows('a', S.am, e) + stepRows('p', S.pm, e) + '</div>';
-      h += '<div class="row"><button class="btn ghost" type="button" id="ddOpen" data-i="' + i + '">' + (i === t ? 'Go to today\u2019s routine' : 'Open this day to review or change it') + '</button></div>';
+      h += '<p class="sub">Need to fix an entry? Choose Done or Skipped. Press the same button again to clear it.</p><div class="dd-grid">' + stepRows('a', S.am, e, i) + stepRows('p', S.pm, e, i) + '</div>';
+      if (i !== t) h += '<div class="row"><button class="btn ghost" type="button" id="ddOpen" data-i="' + i + '">Open this day on the Today page</button></div>';
+      else h += '<div class="row"><button class="btn ghost" type="button" id="ddOpen" data-i="' + i + '">Go to today\u2019s routine</button></div>';
     } else h += '<p class="sub">This day opens when you get there. Your flower will be waiting.</p>';
     box.innerHTML = h; box.hidden = false;
   }
   function renderWeeks() {
     var st = stats(), t = tIdx(), h = '', ph, w, d, i;
-    var ov = $('#overall'); ov.hidden = !S.start;
+    var ov = $('#overall'); ov.hidden = !S.start; $('#jumpWk').hidden = !S.start;
     if (!S.start) {
       $('#sumLine').innerHTML = 'Your 12 weeks begin when you plant your seed in <a href="#today">Today\u2019s Routine</a>.';
     } else {
@@ -1465,8 +1534,20 @@ body.splashing .app { visibility: hidden; }
     var box = $('#dayDetail'); box.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'nearest' }); var hd = $('#ddH'); if (hd) hd.focus({ preventScroll: true });
   });
   $('#dayDetail').addEventListener('click', function (ev) {
-    var b = ev.target.closest ? ev.target.closest('#ddOpen') : null; if (!b) return;
-    sel = +b.getAttribute('data-i'); location.hash = '#today';
+    var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return;
+    if (b.id === 'ddOpen') { sel = +b.getAttribute('data-i'); location.hash = '#today'; }
+    else if (b.id === 'ddPrev' || b.id === 'ddNext') {
+      detailDay = Math.max(0, Math.min(Math.min(tIdx(), DAYS - 1), detailDay + (b.id === 'ddPrev' ? -1 : 1))); renderWeeks();
+      var nb = $('#' + b.id); if (nb && !nb.disabled) nb.focus(); else { var hd = $('#ddH'); if (hd) hd.focus(); }
+    } else if (b.hasAttribute('data-fix')) {
+      var which = b.getAttribute('data-fix'), id = b.getAttribute('data-id'), v = b.getAttribute('data-v'), e = S.log[keyAt(detailDay)];
+      fixAnswer(detailDay, which, id, ans(e, which, id) === v ? '' : v);
+      renderWeeks(); var again = $('#dayDetail [data-fix="' + which + '"][data-id="' + id + '"][data-v="' + v + '"]'); if (again) again.focus();
+    }
+  });
+  $('#jumpWk').addEventListener('click', function () {
+    detailDay = Math.min(Math.max(tIdx(), 0), DAYS - 1); renderWeeks();
+    var wk = $('.wk.cur'); if (wk) wk.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
   });
 
   /* ---------- my routine ---------- */
@@ -2151,12 +2232,12 @@ body.splashing .app { visibility: hidden; }
         '<p class="tour-p tour-fine">Missed a day? Nothing is lost. Your flower keeps everything it has grown.</p>' +
         '<div class="tour-actions"><button class="btn ghost" id="tourBack" type="button"' + (tour.planted ? ' disabled' : '') + '>Back</button><button class="btn" id="tourPlant" type="button">' + (tour.planted ? 'Planted' : 'Plant My Seed') + '</button></div>';
     } else {
-      h += TOUR_FLOWER + '<h2 id="tourH" tabindex="-1">Enter the garden</h2>' +
-        '<p class="tour-p">Your seed is planted. Here is what to do next.</p>' +
+      h += TOUR_FLOWER + '<h2 id="tourH" tabindex="-1">Your seed is planted</h2>' +
+        '<p class="tour-p">Here is exactly what to do next.</p>' +
         '<ul class="tour-list"><li><b>Each day, answer your cards.</b> Press Pass if you did a step, Fail if you didn’t. Only passes water your flower.</li>' +
         '<li><b>Morning first.</b> Evening cards unlock 4 hours after your morning ones.</li>' +
         '<li><b>Watch it grow.</b> My Progress shows all 12 weeks.</li></ul>' +
-        '<div class="tour-actions"><button class="btn" id="tourGo" type="button">Enter the Garden</button></div>';
+        '<div class="tour-actions"><button class="btn" id="tourGo" type="button">Go to Today\u2019s Routine</button></div>';
     }
     tour.el.innerHTML = h + '</div>';
     tourSave();
