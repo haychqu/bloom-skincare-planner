@@ -497,6 +497,13 @@ body.night.is-day .demo-bar { background: rgba(255, 248, 214, 0.95); color: #3a2
 body.night.is-day .cl-note { background: rgba(255, 255, 255, 0.86); }
 .dd-list li span.ddn { color: var(--fg); }
 .dd-list li span.seg { color: inherit; }
+.top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.clinic-link { flex: none; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 800; text-decoration: none; color: var(--fg); border: 1.5px solid rgba(255, 255, 255, 0.85); background: rgba(11, 18, 48, 0.6); text-shadow: none; transition: transform 0.15s, background 0.2s; }
+.clinic-link:hover { transform: translateY(-1px); background: rgba(11, 18, 48, 0.8); }
+.clinic-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+body.night.is-day .clinic-link { background: rgba(255, 255, 255, 0.85); border-color: #fff; }
+body.demo .clinic-link { display: none; }
+@media (max-width: 360px) { .clinic-link span { display: none; } .clinic-link { padding: 0 0.6rem; } }
 /* button feel: hover lift, press squish, ripple, tick burst */
 .btn, .tabs a, .day, .daybar button, .x, .fc-btn, .chip { position: relative; overflow: hidden; transition: transform 0.15s ease, filter 0.15s ease, background 0.2s, box-shadow 0.2s; }
 .step { transition: transform 0.15s ease, background 0.2s; }
@@ -620,9 +627,12 @@ body.splashing .app { visibility: hidden; }
 <main class="app">
   <div id="demoBar" class="demo-bar" role="region" aria-label="Demo mode" hidden></div>
   <header class="top">
-    <div>
-      <h1 class="brand">Bloom</h1>
-      <p class="brand-sub">Build a skincare routine that actually sticks.</p>
+    <div class="top-row">
+      <div>
+        <h1 class="brand">Bloom</h1>
+        <p class="brand-sub">Build a skincare routine that actually sticks.</p>
+      </div>
+      <a class="clinic-link" href="clinic.html" aria-label="Play Glow Up Clinic, the skincare clinic game"><svg viewBox="-20 -20 40 40" width="20" height="20" aria-hidden="true"><g fill="#efc4bd"><ellipse cx="0" cy="-10" rx="6" ry="10"/><ellipse cx="0" cy="-10" rx="6" ry="10" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="6" ry="10" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="6" ry="10" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="6" ry="10" transform="rotate(288)"/></g><circle r="5" fill="#c39a52"/></svg><span>Glow Up Clinic</span></a>
     </div>
     <nav class="tabs" aria-label="Sections">
       <a id="tab-today" href="#today">Today’s Routine</a>

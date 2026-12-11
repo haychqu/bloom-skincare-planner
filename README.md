@@ -27,3 +27,12 @@ Once hosted on GitHub Pages (Settings > Pages > `main` branch), open the site li
 ## Tests
 
 With the site served locally (`python3 -m http.server 8123`), run `node tests/bloom.e2e.js` (needs the `playwright` package). It walks through setup, daily ticking, progress maths, routine changes, growth stages, completion, demo isolation, time zones and layout sizes.
+
+## Glow Up Clinic (game)
+
+`clinic.html` is a skincare clinic simulation game, linked from the Bloom header. Clients arrive with visible skin concerns; you scan and inspect their face, identify their skin type, then treat them with 12 interactive tools (cleansing brush, blemish patches, pore wand, exfoliation pad, hydration infuser, serum dropper, moisturiser, sunscreen, cooling wand, facial masks, LED light mask, skin scanner) before a before-and-after reveal with a score, coins, XP and reputation.
+
+- Files: `clinic.html` (layout and styles), `clinic-data.js` (clients, tools, products, upgrades), `clinic-face.js` (portrait drawing and skin conditions), `clinic.js` (game engine and screens).
+- Saves on the device under its own key (`bloom-clinic-v1`), separate from the Bloom planner.
+- Test: `node tests/clinic.e2e.js` with the site served locally.
+- It is a game: treatments and products are fictional and cosmetic, not medical or skincare advice.

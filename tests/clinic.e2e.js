@@ -1,0 +1,65 @@
+/* Glow Up Clinic playthrough checks.
+   Serve the project (python3 -m http.server 8123), then run: node tests/clinic.e2e.js */
+const { chromium } = require('playwright');
+const URL = process.env.CLINIC_URL || 'http://localhost:8123/clinic.html';
+let fails = 0, passes = 0;
+const check = (n, ok, x) => { if (ok) { passes++; console.log('PASS  ' + n); } else { fails++; console.log('FAIL  ' + n + (x !== undefined ? '  -> ' + JSON.stringify(x) : '')); } };
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto(URL); await p.waitForTimeout(700);
+  check('reception shows 3 clients on day 1', (await p.locator('[data-welcome]').count()) === 3);
+  check('tutorial coach appears', await p.isVisible('#coach'));
+  const names = await p.$$eval('.q-card h3', e => e.map(x => x.textContent.split(' ')[0]));
+  check('day 1 has three different clients', new Set(names).size === 3, names);
+  await p.click('[data-welcome="0"]'); await p.waitForTimeout(500);
+  check('client arrives in the treatment room', /Amelia/.test(await p.innerText('#panel')));
+  await p.click('#startAnalysis');
+  check('report locked before scanning', await p.locator('#makeReport').isDisabled());
+  await p.click('#runScan'); await p.waitForTimeout(2600);
+  await p.click('[data-reg="nose"]');
+  check('inspecting the nose finds blackheads', /blackhead/.test(await p.innerText('.region-info')));
+  await p.click('[data-type="combination"]');
+  for (const k of ['acne', 'blackheads', 'oil']) await p.click('[data-tick="' + k + '"]');
+  await p.click('#makeReport');
+  check('report shows correct skin type', /You got it/.test(await p.innerText('#panel')));
+  await p.click('#beginTreat');
+  const box = await p.locator('#face').boundingBox(), L = (x, y) => [box.x + x / 360 * box.width, box.y + y / 440 * box.height];
+  async function scrub(pts, circ) { for (const [cx, cy] of pts) { const [sx, sy] = L(cx, cy); await p.mouse.move(sx, sy); await p.mouse.down(); for (let i = 0; i < 40; i++) { const a = i * 0.5, r = circ ? 16 : 30; const [x, y] = L(cx + Math.cos(a) * r, cy + Math.sin(a) * (circ ? r : 8)); await p.mouse.move(x, y); } await p.mouse.up(); } }
+  const all = [[180, 142], [117, 272], [243, 272], [180, 243], [180, 330], [136, 231], [224, 231], [150, 142], [210, 142]];
+  const sev = () => p.evaluate(() => { const s = GUCdebug.sess(); return { grime: s.cond.regs.nose.grime, bh: s.cond.marks.filter(m => m.k === 'bh').reduce((a, m) => a + m.v, 0), acne: s.cond.marks.filter(m => m.k === 'acne').reduce((a, m) => a + m.v, 0) }; });
+  const s0 = await sev();
+  await p.click('[data-tool="cleanse"]'); await p.click('[data-prod="gelcl"]'); await scrub(all, true);
+  check('cleansing brush removes buildup', (await sev()).grime < s0.grime * 0.3);
+  await p.click('[data-tool="pimple"]');
+  const acne = await p.evaluate(() => GUCdebug.sess().cond.marks.filter(m => m.k === 'acne').map(m => [m.x, m.y]));
+  for (const [x, y] of acne) { const [sx, sy] = L(x, y); await p.mouse.click(sx, sy); }
+  await p.waitForTimeout(2500);
+  check('blemish patches calm every spot', (await sev()).acne < s0.acne * 0.2);
+  await p.click('[data-tool="blackhead"]'); await scrub([[180, 243], [180, 225], [180, 260], [180, 330], [180, 243], [180, 330]], false);
+  check('pore wand clears blackheads', (await sev()).bh < s0.bh * 0.35);
+  await p.click('[data-tool="serum"]'); await p.click('[data-prod="nia"]'); await scrub(all, false);
+  await p.click('[data-tool="moist"]'); await p.click('[data-prod="gelcream"]'); await scrub(all, false);
+  await p.click('[data-tool="spf"]'); await scrub(all, false);
+  const m = await p.evaluate(() => GUCdebug.measures());
+  check('progress bar reaches 90%+', m.p > 0.9, m);
+  await p.click('#finishBtn'); await p.waitForTimeout(1200);
+  check('before and after images shown', (await p.locator('.ba img').count()) === 2);
+  const st = await p.evaluate(() => GUCdebug.state());
+  check('rewards paid', st.coins > 120 && st.xp > 0 && st.rep > 0, [st.coins, st.xp, st.rep]);
+  check('history saved', st.history.length === 1 && st.history[0].stars >= 4, st.history[0]);
+  await p.click('#resNext'); await p.waitForTimeout(300);
+  check('client marked as treated', (await p.locator('.q-card.done').count()) === 1);
+  await p.reload(); await p.waitForTimeout(600);
+  check('progress survives a reload', (await p.evaluate(() => GUCdebug.state().history.length)) === 1);
+  await p.evaluate(() => { location.hash = '#shelf'; }); await p.waitForTimeout(300);
+  const before = await p.evaluate(() => GUCdebug.state().coins);
+  await p.click('[data-buy="foamcl"]').catch(() => {});
+  await p.evaluate(() => { location.hash = '#shop'; }); await p.waitForTimeout(300);
+  check('locked tools show their level', /Level 2/.test(await p.innerText('#scr-shop')));
+  check('no page errors', errs.length === 0, errs);
+  await b.close();
+  console.log('\n' + passes + ' passed, ' + fails + ' failed');
+  process.exit(fails ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });
